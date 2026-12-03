@@ -26,6 +26,7 @@ resource, send me an [**email**](mailto:sebastian.romerocruz@nyu.edu) about it w
 10. [**Pipelining, Concluded**](lectures/10-pipelining)
 11. [**Caching: Direct-Mapped, Associative & Writes**](lectures/11-caching)
 12. [**Virtual Memory**](lectures/12-virtual-memory)
+13. [**Intel x86 Architecture**](lectures/13-x86-architecture)
 
 ---
 
