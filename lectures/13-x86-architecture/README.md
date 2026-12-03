@@ -15,15 +15,22 @@
 7. [**Bytes, Words, and Which End Comes First**](#7)
 8. [**Sections and Directives: Laying Out Data**](#8)
 9. [**Arrays and Strings**](#9)
-10. [**Where This Is Going**](#10)
+10. [**From Reading to Writing**](#10)
+11. [**Program 1: Do Nothing**](#11)
+12. [**Program 2: Calculate**](#12)
+13. [**Program 3: Say Hello**](#13)
+14. [**Program 4: Capitalise One Letter**](#14)
+15. [**Program 5: Capitalise Them All**](#15)
+16. [**Program 6: Only the Letters**](#16)
+17. [**Beyond the Lecture: Reading Input**](#17)
 
 ---
 
-For ten weeks we have been designing processors small enough to hold in your head. E15 had four registers and no data memory. E20 had eight registers and a clean, regular instruction set. Today we meet a processor that has been shipping, in one form or another, since 1978, and that is probably doing something for you right now.
+For ten weeks we have been designing processors small enough to hold in your head. E15 had four registers and no data memory. E20 had eight registers and a clean, regular instruction set. Here we meet a processor that has been shipping, in one form or another, since 1978, and that is probably doing something for you right now.
 
-Sections 1 to 3 place x86 next to what you know and show how a program gets from a text file to a running process. Sections 4 to 7 are the architecture itself: registers, operands, memory, and byte order. Sections 8 and 9 are how you lay out data. Section 10 is what comes next week.
+Sections 1 to 3 place x86 next to what you know and show how a program gets from a text file to a running process. Sections 4 to 7 are the architecture itself: registers, operands, memory, and byte order. Sections 8 and 9 are how you lay out data. Sections 10 to 16 are writing it, one small program at a time, and section 17 is optional extra.
 
-This lecture is deliberately about *reading* x86. Next week we write it.
+This lecture takes two classes. The first is about *reading* x86 (sections 1 to 9), and the second is about writing it.
 
 ---
 
@@ -410,7 +417,7 @@ Length is instant and the body can hold any byte, but a one-byte length caps the
 
 <a id="10"></a>
 
-## Where This Is Going
+## From Reading to Writing
 
 You can now read a line like
 
@@ -418,28 +425,426 @@ You can now read a line like
 mov ah, [some_string+ebx]
 ```
 
-and say which register is written, how many bytes are read, from where, and in what order they are combined. That is most of what an x86 *architecture* is.
+and say which register is written, how many bytes are read and from where. Now we write, and we do it by building six small programs, each one a step past the last. Anything new shows up at the moment a program needs it.
 
-Next week is the instruction set: arithmetic and logic, `cmp` and the conditional jumps, and how a `for` loop or an `if` in C turns into x86. After that, the stack, `call` and `ret`, and the one instruction that gets a program out of its own sandbox, `int 0x80`, which asks Linux to do something on its behalf.
+| | E20 | x86 |
+|---|---|---|
+| Add | `add $3, $1, $2` (three operands) | `add eax, ebx` (the left one is also an input) |
+| Branch | `jeq $1, $2, label` (one instruction) | `cmp eax, ebx` then `je label` (two) |
+| Stop | `halt` | ask the operating system to end your process |
 
-Here is a preview of that last one, since it is the first program you will actually *run*:
+Every program is built the same way (swap in its name):
+
+```
+nasm -f elf -gstabs hello.asm
+ld -o hello -m elf_i386 hello.o
+./hello
+echo $?
+```
+
+`nasm` turns text into an object file, `ld` links that into an executable, and `echo $?` shows the exit code of whatever ran last.
+
+---
+
+<a id="11"></a>
+
+## Program 1: Do Nothing
+
+Our first goal is gloriously unambitious: start, then stop without crashing.
+
+```asm
+section .text
+global _start
+_start:
+        mov eax, 1              ; the request: exit
+        mov ebx, 0              ; the exit code
+        int 80h                 ; ask the kernel
+```
+
+`_start:` is where execution begins, and `global _start` lets the linker find it. If we just ran out of instructions the processor would carry on into whatever bytes came next and crash, so we ask the operating system to end us. You ask by filling in registers and executing `int 80h` (also written `int 0x80`): `eax` says which request, and for exit, `ebx` is the exit code.
+
+Run it and nothing appears. That is success! `echo $?` prints `0`.
+
+---
+
+<a id="12"></a>
+
+## Program 2: Calculate
+
+Let's work out (7 + 5 - 2) * 2 + 1. We can't print numbers yet, so we cheat politely and hand the answer back as the exit code.
+
+```asm
+section .text
+global _start
+_start:
+        mov ebx, 7
+        add ebx, 5              ; 12
+        sub ebx, 2              ; 10
+        imul ebx, 2             ; 20
+        inc ebx                 ; 21
+        mov eax, 1              ; exit, with ebx as the code
+        int 80h
+```
+
+The left operand takes the answer. `inc` adds one (`dec` subtracts one). We compute in `ebx` because `eax` is needed for the request number at the end. `echo $?` prints `21`. An exit code is a single byte (0 to 255), so it is a peephole, not a printer.
+
+---
+
+<a id="13"></a>
+
+## Program 3: Say Hello
+
+Your program cannot touch the screen. The hardware belongs to the operating system, and a program that wants something done has to ask. The asking is called a **system call**.
+
+On 32-bit Linux you put your request in registers and execute `int 0x80` (also written `int 80h`). That is a software **interrupt**: the processor stops running your code, jumps into the kernel, the kernel does the job, and execution comes back to the next instruction.
+
+<p align=center>
+    <img src="assets/asm-syscall.svg" width="760" alt="eax holds the call number, ebx ecx edx hold the arguments, int 0x80 crosses into the kernel">
+</p>
+<p align=center><sub>A form with four boxes.</sub></p>
+
+| `eax` | Call | `ebx` | `ecx` | `edx` |
+|:-:|---|---|---|---|
+| 1 | exit | exit code | | |
+| 3 | read | file descriptor | buffer address | most bytes to read |
+| 4 | write | file descriptor | buffer address | number of bytes |
+
+A **file descriptor** is a small number naming a source or destination of bytes: 0 is standard input (usually your keyboard), 1 is standard output, 2 is standard error.
 
 ```asm
 section .data
-hello_text: db "Hello, world", 10
-hello_text_len equ $-hello_text
+hello:     db "Hello, world", 10
+hello_len  equ $-hello          ; 13
 
 section .text
 global _start
 _start:
-    mov eax, 4              ; system call number 4: write
-    mov ebx, 1              ; file descriptor 1: standard output
-    mov ecx, hello_text     ; address of the bytes to write
-    mov edx, hello_text_len ; how many bytes
-    int 80h                 ; ask the kernel
-    mov eax, 1              ; system call number 1: exit
-    mov ebx, 0              ; exit code 0
-    int 80h
+        mov eax, 4              ; write
+        mov ebx, 1              ; to standard output
+        mov ecx, hello          ; the address, no brackets
+        mov edx, hello_len      ; how many bytes
+        int 80h
+
+        mov eax, 1              ; exit
+        mov ebx, 0
+        int 80h
 ```
 
-Every line should now be readable, even if you cannot yet write it from scratch. Notice `ecx` holds an *address* (no brackets) because `write` wants a pointer to the bytes, and `$-hello_text` is the assembler subtracting the label's address from "here" to get the string length: 13 bytes, 12 characters plus the newline.
+`db` lays down bytes, and the 10 is a newline. The string doesn't know its own length, so `equ $-hello` ("here minus the start") has the assembler count for us.
+
+The classic bug is `mov ecx, [hello]`, which hands over the first four *characters* as if they were an address.
+
+---
+
+<a id="14"></a>
+
+## Program 4: Capitalise One Letter
+
+Start with `hello` in memory and print `Hello`, without retyping the string. Letters are just numbers: `'a'` is 97 and `'A'` is 65, and every lowercase letter sits exactly 32 above its capital.
+
+```asm
+section .data
+msg:     db "hello", 10
+msg_len  equ $-msg
+
+section .text
+global _start
+_start:
+        mov al, [msg]           ; load one byte
+        sub al, 32              ; 'h' becomes 'H'
+        mov [msg], al           ; store it back
+
+        mov eax, 4
+        mov ebx, 1
+        mov ecx, msg
+        mov edx, msg_len
+        int 80h
+
+        mov eax, 1              ; exit
+        mov ebx, 0
+        int 80h
+```
+
+The register you name decides how much memory you touch. `al` reads one byte; `eax` would have grabbed `hell` all at once (`0x6c6c6568`, little-endian).
+
+---
+
+<a id="15"></a>
+
+## Program 5: Capitalise Them All
+
+Same three lines, five times over. Copying them is no fun (imagine five hundred letters), so we loop with an index in `ecx`.
+
+```c
+i = 0;
+do { msg[i] -= 32; i++; } while (i != len);
+```
+
+```asm
+section .data
+msg:  db "hello"
+len   equ $-msg                 ; 5: letters only
+      db 10
+
+section .text
+global _start
+_start:
+        mov ecx, 0
+top:    mov al, [msg+ecx]
+        sub al, 32
+        mov [msg+ecx], al
+        inc ecx
+        cmp ecx, len
+        jne top
+
+        mov eax, 4
+        mov ebx, 1
+        mov ecx, msg            ; the loop is done with ecx
+        mov edx, len+1          ; letters plus the newline
+        int 80h
+
+        mov eax, 1              ; exit
+        mov ebx, 0
+        int 80h
+```
+
+<br>
+
+### Asking "are we done?"
+
+E20 compared and jumped in one instruction. x86 splits the job. First `cmp a, b` computes `a - b`, **throws the result away**, and records facts about it in the **flags**. Then a conditional jump reads those flags.
+
+| Flag | Set when |
+|:-:|---|
+| `ZF` | the result was zero |
+| `SF` | the result's top bit is 1 (looks negative) |
+| `CF` | the subtraction needed a borrow (unsigned went below zero) |
+| `OF` | the signed result did not fit |
+
+<p align=center>
+    <img src="assets/asm-flags.svg" width="760" alt="cmp subtracts, discards the answer and sets flags, then a conditional jump reads the flags">
+</p>
+<p align=center><sub>One instruction writes the flags, the next reads them.</sub></p>
+
+Here `jne top` means "if `ecx` isn't `len` yet, go again". You will also meet `xor ecx, ecx` (set to zero), and counting down with `dec ecx` followed by `jnz top`, which needs no `cmp` because `dec` sets the flags itself. `mov` leaves the flags alone, but most arithmetic doesn't, so keep each `cmp` right next to its jump.
+
+---
+
+<a id="16"></a>
+
+## Program 6: Only the Letters
+
+Hand program 5 the string `hello, world` and it mangles the comma (44 - 32 = 12, which isn't printable). We want `if (c >= 'a' && c <= 'z') c -= 32;`. Assembly has no `if`, so we test the *opposite* and jump over the body.
+
+```asm
+section .data
+msg:  db "hello, world"
+len   equ $-msg                 ; 12
+      db 10
+
+section .text
+global _start
+_start:
+        mov ecx, 0
+top:    mov al, [msg+ecx]
+        cmp al, 'a'
+        jb  next                ; below 'a': leave it
+        cmp al, 'z'
+        ja  next                ; above 'z': leave it
+        sub al, 32
+        mov [msg+ecx], al
+next:   inc ecx
+        cmp ecx, len
+        jne top
+
+        mov eax, 4
+        mov ebx, 1
+        mov ecx, msg
+        mov edx, len+1
+        int 80h
+
+        mov eax, 1              ; exit
+        mov ebx, 0
+        int 80h
+```
+
+Out comes `HELLO, WORLD`, punctuation intact.
+
+If there were an `else`, the `if` body would need to end with a `jmp` past it. This is the line everybody forgets:
+
+```asm
+        cmp eax, 53
+        jne else_part
+        dec eax
+        jmp end_if              ; do not fall into the else
+else_part:
+        inc eax
+end_if:
+```
+
+<br>
+
+### Why `jb` and not `jl`?
+
+Is `1000000110010001` bigger than `0000000000110000`? It depends on who is asking.
+
+| | bits | unsigned | two's complement |
+|---|---|:-:|:-:|
+| `ax` | `0x8191` | 33169 | -32367 |
+| `bx` | `0x0030` | 48 | 48 |
+
+The processor cannot know which you meant, so there are two families of jumps. `cmp` is the same for both.
+
+| Meaning | Signed | Unsigned |
+|---|:-:|:-:|
+| less than | `jl` | `jb` (below) |
+| less than or equal | `jle` | `jbe` |
+| greater than | `jg` | `ja` (above) |
+| greater than or equal | `jge` | `jae` |
+
+<p align=center>
+    <img src="assets/asm-signed.svg" width="760" alt="the same bit pattern 0x8191 placed on an unsigned number line and on a signed number line">
+</p>
+<p align=center><sub>One pattern, two positions.</sub></p>
+
+```asm
+cmp ax, bx
+jg  somewhere       ; signed:   -32367 > 48 ?   no jump
+ja  elsewhere       ; unsigned:  33169 > 48 ?   jumps
+```
+
+Equality needs no family: the same bits are equal either way. A good rule of thumb is that numbers that can be negative take `l`/`g`, while addresses, sizes and characters take `b`/`a`.
+
+<br>
+
+### An aside: case in one bit
+
+The two cases differ only in the bit worth 32. So `and al, 0xDF` clears it (uppercase), `or al, 0x20` sets it (lowercase), and `xor al, 0x20` flips it. These are the gates from week one, eight at a time.
+
+---
+
+<a id="17"></a>
+
+## Beyond the Lecture: Reading Input
+
+None of the rest is covered in class. It is here for the curious.
+
+`read` is `write` pointed the other way. You must supply somewhere to put the bytes, and `.bss` is the section for space that starts empty.
+
+```asm
+section .bss
+buf:    resb 32                 ; reserve 32 bytes
+
+section .text
+        mov eax, 3              ; read
+        mov ebx, 0              ; from standard input
+        mov ecx, buf            ; put it here
+        mov edx, 32             ; no more than this
+        int 80h                 ; eax = bytes actually read
+```
+
+The answer comes back in `eax`: the number of bytes read. Type `Hi!` and press Enter and you get 4, because the newline counts. A result of 0 means the input ended, and a negative result means something went wrong. There is **no** zero terminator added for you: the count is all you have.
+
+Since the system call overwrites `eax`, move the count somewhere safe before you set up the next call.
+
+<br>
+
+### A whole program: shout it back
+
+Read a line, make every lowercase letter uppercase, write it back, exit. The full file is [`code/shout.asm`](code/shout.asm).
+
+<p align=center>
+    <img src="assets/asm-plan.svg" width="760" alt="four stages: read into a buffer, uppercase each byte, write the buffer, exit">
+</p>
+<p align=center><sub>Four jobs, in order.</sub></p>
+
+In ASCII, `'a'` is 97 and `'A'` is 65: every lowercase letter sits exactly 32 above its capital. So the loop body is "if this byte is between `'a'` and `'z'`, subtract 32".
+
+```asm
+section .bss
+buf:    resb 32
+
+section .text
+global _start
+_start:
+        mov eax, 3              ; read
+        mov ebx, 0
+        mov ecx, buf
+        mov edx, 32
+        int 80h
+
+        mov esi, eax            ; esi = number of bytes read
+        mov ecx, 0              ; ecx = index
+top:    cmp ecx, esi
+        jge done
+        mov al, [buf+ecx]
+        cmp al, 'a'
+        jb  next                ; below 'a': leave it
+        cmp al, 'z'
+        ja  next                ; above 'z': leave it
+        sub al, 32
+        mov [buf+ecx], al
+next:   inc ecx
+        jmp top
+
+done:   mov eax, 4              ; write
+        mov ebx, 1
+        mov ecx, buf
+        mov edx, esi            ; exactly as many as we read
+        int 80h
+
+        mov eax, 1              ; exit
+        mov ebx, 0
+        int 80h
+```
+
+Trace it with the input `Hi!` followed by Enter:
+
+| `ecx` | byte | in `a`..`z`? | after |
+|:-:|:-:|:-:|:-:|
+| 0 | `H` (72) | no, below | `H` |
+| 1 | `i` (105) | yes | `I` (73) |
+| 2 | `!` (33) | no, below | `!` |
+| 3 | newline (10) | no, below | newline |
+
+`ecx` reaches 4, which equals `esi`, so we write `HI!` and the newline.
+
+Notice `esi`. We could not keep the count in `eax`, because `al` (part of `eax`) is the byte we are working on. And if someone types more than 32 characters, we only read the first 32: the rest is left waiting for whoever reads next, usually your shell.
+
+<br>
+
+### Multiplying, dividing and shifting
+
+Multiplying and dividing are stranger. Two 32-bit numbers can multiply into a 64-bit answer, so the one-operand `mul` writes the answer across **two** registers, `edx` (high half) and `eax` (low half), written `edx:eax`:
+
+```asm
+mov eax, 0x80000000
+mov ecx, 4
+mul ecx             ; edx = 2, eax = 0
+```
+
+<p align=center>
+    <img src="assets/asm-muldiv.svg" width="760" alt="div takes the 64-bit number in edx:eax, divides by the operand, and leaves the quotient in eax and the remainder in edx">
+</p>
+<p align=center><sub>One instruction, two answers.</sub></p>
+
+`div` runs that backwards. It divides the 64-bit number `edx:eax` by its operand, leaves the quotient in `eax` and the remainder in `edx`:
+
+```asm
+mov eax, 47
+xor edx, edx        ; clear the high half first!
+mov ecx, 5
+div ecx             ; eax = 9, edx = 2
+```
+
+Forget to clear `edx` and you are dividing a gigantic number you never meant to write. If the quotient does not fit in `eax`, the processor raises a fault and your program dies. `div` is unsigned; for signed numbers use `idiv`, after `cdq`, which copies the sign of `eax` into `edx`.
+
+- `shl` and `shr` shift left and right, filling with zeros. Shifting left by *n* multiplies by 2<sup>n</sup>, as long as nothing falls off the top.
+- `sar` shifts right but copies the **sign bit**, so negative numbers stay negative.
+
+<p align=center>
+    <img src="assets/asm-shift.svg" width="760" alt="the byte 0xF0 shifted right by two: shr fills with zeros giving 0x3C, sar copies the sign bit giving 0xFC">
+</p>
+<p align=center><sub>Same bits in, different bits in from the left.</sub></p>
+
+After this lecture: the stack, `push` and `pop`, `call` and `ret`, which is how assembly gets functions.

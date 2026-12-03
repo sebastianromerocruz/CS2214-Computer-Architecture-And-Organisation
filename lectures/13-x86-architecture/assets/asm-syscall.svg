@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">a system call: fill in the registers, then interrupt</text>
+<rect x="60" y="60" width="260" height="66" rx="10" fill="#e9d9f5" stroke="#57068c" stroke-width="5"/>
+<text x="190.0" y="89.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">eax</text>
+<text x="190.0" y="113.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">which call</text>
+<rect x="60" y="140" width="260" height="66" rx="10" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="190.0" y="169.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">ebx</text>
+<text x="190.0" y="193.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">file descriptor</text>
+<rect x="60" y="220" width="260" height="66" rx="10" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="190.0" y="249.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">ecx</text>
+<text x="190.0" y="273.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">buffer address</text>
+<rect x="60" y="300" width="260" height="66" rx="10" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="190.0" y="329.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">edx</text>
+<text x="190.0" y="353.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">byte count</text>
+<line x1="330" y1="192" x2="468" y2="192" stroke="#c1272d" stroke-width="5" stroke-linecap="round"/>
+<polygon points="468.0,192.0 455.0,185.0 455.0,199.0" fill="#c1272d"/>
+<rect x="475" y="150" width="200" height="86" rx="10" fill="#e9d9f5" stroke="#57068c" stroke-width="5"/>
+<text x="575.0" y="189.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">int 80h</text>
+<text x="575.0" y="213.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">interrupt</text>
+<line x1="681" y1="192" x2="819" y2="192" stroke="#c1272d" stroke-width="5" stroke-linecap="round"/>
+<polygon points="819.0,192.0 806.0,185.0 806.0,199.0" fill="#c1272d"/>
+<rect x="826" y="100" width="270" height="186" rx="10" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="961.0" y="189.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle">Linux kernel</text>
+<text x="961.0" y="213.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">does the work</text>
+<line x1="960" y1="292" x2="960" y2="350" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+<line x1="960" y1="350" x2="575" y2="350" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+<line x1="575" y1="350" x2="575" y2="242" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/>
+<polygon points="575.0,242.0 568.0,255.0 582.0,255.0" fill="#2e7d32"/>
+<text x="770" y="376" fill="#2e7d32" font-size="17" font-weight="700" text-anchor="middle">back to the next instruction</text>
+</svg>

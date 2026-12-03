@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">div: one 64-bit number in, two 32-bit answers out</text>
+<text x="330" y="76" fill="#57068c" font-size="18" font-weight="700" text-anchor="middle">before: the dividend is edx:eax</text>
+<rect x="80" y="92" width="245" height="70" rx="10" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="202.5" y="123.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">edx</text>
+<text x="202.5" y="147.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">high 32 bits</text>
+<rect x="335" y="92" width="245" height="70" rx="10" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="457.5" y="123.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">eax</text>
+<text x="457.5" y="147.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">low 32 bits</text>
+<rect x="700" y="92" width="360" height="70" rx="10" fill="#e9d9f5" stroke="#57068c" stroke-width="5"/>
+<text x="880.0" y="123.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">div ecx</text>
+<text x="880.0" y="147.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">divide edx:eax by ecx</text>
+<line x1="586" y1="127" x2="694" y2="127" stroke="#c1272d" stroke-width="5" stroke-linecap="round"/>
+<polygon points="694.0,127.0 681.0,120.0 681.0,134.0" fill="#c1272d"/>
+<line x1="880" y1="168" x2="880" y2="232" stroke="#c1272d" stroke-width="5" stroke-linecap="round"/>
+<polygon points="880.0,232.0 887.0,219.0 873.0,219.0" fill="#c1272d"/>
+<text x="575" y="262" fill="#57068c" font-size="18" font-weight="700" text-anchor="middle">after</text>
+<rect x="335" y="282" width="245" height="70" rx="10" fill="#e9d9f5" stroke="#57068c" stroke-width="5"/>
+<text x="457.5" y="313.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">eax</text>
+<text x="457.5" y="337.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">quotient</text>
+<rect x="80" y="282" width="245" height="70" rx="10" fill="#e9d9f5" stroke="#57068c" stroke-width="5"/>
+<text x="202.5" y="313.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">edx</text>
+<text x="202.5" y="337.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">remainder</text>
+<line x1="880" y1="232" x2="880" y2="317" stroke="#c1272d" stroke-width="5" stroke-linecap="round"/>
+<line x1="880" y1="317" x2="586" y2="317" stroke="#c1272d" stroke-width="5" stroke-linecap="round"/>
+<polygon points="586.0,317.0 599.0,324.0 599.0,310.0" fill="#c1272d"/>
+<text x="850" y="372" fill="#c1272d" font-size="18" font-weight="700" text-anchor="middle">clear edx first: xor edx, edx</text>
+</svg>
