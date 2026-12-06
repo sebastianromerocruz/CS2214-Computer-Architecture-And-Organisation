@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">the trick: two neighbouring L1 blocks live inside one L2 block</text>
+<rect x="25" y="150" width="90" height="54" rx="0" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="70" y="185" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">16</text>
+<rect x="117" y="150" width="90" height="54" rx="0" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="162" y="185" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">17</text>
+<rect x="209" y="150" width="90" height="54" rx="0" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="254" y="185" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">18</text>
+<rect x="301" y="150" width="90" height="54" rx="0" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="346" y="185" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">19</text>
+<rect x="393" y="150" width="90" height="54" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="438" y="185" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">20</text>
+<rect x="485" y="150" width="90" height="54" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="530" y="185" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">21</text>
+<rect x="577" y="150" width="90" height="54" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="622" y="185" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">22</text>
+<rect x="669" y="150" width="90" height="54" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="714" y="185" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">23</text>
+<rect x="761" y="150" width="90" height="54" rx="0" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="806" y="185" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">24</text>
+<rect x="853" y="150" width="90" height="54" rx="0" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="898" y="185" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">25</text>
+<rect x="945" y="150" width="90" height="54" rx="0" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="990" y="185" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">26</text>
+<rect x="1037" y="150" width="90" height="54" rx="0" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="1082" y="185" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">27</text>
+<text x="12" y="40" fill="#1a1a1a" font-size="1" font-weight="700" text-anchor="middle"></text>
+<rect x="25" y="86" width="366" height="40" rx="0" fill="#f3f3f0" stroke="#cfcfc8" stroke-width="2"/>
+<text x="208" y="113" fill="#9f9f97" font-size="18" font-weight="700" text-anchor="middle">L2 block 4</text>
+<rect x="393" y="86" width="366" height="40" rx="0" fill="#fbeceb" stroke="#c1272d" stroke-width="5"/>
+<text x="576" y="113" fill="#c1272d" font-size="18" font-weight="700" text-anchor="middle">L2 block 5</text>
+<rect x="761" y="86" width="366" height="40" rx="0" fill="#f3f3f0" stroke="#cfcfc8" stroke-width="2"/>
+<text x="944" y="113" fill="#9f9f97" font-size="18" font-weight="700" text-anchor="middle">L2 block 6</text>
+<rect x="25" y="222" width="182" height="40" rx="0" fill="#f3f3f0" stroke="#cfcfc8" stroke-width="2"/>
+<text x="116" y="249" fill="#9f9f97" font-size="16" font-weight="700" text-anchor="middle">L1 block 8</text>
+<rect x="209" y="222" width="182" height="40" rx="0" fill="#f3f3f0" stroke="#cfcfc8" stroke-width="2"/>
+<text x="300" y="249" fill="#9f9f97" font-size="16" font-weight="700" text-anchor="middle">L1 block 9</text>
+<rect x="393" y="222" width="182" height="40" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="5"/>
+<text x="484" y="249" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle">L1 block 10</text>
+<rect x="577" y="222" width="182" height="40" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="5"/>
+<text x="668" y="249" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle">L1 block 11</text>
+<rect x="761" y="222" width="182" height="40" rx="0" fill="#f3f3f0" stroke="#cfcfc8" stroke-width="2"/>
+<text x="852" y="249" fill="#9f9f97" font-size="16" font-weight="700" text-anchor="middle">L1 block 12</text>
+<rect x="945" y="222" width="182" height="40" rx="0" fill="#f3f3f0" stroke="#cfcfc8" stroke-width="2"/>
+<text x="1036" y="249" fill="#9f9f97" font-size="16" font-weight="700" text-anchor="middle">L1 block 13</text>
+<text x="25" y="64" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="start">L2 blocks (4 cells)</text>
+<text x="25" y="290" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="start">L1 blocks (2 cells)</text>
+<text x="575" y="330" fill="#57068c" font-size="17" font-weight="700" text-anchor="middle">lw 20: fills L1 block 10 and L2 block 5.    lw 22: L1 block 11 is new (miss), L2 block 5 is already there (hit)</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">num_array: dwords, 4 bytes each, ending in a zero</text>
+<rect x="60" y="110" width="196" height="70" rx="0" fill="#fff" stroke="#57068c" stroke-width="4"/>
+<text x="158" y="155" fill="#1a1a1a" font-size="28" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">45</text>
+<text x="158" y="98" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">num_array</text>
+<rect x="270" y="110" width="196" height="70" rx="0" fill="#fff" stroke="#57068c" stroke-width="4"/>
+<text x="368" y="155" fill="#1a1a1a" font-size="28" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">99</text>
+<text x="368" y="98" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">+ 4</text>
+<rect x="480" y="110" width="196" height="70" rx="0" fill="#fff" stroke="#57068c" stroke-width="4"/>
+<text x="578" y="155" fill="#1a1a1a" font-size="28" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">8190</text>
+<text x="578" y="98" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">+ 8</text>
+<rect x="690" y="110" width="196" height="70" rx="0" fill="#fff" stroke="#57068c" stroke-width="4"/>
+<text x="788" y="155" fill="#1a1a1a" font-size="28" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">....</text>
+<text x="788" y="98" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">+ 12 ...</text>
+<rect x="900" y="110" width="196" height="70" rx="0" fill="#fbeceb" stroke="#c1272d" stroke-width="4"/>
+<text x="998" y="155" fill="#1a1a1a" font-size="28" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="998" y="98" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">end</text>
+<text x="575" y="236" fill="#6d6d6d" font-size="20" font-weight="700" text-anchor="middle">find, using a loop:</text>
+<text x="330" y="284" fill="#57068c" font-size="26" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">eax = the sum</text>
+<text x="780" y="284" fill="#57068c" font-size="26" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">ebx = the largest</text>
+<text x="575" y="340" fill="#c1272d" font-size="18" font-weight="700" text-anchor="middle">the zero is the end marker: no real element is zero</text>
+</svg>

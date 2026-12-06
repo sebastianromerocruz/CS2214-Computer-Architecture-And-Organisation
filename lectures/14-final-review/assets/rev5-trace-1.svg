@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">trace of the loop on 45, 99, 8190, 0</text>
+<rect x="30" y="44" width="940" height="50" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="40" y="74.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="start">step</text>
+<text x="395.0" y="74.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">edx</text>
+<text x="565.0" y="74.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">eax (sum)</text>
+<text x="825.0" y="74.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">ebx (max)</text>
+<rect x="30" y="94" width="940" height="54" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="40" y="127.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start">start: mov eax, 0 / mov ebx, 0</text>
+<text x="395.0" y="127.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle">-</text>
+<text x="565.0" y="127.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle">0</text>
+<text x="825.0" y="127.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle">0</text>
+<rect x="30" y="148" width="940" height="54" rx="0" fill="#fbeceb" stroke="#c1272d" stroke-width="4"/>
+<text x="40" y="181.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start">pass 1: edx = 45</text>
+<text x="395.0" y="181.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle">45</text>
+<text x="565.0" y="181.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle">0 + 45 = 45</text>
+<text x="825.0" y="181.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle">0 vs 45: ebx = 45</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">machine code, field by field (formats from manual 3.2.2 and 3.2.3, pp. 13-14)</text>
+<text x="40" y="58" fill="#57068c" font-size="22" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">lw $1, value($0)   value is at address 4</text>
+<rect x="40" y="70" width="110" height="50" rx="0" fill="#e2cdf2" stroke="#57068c" stroke-width="3"/>
+<text x="95.0" y="103" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">100</text>
+<text x="95.0" y="146" fill="#6d6d6d" font-size="15" font-weight="700" text-anchor="middle">opcode</text>
+<rect x="150" y="70" width="150" height="50" rx="0" fill="#d9e8fb" stroke="#57068c" stroke-width="3"/>
+<text x="225.0" y="103" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">000</text>
+<text x="225.0" y="146" fill="#6d6d6d" font-size="15" font-weight="700" text-anchor="middle">regAddr $0</text>
+<rect x="300" y="70" width="150" height="50" rx="0" fill="#fbe9ea" stroke="#57068c" stroke-width="3"/>
+<text x="375.0" y="103" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">001</text>
+<text x="375.0" y="146" fill="#6d6d6d" font-size="15" font-weight="700" text-anchor="middle">regDst $1</text>
+<rect x="450" y="70" width="230" height="50" rx="0" fill="#e4f3e1" stroke="#57068c" stroke-width="3"/>
+<text x="565.0" y="103" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0000100</text>
+<text x="565.0" y="146" fill="#6d6d6d" font-size="15" font-weight="700" text-anchor="middle">imm = 4</text>
+<text x="710" y="104" fill="#c1272d" font-size="26" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">= 0x8084</text>
+<text x="40" y="218" fill="#57068c" font-size="22" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">sw $1, 0($2)</text>
+<rect x="40" y="230" width="110" height="50" rx="0" fill="#e2cdf2" stroke="#57068c" stroke-width="3"/>
+<text x="95.0" y="263" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">101</text>
+<text x="95.0" y="306" fill="#6d6d6d" font-size="15" font-weight="700" text-anchor="middle">opcode</text>
+<rect x="150" y="230" width="150" height="50" rx="0" fill="#d9e8fb" stroke="#57068c" stroke-width="3"/>
+<text x="225.0" y="263" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">010</text>
+<text x="225.0" y="306" fill="#6d6d6d" font-size="15" font-weight="700" text-anchor="middle">regAddr $2</text>
+<rect x="300" y="230" width="150" height="50" rx="0" fill="#fbe9ea" stroke="#57068c" stroke-width="3"/>
+<text x="375.0" y="263" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">001</text>
+<text x="375.0" y="306" fill="#6d6d6d" font-size="15" font-weight="700" text-anchor="middle">regSrc $1</text>
+<rect x="450" y="230" width="230" height="50" rx="0" fill="#e4f3e1" stroke="#57068c" stroke-width="3"/>
+<text x="565.0" y="263" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0000000</text>
+<text x="565.0" y="306" fill="#6d6d6d" font-size="15" font-weight="700" text-anchor="middle">imm = 0</text>
+<text x="710" y="264" fill="#c1272d" font-size="26" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">= 0xA880</text>
+<text x="575" y="372" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle">3 + 3 + 3 + 7 = 16 bits</text>
+</svg>

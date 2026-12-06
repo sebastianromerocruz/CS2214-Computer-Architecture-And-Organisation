@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">the control lines the question gives, one column per stage</text>
+<rect x="20" y="50" width="210" height="320" rx="12" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<rect x="20" y="50" width="210" height="44" rx="12" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="125" y="80" fill="#57068c" font-size="22" font-weight="700" text-anchor="middle">IF</text>
+<text x="42" y="126" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEir = 1</text>
+<text x="42" y="154" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEram = 0</text>
+<text x="42" y="182" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEreg = 0</text>
+<text x="42" y="210" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEpc = 0</text>
+<text x="42" y="238" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEa = 0</text>
+<text x="42" y="266" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEb = 0</text>
+<text x="42" y="294" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEalu = 0</text>
+<text x="42" y="322" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">MUXaddr = 1</text>
+<rect x="244" y="50" width="210" height="320" rx="12" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<rect x="244" y="50" width="210" height="44" rx="12" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="349" y="80" fill="#57068c" font-size="22" font-weight="700" text-anchor="middle">ID</text>
+<text x="266" y="126" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEa = 1</text>
+<text x="266" y="154" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEb = 1</text>
+<text x="266" y="182" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">MUXr1 = 4</text>
+<text x="266" y="210" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">MUXb = 0</text>
+<rect x="468" y="50" width="210" height="320" rx="12" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<rect x="468" y="50" width="210" height="44" rx="12" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="573" y="80" fill="#57068c" font-size="22" font-weight="700" text-anchor="middle">EXEC</text>
+<text x="490" y="126" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">aluOp = 0</text>
+<text x="490" y="154" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEalu = 1</text>
+<text x="490" y="182" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">MUXalu = 1</text>
+<rect x="692" y="50" width="210" height="320" rx="12" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<rect x="692" y="50" width="210" height="44" rx="12" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="797" y="80" fill="#57068c" font-size="22" font-weight="700" text-anchor="middle">MEM</text>
+<text x="714" y="126" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">MUXaddr = 0</text>
+<text x="714" y="154" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEram = 0</text>
+<rect x="916" y="50" width="210" height="320" rx="12" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<rect x="916" y="50" width="210" height="44" rx="12" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="1021" y="80" fill="#57068c" font-size="22" font-weight="700" text-anchor="middle">WB</text>
+<text x="938" y="126" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEpc = 1</text>
+<text x="938" y="154" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">MUXpc = 0</text>
+</svg>

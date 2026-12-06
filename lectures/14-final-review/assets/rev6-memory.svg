@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">memory after assembly: four instructions and two .fill cells</text>
+<rect x="30" y="42" width="1050" height="42" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="65.0" y="68.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">addr</text>
+<text x="110" y="68.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="start">line</text>
+<text x="540.0" y="68.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">machine code</text>
+<text x="630" y="68.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="start">what happens</text>
+<rect x="30" y="84" width="1050" height="46" rx="0" fill="#fbeceb" stroke="#c1272d" stroke-width="4"/>
+<text x="65.0" y="113.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="110" y="113.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">lw $1, value($0)</text>
+<text x="540.0" y="113.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0x8084</text>
+<text x="630" y="113.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start">$1 &lt;- Mem[4] = 1099</text>
+<rect x="30" y="130" width="1050" height="46" rx="0" fill="#fbeceb" stroke="#c1272d" stroke-width="4"/>
+<text x="65.0" y="159.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1</text>
+<text x="110" y="159.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">lw $2, address($0)</text>
+<text x="540.0" y="159.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0x8105</text>
+<text x="630" y="159.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start">$2 &lt;- Mem[5] = 456</text>
+<rect x="30" y="176" width="1050" height="46" rx="0" fill="#fbeceb" stroke="#c1272d" stroke-width="4"/>
+<text x="65.0" y="205.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">2</text>
+<text x="110" y="205.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">sw $1, 0($2)</text>
+<text x="540.0" y="205.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0xA880</text>
+<text x="630" y="205.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start">Mem[456] &lt;- $1 = 1099</text>
+<rect x="30" y="222" width="1050" height="46" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="65.0" y="251.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">3</text>
+<text x="110" y="251.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">halt</text>
+<text x="540.0" y="251.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0x4003</text>
+<text x="630" y="251.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start">j 3: stay here forever</text>
+<rect x="30" y="268" width="1050" height="46" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="65.0" y="297.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">4</text>
+<text x="110" y="297.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">value: .fill 1099</text>
+<text x="540.0" y="297.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0x044B</text>
+<text x="630" y="297.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start">data, not executed</text>
+<rect x="30" y="314" width="1050" height="46" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="65.0" y="343.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">5</text>
+<text x="110" y="343.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">address: .fill 456</text>
+<text x="540.0" y="343.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0x01C8</text>
+<text x="630" y="343.0" fill="#1a1a1a" font-size="18" font-weight="700" text-anchor="start">data, not executed</text>
+</svg>

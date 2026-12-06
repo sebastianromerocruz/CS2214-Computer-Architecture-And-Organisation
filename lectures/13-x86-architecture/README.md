@@ -169,7 +169,7 @@ add eax, 1            ; eax = 0xababac00   (the carry rippled up)
 
 mov eax, 0xabababab
 mov al,  0xff
-add al,  1            ; eax = 0xababab00   (al wrapped to 00 and the carry went nowhere)
+add al,  1            ; eax = 0xababab00   (al wrapped, carry dropped)
 ```
 
 The last two examples differ by one letter and give different answers. `add eax, 1` is a 32-bit addition, so the carry out of the low byte lands in the next byte. `add al, 1` is an 8-bit addition, so `ff + 1 = 00` and the carry is simply dropped.
@@ -847,4 +847,4 @@ Forget to clear `edx` and you are dividing a gigantic number you never meant to 
 </p>
 <p align=center><sub>Same bits in, different bits in from the left.</sub></p>
 
-After this lecture: the stack, `push` and `pop`, `call` and `ret`, which is how assembly gets functions.
+After this lecture: [the stack and functions](stack.md), which is how assembly gets organised.

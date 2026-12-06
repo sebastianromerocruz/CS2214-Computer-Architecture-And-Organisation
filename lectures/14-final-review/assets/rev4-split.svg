@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">page size 4 cells: split every address with a divide by 4</text>
+<text x="575" y="64" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">virtual page number = address ÷ 4          offset = address mod 4</text>
+<text x="575" y="104" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">physical address = physical page × 4 + offset</text>
+<rect x="60" y="150" width="1030" height="190" rx="14" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="90" y="190" fill="#57068c" font-size="20" font-weight="700" text-anchor="start">example: address 9</text>
+<text x="90" y="236" fill="#1a1a1a" font-size="23" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">9 ÷ 4 = 2 remainder 1</text>
+<text x="520" y="236" fill="#6d6d6d" font-size="21" font-weight="700" text-anchor="start">virtual page 2, offset 1</text>
+<text x="90" y="278" fill="#1a1a1a" font-size="23" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">TLB: page 2 -> physical page 18</text>
+<text x="620" y="278" fill="#2e7d32" font-size="23" font-weight="700" text-anchor="start">HIT</text>
+<text x="90" y="320" fill="#c1272d" font-size="23" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">18 × 4 + 1 = 73</text>
+</svg>

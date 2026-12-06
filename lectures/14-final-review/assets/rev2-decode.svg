@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">manual 5.1.2, p. 20: look every value up in the table, then ask whether it matters</text>
+<rect x="20" y="42" width="1100" height="32" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="30" y="63.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="start">signal</text>
+<text x="210.0" y="63.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">value</text>
+<text x="260" y="63.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="start">the manual's table says</text>
+<text x="560" y="63.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="start">does it matter?</text>
+<rect x="20" y="74" width="1100" height="36" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="30" y="97.33333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">FUNCalu</text>
+<text x="210.0" y="97.33333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">2</text>
+<text x="260" y="97.33333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">and</text>
+<text x="560" y="97.33333333333333" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="start">no: nothing here uses the ALU result</text>
+<rect x="20" y="110" width="1100" height="36" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="30" y="133.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">MUXalu</text>
+<text x="210.0" y="133.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="260" y="133.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">register</text>
+<text x="560" y="133.33333333333334" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="start">no: same reason</text>
+<rect x="20" y="146" width="1100" height="36" rx="0" fill="#fbeceb" stroke="#c1272d" stroke-width="4"/>
+<text x="30" y="169.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">MUXpc</text>
+<text x="210.0" y="169.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">3</text>
+<text x="260" y="169.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">13-bit immediate</text>
+<text x="560" y="169.33333333333334" fill="#c1272d" font-size="16" font-weight="700" text-anchor="start">yes: pc &lt;- imm</text>
+<rect x="20" y="182" width="1100" height="36" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="30" y="205.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">MUXrf</text>
+<text x="210.0" y="205.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1</text>
+<text x="260" y="205.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">rC</text>
+<text x="560" y="205.33333333333334" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="start">no: only matters for instructions that read registers</text>
+<rect x="20" y="218" width="1100" height="36" rx="0" fill="#fbeceb" stroke="#c1272d" stroke-width="4"/>
+<text x="30" y="241.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">MUXtgt</text>
+<text x="210.0" y="241.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1</text>
+<text x="260" y="241.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">pc+1</text>
+<text x="560" y="241.33333333333334" fill="#c1272d" font-size="16" font-weight="700" text-anchor="start">yes: the value written is pc+1</text>
+<rect x="20" y="254" width="1100" height="36" rx="0" fill="#fbeceb" stroke="#c1272d" stroke-width="4"/>
+<text x="30" y="277.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">MUXdst</text>
+<text x="210.0" y="277.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">2</text>
+<text x="260" y="277.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">literal 7</text>
+<text x="560" y="277.3333333333333" fill="#c1272d" font-size="16" font-weight="700" text-anchor="start">yes: the register written is $7</text>
+<rect x="20" y="290" width="1100" height="36" rx="0" fill="#fbeceb" stroke="#c1272d" stroke-width="4"/>
+<text x="30" y="313.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WErf</text>
+<text x="210.0" y="313.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1</text>
+<text x="260" y="313.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">enable</text>
+<text x="560" y="313.3333333333333" fill="#c1272d" font-size="16" font-weight="700" text-anchor="start">yes: a register is written</text>
+<rect x="20" y="326" width="1100" height="36" rx="0" fill="#fbeceb" stroke="#c1272d" stroke-width="4"/>
+<text x="30" y="349.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEdmem</text>
+<text x="210.0" y="349.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="260" y="349.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">disable</text>
+<text x="560" y="349.3333333333333" fill="#c1272d" font-size="16" font-weight="700" text-anchor="start">yes: memory is not written</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">manual 2.2, p. 4: an immediate is a signed 7-bit number</text>
+<line x1="60" y1="190" x2="1090" y2="190" stroke="#57068c" stroke-width="4" stroke-linecap="round"/>
+<line x1="160" y1="176" x2="160" y2="204" stroke="#57068c" stroke-width="4"/>
+<text x="160" y="236" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">-64</text>
+<line x1="430" y1="176" x2="430" y2="204" stroke="#57068c" stroke-width="4"/>
+<text x="430" y="236" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<line x1="700" y1="176" x2="700" y2="204" stroke="#57068c" stroke-width="4"/>
+<text x="700" y="236" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">63</text>
+<rect x="160" y="166" width="540" height="48" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="430" y="148" fill="#57068c" font-size="20" font-weight="700" text-anchor="middle">what addi and movi can hold: -64 ... 63</text>
+<circle cx="930" cy="190" r="14" fill="#c1272d"/>
+<text x="930" y="238" fill="#c1272d" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">456</text>
+<circle cx="1040" cy="190" r="14" fill="#c1272d"/>
+<text x="1040" y="238" fill="#c1272d" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1099</text>
+<text x="985" y="148" fill="#c1272d" font-size="19" font-weight="700" text-anchor="middle">both too big</text>
+<text x="575" y="300" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle">so movi $1, 1099 cannot be assembled</text>
+<text x="575" y="336" fill="#6d6d6d" font-size="20" font-weight="700" text-anchor="middle">the numbers have to come from memory instead</text>
+</svg>

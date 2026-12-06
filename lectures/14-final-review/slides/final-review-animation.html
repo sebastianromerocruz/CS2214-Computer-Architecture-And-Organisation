@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CS-UY 2214 | Final Exam Review | Animated</title>
+<link rel="stylesheet" href="../../_shared/theme/house.css">
+<style>
+  /* Final exam review on the lecture 10 deck engine. Arrow keys step, shift + arrow jumps a section, n shows the full narration. Open with #4.3. */
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--cream);
+    overflow: hidden;
+  }
+
+  .slide {
+    position: relative;
+    width: 1333px;
+    height: 750px;
+    margin: 0 auto;
+    padding: 40px 64px 76px;
+    box-sizing: border-box;
+    overflow: hidden;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+  }
+
+  .stage {
+    position: relative;
+    margin-top: 18px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .stage .num { color: var(--red); font-weight: 700; font-size: 15px; letter-spacing: 0.04em; }
+  .stage h1 { margin: 0; font-size: 30px; font-weight: 700; }
+
+  .subtitle {
+    margin: 8px 0 0;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--mute);
+  }
+
+  .diagram-wrap {
+    margin-top: 10px;
+    background: #eee6f3;
+    border-radius: 24px;
+    padding: 10px 20px;
+    position: relative;
+  }
+
+  .diagram-wrap .mark { position: absolute; top: 20px; left: 20px; width: 14px; height: 14px; background: #8900e1; }
+
+  svg text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  svg * { transition: opacity 0.35s ease, fill 0.3s ease, stroke 0.3s ease; }
+
+  svg .mv { transition: transform 0.6s ease; }
+
+  .stps {
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    min-height: 38px;
+  }
+
+  .stp {
+    min-width: 120px;
+    text-align: center;
+    padding: 6px 14px;
+    border: 2px solid #d9d9d3;
+    color: var(--mute);
+    font-size: 15px;
+    font-weight: 600;
+    transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+  }
+
+  .stp.active { border-color: var(--red); color: var(--ink); background: #fbeceb; }
+  .stp.done { border-color: var(--ink); color: var(--ink); }
+
+  .narration {
+    margin-top: 12px;
+    font-size: 27px;
+    line-height: 1.3;
+    min-height: 44px;
+  }
+
+  .narration strong { color: var(--red); }
+  .narration code {
+    background: #171715;
+    color: #f7f7f4;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 23px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  .q { font-weight: 700; color: var(--ink); }
+  .q .qm {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 2px 9px;
+    margin-right: 12px;
+    vertical-align: middle;
+  }
+  .q.big { font-size: 26px; line-height: 1.3; }
+  .q.small { font-size: 15px; color: var(--mute); margin-bottom: 8px; font-weight: 600; }
+  .q.small .qm { font-size: 11px; padding: 1px 7px; margin-right: 9px; }
+  .q code { font-size: 0.85em; }
+  .q.small code { background: #e2ded0; color: var(--ink); }
+
+  .slide-footer {
+    position: absolute;
+    bottom: 24px;
+    left: 64px;
+    right: 64px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--faint);
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+  }
+
+  .step-indicator {
+    position: absolute;
+    top: 20px;
+    right: 64px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--mute);
+  }
+
+  .step-indicator .n { color: var(--red); font-weight: 700; }
+
+  .hint {
+    position: absolute;
+    top: 20px;
+    left: 64px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--mute);
+  }
+
+  .hint::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: var(--red);
+  }
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <div class="hint">&larr; / &rarr; step &nbsp;&middot;&nbsp; shift + &larr; / &rarr; section</div>
+  <div class="step-indicator"><span id="sec-wrap">SECTION <span class="n" id="sec-n">1</span> / <span id="sec-total">7</span> &nbsp;&middot;&nbsp; </span>STEP <span class="n" id="step-n">1</span> / <span id="step-total">2</span></div>
+
+  <div class="stage">
+    <span class="num" id="num"></span>
+    <h1 id="title">Final Exam Review</h1>
+  </div>
+  <p class="subtitle" id="subtitle"></p>
+
+  <div class="diagram-wrap">
+    <div class="mark"></div>
+    <svg id="stage" viewBox="0 0 1150 400" width="100%" height="372"></svg>
+  </div>
+
+  <div class="stps" id="chips"></div>
+
+  <div class="narration" id="narration"></div>
+
+  <div class="slide-footer"><span id="foot-left">Final Exam Review</span><span>NYU Tandon | Fall 2026</span></div>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const MONO = "'SF Mono', Menlo, Consolas, monospace";
+  const C = {
+    purple: "#57068c", accent: "#8900e1", dot: "#7b5aa6", ink: "#404040", grey: "#6d6d6d",
+    lgrey: "#9f9f97", red: "#c1272d", bg: "#eee6f3", white: "#ffffff",
+    t1: "#e9d9f5", t2: "#fbeceb", t3: "#e4e3db", t4: "#f3e9ff", t5: "#e2cdf2", t6: "#f7f0ff", t7: "#efe9dc",
+  };
+
+  function E(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function grp(p, op) { const g = E("g", {}, p); g.style.opacity = op === undefined ? 1 : op; return g; }
+  function rect(p, x, y, w, h, o) {
+    o = o || {};
+    const e = E("rect", { x, y, width: w, height: h, rx: o.rx || 0, fill: o.fill || "none", stroke: o.stroke || "none", "stroke-width": o.sw || 0 }, p);
+    if (o.dash) e.setAttribute("stroke-dasharray", o.dash);
+    return e;
+  }
+  function txt(p, x, y, s, o) {
+    o = o || {};
+    const t = E("text", { x, y, fill: o.fill || C.ink, "font-size": o.size || 16, "font-weight": o.weight || 400, "text-anchor": o.anchor || "start" }, p, s);
+    if (o.mono) t.style.fontFamily = MONO;
+    if (o.italic) t.setAttribute("font-style", "italic");
+    if (o.ls) t.setAttribute("letter-spacing", o.ls);
+    if (o.pre) t.style.whiteSpace = "pre";
+    return t;
+  }
+  function ln(p, x1, y1, x2, y2, o) {
+    o = o || {};
+    const e = E("line", { x1, y1, x2, y2, stroke: o.stroke || C.ink, "stroke-width": o.sw || 4, "stroke-linecap": "round" }, p);
+    if (o.dash) e.setAttribute("stroke-dasharray", o.dash);
+    return e;
+  }
+  function path(p, d, o) {
+    o = o || {};
+    return E("path", { d, fill: o.fill || "none", stroke: o.stroke || "none", "stroke-width": o.sw || 0, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+  }
+  function circ(p, cx, cy, r, o) {
+    o = o || {};
+    return E("circle", { cx, cy, r, fill: o.fill || "none", stroke: o.stroke || "none", "stroke-width": o.sw || 0 }, p);
+  }
+  function poly(p, pts, o) {
+    o = o || {};
+    return E("polygon", { points: pts, fill: o.fill || "none", stroke: o.stroke || "none", "stroke-width": o.sw || 0, "stroke-linejoin": "round" }, p);
+  }
+  function vis(el, on) { el.style.opacity = on ? 1 : 0; }
+  function arrowhead(p, x, y, dir, fill) {
+    // dir: "r","l","d","u"
+    const pts = { r: [x, y, x - 12, y - 7, x - 12, y + 7], l: [x, y, x + 12, y - 7, x + 12, y + 7],
+                  d: [x, y, x - 7, y - 12, x + 7, y - 12], u: [x, y, x - 7, y + 12, x + 7, y + 12] }[dir];
+    return poly(p, pts.join(","), { fill: fill || C.ink });
+  }
+
+  const scenes = [];
+  function scene(def) { scenes.push(def); }
+
+  // ================= 10 caching deck =================
+  // ---------- helpers for this deck ----------
+  const ASSET = "fig/";
+  function figScene(cfg) {
+    return {
+      num: cfg.num, title: cfg.title, subtitle: cfg.subtitle, chips: cfg.chips || [], steps: cfg.steps,
+      build(g) {
+        const r = { imgs: {} };
+        cfg.steps.forEach((s) => {
+          if (!s.img || r.imgs[s.img]) return;
+          const im = E("image", { x: 0, y: 0, width: 1150, height: 400, preserveAspectRatio: "xMidYMid meet" }, g);
+          im.setAttributeNS("http://www.w3.org/1999/xlink", "href", ASSET + s.img);
+          im.setAttribute("href", ASSET + s.img);
+          im.style.opacity = 0;
+          r.imgs[s.img] = im;
+        });
+        return r;
+      },
+      render(s, r) { for (const k in r.imgs) vis(r.imgs[k], k === s.img); },
+    };
+  }
+  // table scene: cols = [{h, x, anchor, mono, w}], rows = arrays of strings; step: rows = how many rows are showing, hl = highlighted row indices
+  function tableScene(cfg) {
+    const RH = cfg.rh || 34, Y0 = cfg.y0 || 26, FS = cfg.fs || 15;
+    return {
+      num: cfg.num, title: cfg.title, subtitle: cfg.subtitle, chips: cfg.chips || [], steps: cfg.steps,
+      build(g) {
+        const r = { rows: [], bgs: [] };
+        const W = cfg.cols[cfg.cols.length - 1].x + cfg.cols[cfg.cols.length - 1].w + 20 - cfg.cols[0].x;
+        cfg.cols.forEach((c) => txt(g, c.x, Y0 - 8, c.h, { size: 12, weight: 700, fill: C.purple, ls: 1.5, anchor: c.anchor || "start" }));
+        ln(g, cfg.cols[0].x - 10, Y0, cfg.cols[0].x - 10 + W, Y0, { stroke: C.purple, sw: 2 });
+        cfg.rows.forEach((row, i) => {
+          const gg = grp(g, 0); r.rows.push(gg);
+          const y = Y0 + i * RH;
+          r.bgs.push(rect(gg, cfg.cols[0].x - 10, y + 3, W, RH - 4, { rx: 6, fill: "none" }));
+          row.forEach((cell, ci) => {
+            const c = cfg.cols[ci];
+            txt(gg, c.x, y + RH / 2 + 5, cell, { pre: true, size: c.size || FS, mono: !!c.mono, weight: c.bold ? 700 : 400, fill: c.bold ? C.purple : C.ink, anchor: c.anchor || "start" });
+          });
+        });
+        return r;
+      },
+      render(s, r) {
+        const n = s.rows === undefined ? cfg.rows.length : s.rows, hl = s.hl || [];
+        r.rows.forEach((gg, i) => vis(gg, i < n));
+        r.bgs.forEach((b, i) => b.setAttribute("fill", hl.indexOf(i) >= 0 ? C.t2 : "none"));
+      },
+    };
+  }
+
+
+  function mixScene(cfg, subs) {
+    return {
+      num: cfg.num, title: cfg.title, subtitle: cfg.subtitle, chips: cfg.chips || [], steps: cfg.steps,
+      build(g) {
+        const r = { subs: {}, gs: {} };
+        for (const k in subs) { const gg = grp(g, 0); r.gs[k] = gg; r.subs[k] = subs[k].build(gg); }
+        return r;
+      },
+      render(s, r) {
+        for (const k in subs) { vis(r.gs[k], s.sub === k); if (s.sub === k) subs[k].render(s, r.subs[k]); }
+      },
+    };
+  }
+  const tb = (c) => tableScene(Object.assign({ steps: [{}] }, c));
+  const fg = (imgs) => figScene({ steps: imgs.map((i) => ({ img: i })) });
+
+  const trn = (el, ms) => { el.style.transition = "opacity " + ms + "ms, fill " + ms + "ms, stroke " + ms + "ms"; return el; };
+  const growX = (el, ms) => { el.style.transformBox = "fill-box"; el.style.transformOrigin = "0% 50%"; el.style.transform = "scaleX(0)"; el.style.transition = "transform " + ms + "ms ease, opacity 0.3s"; return el; };
+  const PC5 = ["#e2cdf2", "#d9e8fb", "#fbe9ea", "#e4f3e1", "#fff1cf"];
+
+  // ---- cards, for short lists of points
+  const cd = (head, lines, mono) => ({ head, lines: lines || [], mono: !!mono });
+  const cardSub = {
+    build(g) {
+      const r = {};
+      rect(g, 130, 40, 890, 300, { rx: 24, fill: C.white, stroke: C.purple, sw: 7 });
+      r.head = txt(g, 575, 135, "", { size: 42, weight: 700, fill: "#171715", anchor: "middle" });
+      rect(g, 505, 160, 140, 6, { rx: 3, fill: C.accent });
+      r.lines = [0, 1, 2, 3].map((i) => txt(g, 575, 218 + i * 34, "", { size: 21, fill: C.grey, anchor: "middle" }));
+      return r;
+    },
+    render(s, r) {
+      const c = s.card || {};
+      r.head.textContent = c.head || "";
+      r.head.setAttribute("font-size", (c.head || "").length > 30 ? 30 : 40);
+      r.lines.forEach((t, i) => { t.textContent = (c.lines || [])[i] || ""; });
+    },
+  };
+
+  const flowSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const B = s.boxes || [], hot = s.hot || [], lab = s.lab || {}, dim = s.dim || [];
+      const n = B.length, W = Math.min(n <= 3 ? 280 : 170, Math.floor((1100 - 40 * (n - 1)) / n)), gap = (1100 - W * n) / Math.max(1, n - 1), x0 = 25, y = 130, H = 78;
+      B.forEach((name, i) => {
+        const x = x0 + i * (W + gap), on = hot.indexOf(i) >= 0, dm = dim.indexOf(i) >= 0;
+        rect(g, x, y, W, H, { rx: 14, fill: on ? C.t1 : C.white, stroke: on ? C.purple : (dm ? "#d9d9d3" : C.lgrey), sw: on ? 6 : 3 });
+        txt(g, x + W / 2, y + H / 2 + 7, name, { size: Math.min(20, Math.floor((W - 16) / (name.length * 0.6))), weight: 700, fill: dm ? C.lgrey : C.ink, anchor: "middle" });
+        if (lab[i]) lab[i].split("|").forEach((l, k) => txt(g, x + W / 2, y + H + 28 + k * 24, l, { size: 17, weight: 700, mono: true, fill: on ? C.red : C.grey, anchor: "middle" }));
+        if (i < n - 1) {
+          const lit = hot.indexOf(i) >= 0 && hot.indexOf(i + 1) >= 0, col = lit ? C.red : "#c9c9c1";
+          ln(g, x + W + 6, y + H / 2, x + W + gap - 10, y + H / 2, { stroke: col, sw: lit ? 5 : 3 }); arrowhead(g, x + W + gap - 4, y + H / 2, "r", col);
+        }
+      });
+      if (s.note) txt(g, 575, 80, s.note, { size: 22, weight: 700, fill: C.purple, anchor: "middle" });
+      if (s.say) txt(g, 575, 372, s.say, { size: 21, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+
+  // an address cut into labelled fields. step: bar = [[name, bits, note]], bar2 likewise; hot = lit field indices
+  const barSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const draw = (bar, y, title, hot) => {
+        if (!bar) return;
+        const tot = bar.reduce((a, b) => a + b[1], 0), X0 = 90, W = 970; let x = X0;
+        txt(g, 90, y - 10, title, { size: 15, weight: 700, fill: C.purple, ls: 1 });
+        bar.forEach((f, i) => {
+          const w = W * f[1] / tot, on = !hot || hot.indexOf(i) >= 0;
+          rect(g, x, y, w - 4, 60, { rx: 10, fill: on ? PC5[i % 5] : "#f4f4f0", stroke: C.purple, sw: on ? 4 : 2 });
+          txt(g, x + w / 2 - 2, y + 28, f[0], { size: w < 120 ? 15 : 20, weight: 700, fill: on ? C.ink : C.lgrey, anchor: "middle" });
+          txt(g, x + w / 2 - 2, y + 49, f[1] + (f[1] === 1 ? " bit" : " bits"), { size: 14, mono: true, fill: C.grey, anchor: "middle" });
+          if (f[2]) txt(g, x + w / 2 - 2, y + 86, f[2], { size: 16, weight: 700, mono: true, fill: on ? C.red : C.lgrey, anchor: "middle" });
+          x += w;
+        });
+      };
+      if (s.bar3) { draw(s.bar, 50, s.t1, s.hot); draw(s.bar2, 160, s.t2, s.hot2); draw(s.bar3, 270, s.t3, s.hot3); }
+      else { draw(s.bar, 70, s.t1 || "virtual address", s.hot); draw(s.bar2, 230, s.t2 || "physical address", s.hot2); }
+      if (s.bar2 && s.link) { ln(g, 600, 170, 600, 224, { stroke: C.red, sw: 4 }); arrowhead(g, 600, 226, "d", C.red); txt(g, 620, 205, s.link, { size: 17, weight: 700, fill: C.red }); }
+      if (s.say) txt(g, 575, 372, s.say, { size: 21, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+
+  // ---- x86 visuals ----
+
+  // ---- syntax highlighting for the code panels ----
+  const SYN = { mn: "#57068c", reg: "#0b6fb8", num: "#b45f06", dir: "#c1272d", str: "#2e7d32", cmt: "#8a8a82", lab: "#00796b", addr: "#9f9f97", flag: "#6d6d6d" };
+  const MN = "mov add sub inc dec imul cmp jmp jge je jne call ret int push pop lea xor jae ja jb jbe lw sw addi movi halt jr jal j jeq slt slti nop";
+  const SYNRE = new RegExp([
+    "(;.*$|#.*$)",                                                   // 1 comment
+    "(\"[^\"]*\")",                                              // 2 string
+    "(<[A-Za-z_0-9]+>)",                                        // 3 <label> reference
+    "(\\b0x[0-9a-fA-F]+\\b|\\b[0-9][0-9a-fA-F]*h\\b|\\b[0-9]+\\b)", // 4 number
+    "(\\$[0-7]|\\b(?:e?[abcd]x|[abcd][hl]|e?[sb]p|e?[sd]i|eip|eflags)\\b)", // 5 register
+    "(\\.fill\\b|\\b(?:byte|word|dword|qword|section|global|extern|equ|db|dw|dd|dq|resb|resw|resd|resq)\\b)", // 6 directive or size
+    "(\\b[A-Za-z_][A-Za-z_0-9]*\\b)",                           // 7 other word
+  ].join("|"), "g");
+  function synLine(p, x, y, line, o) {
+    const t = E("text", { x, y, "font-size": o.size, "font-weight": 400, fill: C.ink }, p);
+    t.style.fontFamily = MONO; t.style.whiteSpace = "pre"; if (o.op !== undefined) t.setAttribute("opacity", o.op);
+    const add = (str, col, bold, ital) => { if (!str) return; const sp = E("tspan", { fill: col }, t, str); if (bold || o.bold) sp.setAttribute("font-weight", 700); if (ital) sp.setAttribute("font-style", "italic"); };
+    const mnSet = MN.split(" ");
+    const dis = /^\s*[0-9a-f]+:\s+(?:[0-9a-f]{2}\s)+/.exec(line);          // a disassembly line: address, bytes, then the instruction
+    let rest = line;
+    if (dis) { const m = /^(\s*[0-9a-f]+:)(\s+(?:[0-9a-f]{2}\s?)+)/.exec(line); add(m[1], SYN.addr); add(m[2], SYN.flag); rest = line.slice(m[0].length); }
+    else if (/^\s*(nasm|ld|gcc)\b/.test(line)) { rest.split(/(\s+)/).forEach((w, i) => add(w, i === 0 ? SYN.mn : (/^-/.test(w) ? SYN.flag : (/\.(asm|o|c)$/.test(w) ? SYN.str : C.ink)), i === 0)); return t; }
+    else if (/^\s*[A-Za-z_][A-Za-z_0-9]*:/.test(line) && !/^\s*(\w+):\s*(db|dw|dd|dq|resb|resw|resd|resq|equ)\b/.test(line) || /^\s*[0-9a-f]+ <\w+>:/.test(line)) {
+      const m = /^(\s*[0-9a-f]+ )?(<?\w+>?:)/.exec(line); if (m) { if (m[1]) add(m[1], SYN.addr); add(m[2], SYN.lab, true); rest = line.slice(m[0].length); }
+    } else { const m = /^(\s*)([A-Za-z_][A-Za-z_0-9]*:)(?=\s*(?:db|dw|dd|dq|resb|resw|resd|resq|equ))/.exec(line) || /^(\s*)([A-Za-z_][A-Za-z_0-9]*)(?=\s+equ\b)/.exec(line); if (m) { add(m[1], C.ink); add(m[2], SYN.lab, true); rest = line.slice(m[0].length); } }
+    let first = true, last = 0, m; SYNRE.lastIndex = 0;
+    while ((m = SYNRE.exec(rest))) {
+      add(rest.slice(last, m.index), C.ink); last = m.index + m[0].length;
+      if (m[1]) add(m[0], SYN.cmt, false, true);
+      else if (m[2]) add(m[0], SYN.str);
+      else if (m[3]) add(m[0], SYN.lab);
+      else if (m[4]) add(m[0], SYN.num);
+      else if (m[5]) add(m[0], SYN.reg);
+      else if (m[6]) add(m[0], SYN.dir, true);
+      else add(m[0], first && mnSet.indexOf(m[0]) >= 0 ? SYN.mn : C.ink, first && mnSet.indexOf(m[0]) >= 0);
+      if (m[7] || m[4] || m[5] || m[6]) first = false;
+    }
+    add(rest.slice(last), C.ink);
+    return t;
+  }
+
+  // code panel. step: t (small title), code (lines), hl (lit line indices), ann ({line: text}), annx, cmt (shown in grey), say
+  const codeSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const L = s.code || [], big = L.length <= 9, rh = big ? 34 : 27, fs = big ? 22 : 18, y0 = s.t ? 62 : 46, hl = s.hl || [], ann = s.ann || {};
+      rect(g, 20, y0 - 26, 1110, rh * L.length + 22, { rx: 14, fill: C.white, stroke: C.purple, sw: 3 });
+      if (s.t) txt(g, 30, 30, s.t, { size: 13, weight: 700, mono: true, fill: C.grey, ls: 1 });
+      L.forEach((l, i) => {
+        const y = y0 + i * rh, on = hl.indexOf(i) >= 0;
+        if (on) rect(g, 28, y - rh + 10, 1094, rh - 2, { rx: 6, fill: C.t1 });
+        synLine(g, 44, y, l, { size: fs, bold: on, op: (hl.length && !on) ? 0.45 : undefined });
+        if (ann[i]) txt(g, s.annx || 600, y, ann[i], { size: big ? 18 : 16, weight: 700, fill: C.red });
+      });
+      if (s.say) txt(g, 575, 376, s.say, { size: 21, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+
+  // one 32-bit register as four bytes with nested names. step: reg (name), val (8 hex digits), code, say,
+  // hot ("eax" | "ax" | "ah" | "al"), chg (byte indices 0..3, 0 = most significant, tinted), names (show brackets)
+  const regSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const nm = s.reg || "eax", v = (s.val || "00000000"), hot = s.hot, chg = s.chg || [];
+      const bx = (i) => 100 + i * 245, BW = 235, y = 120, H = 80;
+      const cover = { eax: [0, 1, 2, 3], ax: [2, 3], ah: [2], al: [3] }, cov = hot ? cover[hot] : [];
+      if (s.code) txt(g, 575, 56, s.code, { size: 30, weight: 700, mono: true, fill: C.ink, anchor: "middle" });
+      if (s.code2) txt(g, 575, 90, s.code2, { size: 18, fill: C.grey, anchor: "middle", italic: true });
+      for (let i = 0; i < 4; i++) {
+        const c = chg.indexOf(i) >= 0, on = cov.indexOf(i) >= 0;
+        rect(g, bx(i), y, BW, H, { rx: 12, fill: c ? C.t2 : (on ? C.t1 : C.white), stroke: c ? C.red : C.purple, sw: c ? 6 : 3 });
+        txt(g, bx(i) + BW / 2, y + 54, v.substr(i * 2, 2), { size: 40, weight: 700, mono: true, fill: C.ink, anchor: "middle" });
+        txt(g, bx(i) + BW / 2, y - 8, "byte " + (3 - i), { size: 13, mono: true, fill: C.lgrey, anchor: "middle" });
+      }
+      if (s.names !== false) {
+        const br = (a, b, yy, label, key) => {
+          const on = hot === key, col = on ? C.red : C.grey, x1 = bx(a) + 4, x2 = bx(b) + BW - 4;
+          ln(g, x1, yy, x2, yy, { stroke: col, sw: on ? 5 : 3 });
+          ln(g, x1, yy - 8, x1, yy, { stroke: col, sw: on ? 5 : 3 }); ln(g, x2, yy - 8, x2, yy, { stroke: col, sw: on ? 5 : 3 });
+          txt(g, (x1 + x2) / 2, yy + 26, label, { size: 22, weight: 700, mono: true, fill: col, anchor: "middle" });
+        };
+        const p = nm.slice(1);
+        br(0, 3, 232, nm + " (32 bits)", "eax");
+        br(2, 3, 290, p + " (16)", "ax");
+        if (/^e[abcd]x$/.test(nm)) { br(2, 2, 340, p[0] + "h (8)", "ah"); br(3, 3, 340, p[0] + "l (8)", "al"); }
+      }
+      if (s.say) txt(g, 575, 376, s.say, { size: 21, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+
+  // bytes in memory. step: reg {name, val}, cells (hex strings), chars (strings under the cells), pre (label prefix), map ([[regByte(0=MSB), cell]]),
+  // hot (cell indices lit), chg, first (index of first cell label), say, code
+  const memSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const cells = s.cells || [], n = Math.max(cells.length, 4), CW = Math.min(150, Math.floor(1000 / n) - 10), x0 = 575 - (n * (CW + 10) - 10) / 2, hot = s.hot || [], chg = s.chg || [];
+      const cx = (i) => x0 + i * (CW + 10);
+      if (s.code) txt(g, 575, 34, s.code, { size: 24, weight: 700, mono: true, fill: C.ink, anchor: "middle" });
+      let rx = null;
+      if (s.reg) {
+        const nb = s.reg.val.length / 2, RW = 120, rx0 = 575 - (nb * (RW + 10) - 10) / 2; rx = (i) => rx0 + i * (RW + 10) + RW / 2;
+        txt(g, rx0 - 14, 106, s.reg.name, { size: 24, weight: 700, mono: true, fill: C.purple, anchor: "end" });
+        for (let i = 0; i < nb; i++) {
+          rect(g, rx0 + i * (RW + 10), 70, RW, 56, { rx: 10, fill: C.white, stroke: C.purple, sw: 3 });
+          txt(g, rx(i), 108, s.reg.val.substr(i * 2, 2), { size: 28, weight: 700, mono: true, fill: C.ink, anchor: "middle" });
+        }
+        (s.map || []).forEach((m) => {
+          const a = [rx(m[0]), 132], b = [cx(m[1]) + CW / 2, 222];
+          ln(g, a[0], a[1], b[0], b[1], { stroke: C.red, sw: 3 });
+          if (s.up) arrowhead(g, a[0], a[1], "u", C.red); else arrowhead(g, b[0], b[1], "d", C.red);
+        });
+      }
+      for (let i = 0; i < n; i++) {
+        const c = cells[i], on = hot.indexOf(i) >= 0, ch = chg.indexOf(i) >= 0;
+        rect(g, cx(i), 226, CW, 62, { rx: 10, fill: ch ? C.t2 : (on ? C.t1 : (c === undefined ? "#f4f4f0" : C.white)), stroke: ch ? C.red : (c === undefined ? "#d9d9d3" : C.purple), sw: ch ? 6 : 3 });
+        if (c !== undefined) txt(g, cx(i) + CW / 2, 268, c, { size: 30, weight: 700, mono: true, fill: C.ink, anchor: "middle" });
+        txt(g, cx(i) + CW / 2, 314, (s.pre || "foobar") + "+" + i, { size: 15, mono: true, fill: C.grey, anchor: "middle" });
+        if (s.chars && s.chars[i] !== undefined) txt(g, cx(i) + CW / 2, 338, s.chars[i], { size: 20, mono: true, weight: 700, fill: C.purple, anchor: "middle" });
+      }
+      if (s.say) txt(g, 575, 376, s.say, { size: 21, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+
+  // an instruction cut into labelled parts. step: parts [[text, label]], hot (indices), say, note
+  const anaSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const P = s.parts || [], hot = s.hot, n = P.length, W = 250, gap = 36, x0 = 575 - (n * W + (n - 1) * gap) / 2;
+      if (s.note) txt(g, 575, 70, s.note, { size: 22, weight: 700, fill: C.purple, anchor: "middle" });
+      P.forEach((p, i) => {
+        const x = x0 + i * (W + gap), on = !hot || hot.indexOf(i) >= 0;
+        rect(g, x, 110, W, 90, { rx: 14, fill: on ? PC5[i % 5] : "#f4f4f0", stroke: C.purple, sw: on ? 5 : 3 });
+        txt(g, x + W / 2, 168, p[0], { size: Math.min(40, Math.floor((W - 20) / (p[0].length * 0.62))), weight: 700, mono: true, fill: on ? C.ink : C.lgrey, anchor: "middle" });
+        txt(g, x + W / 2, 236, p[1], { size: 19, weight: 700, fill: on ? C.red : C.lgrey, anchor: "middle" });
+        if (p[2]) txt(g, x + W / 2, 262, p[2], { size: 15, fill: C.grey, anchor: "middle" });
+      });
+      if (s.say) txt(g, 575, 372, s.say, { size: 21, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+  // ---- lean slides: little text, large type ----
+  // a short card: head, up to 4 short lines. step.card = { head, lines, mono }
+  const leanSub = {
+    // Bauhaus grid: a narrow left column for the head, a ruled right column for the points.
+    // Flush left, one accent, no frame. Reads top to bottom, left to right.
+    build(g) {
+      const r = {};
+      rect(g, 70, 56, 96, 10, { fill: C.red });
+      r.head = [0, 1, 2, 3].map(() => txt(g, 70, 120, "", { size: 46, weight: 700, fill: "#171715", anchor: "start" }));
+      r.vl = rect(g, 456, 56, 2, 296, { fill: C.lgrey });
+      r.endr = rect(g, 490, 352, 600, 2, { fill: C.lgrey });
+      r.rules = [0, 1, 2, 3].map(() => rect(g, 490, 56, 600, 2, { fill: C.lgrey }));
+      r.nums = [0, 1, 2, 3].map(() => txt(g, 490, 100, "", { size: 20, weight: 700, mono: true, fill: C.red, anchor: "start" }));
+      r.lines = [0, 1, 2, 3].map(() => txt(g, 544, 100, "", { size: 32, fill: "#171715", anchor: "start" }));
+      return r;
+    },
+    render(s, r) {
+      const c = s.card || {}, L = c.lines || [], n = Math.max(L.length, 1);
+      const head = c.head || "", hs = 44, maxc = 15;
+      const hl = [];
+      head.split(/(?<=:) /).forEach((seg) => { let cur = ""; seg.split(" ").forEach((w) => { if (cur && (cur + " " + w).length > maxc) { hl.push(cur); cur = w; } else cur = cur ? cur + " " + w : w; }); if (cur) hl.push(cur); });
+      r.head.forEach((t, i) => { t.textContent = hl[i] || ""; t.setAttribute("y", 128 + i * (hs + 8)); t.setAttribute("font-size", hs); });
+      const h = Math.min(92, 296 / n);
+      r.vl.setAttribute("height", n * h); r.endr.setAttribute("y", 56 + n * h - 2);
+      r.lines.forEach((t, i) => {
+        const on = i < L.length, top = 56 + i * h;
+        r.rules[i].setAttribute("y", top); r.rules[i].setAttribute("opacity", on ? 1 : 0);
+        r.nums[i].textContent = on ? String(i + 1) : ""; r.nums[i].setAttribute("y", top + h / 2 + 7);
+        const sz = 28;
+        t.textContent = L[i] || ""; t.setAttribute("y", top + h / 2 + 11); t.setAttribute("font-size", sz);
+        t.style.fontFamily = c.mono ? MONO : "";
+      });
+    },
+  };
+  const ASSETS = "../assets/";
+  // ready-made diagrams from ../assets. step.img = file name
+  const VFIGS = ["man-p13-jr", "man-p15-jal", "man-p20-table", "man-p22-arrows", "man-p23-exec", "man-p23-top", "man-p23-wb", "man-p4-imm", "rev1-narrow", "rev1-question", "rev2-question", "rev3-idea", "rev3-math", "rev3-question", "rev3-split", "rev3-trace", "rev4-question", "rev4-split", "rev4-table-2", "rev4-table-3", "rev4-table-4", "rev4-table-5", "rev4-table-6", "rev5-question", "rev5-trace-1", "rev5-trace-2", "rev5-trace-3", "rev5-trace-4"];
+  const vfigSub = {
+    build(g) {
+      const r = {};
+      VFIGS.forEach((n) => {
+        const im = E("image", { x: 0, y: 0, width: 1150, height: 392, preserveAspectRatio: "xMidYMid meet" }, g);
+        im.setAttributeNS("http://www.w3.org/1999/xlink", "href", ASSETS + n + ".svg"); im.setAttribute("href", ASSETS + n + ".svg");
+        im.style.opacity = 0; r[n] = im;
+      });
+      return r;
+    },
+    render(s, r) { for (const k in r) vis(r[k], k === s.img); },
+  };
+  const xs = (extra) => Object.assign({ vfig: vfigSub, lean: leanSub, card: cardSub, code: codeSub, reg: regSub, mem: memSub, ana: anaSub, flow: flowSub, bar: barSub }, extra || {});
+
+  // ================= final exam review =================
+  scene(mixScene(Object.assign({"num": "1", "title": "Problem 1: Multicycle Control Lines", "subtitle": "Five stages of control lines; which instruction?", "chips": ["The question", "Match the states", "The answer"]}, { steps: [{"sub": "vfig", "img": "rev1-question", "chip": 1, "cap": "Which instruction sets these lines?", "narrate": "We get the control lines for all five stages of the multicycle E20. Which instruction is it?"}, {"sub": "vfig", "img": "man-p23-top", "chip": 2, "cap": "Page 23: fetch is state 0, decode is state 1.", "narrate": "Open the manual to page 23. Fetch matches state 0, which every instruction shares. Decode matches state 1."}, {"sub": "vfig", "img": "man-p23-exec", "chip": 2, "cap": "Execute is state 4. Memory is empty.", "narrate": "Execute matches state 4, and the box after it, state 7, is empty. So ignore the memory lines in the question: they're a distraction."}, {"sub": "vfig", "img": "man-p23-wb", "chip": 2, "cap": "Writeback is state 12.", "narrate": "Writeback matches state 12: the <code>pc</code> takes the ALU output."}, {"sub": "vfig", "img": "man-p22-arrows", "chip": 3, "cap": "Page 22: who uses these states?", "narrate": "Page 22 is the same diagram, with instruction names on the arrows. Check who can reach states 1, 4 and 12."}, {"sub": "vfig", "img": "rev1-narrow", "chip": 3, "cap": "Only jr is in all three lists.", "narrate": "State 1 rules out <code>j</code> and <code>jal</code>. State 4 rules out the immediate instructions. State 12 allows only <code>j</code> and <code>jr</code>. That leaves <code>jr</code>."}, {"sub": "vfig", "img": "man-p13-jr", "chip": 3, "cap": "Answer: jr.", "narrate": "The answer is <strong>jr</strong>, and page 13 confirms it: <code>pc</code> gets the value in a register."}] }), xs()));
+  scene(mixScene(Object.assign({"num": "2", "title": "Problem 2: Single-Cycle Control Lines", "subtitle": "Eight control lines; which instruction?", "chips": ["The question", "Read the lines", "The answer"]}, { steps: [{"sub": "vfig", "img": "rev2-question", "chip": 1, "cap": "Which instruction sets these eight lines?", "narrate": "Same kind of question, now for the single-cycle E20. Which instruction is it?"}, {"sub": "vfig", "img": "man-p20-table", "chip": 2, "cap": "Page 20: look up each value.", "narrate": "Look up each value on page 20. The <code>pc</code> takes the immediate, <code>$7</code> gets <code>pc + 1</code>, and memory isn't written. The other three lines only affect the ALU, which nobody uses here."}, {"sub": "vfig", "img": "man-p15-jal", "chip": 3, "cap": "Answer: jal.", "narrate": "Jump to an immediate and save <code>pc + 1</code> in <code>$7</code>: that's <strong>jal</strong>, page 15. The official solution says the immediate is sign-extended, but the manual says zero-extended."}] }), xs()));
+  scene(mixScene(Object.assign({"num": "3", "title": "Problem 3: Two Caches", "subtitle": "One reference that misses L1 and hits L2.", "chips": ["The question", "Split the address", "The program"]}, { steps: [{"sub": "vfig", "img": "rev3-question", "chip": 1, "cap": "Make one load miss in L1 and hit in L2.", "narrate": "We have two empty caches. Write the shortest program where one access misses in L1 but hits in L2."}, {"sub": "vfig", "img": "rev3-split", "chip": 2, "cap": "Offset, index, tag.", "narrate": "Split the 13-bit address. L1 has 1 offset bit and 3 index bits; L2 has 2 and 2. Both have 9 tag bits left."}, {"sub": "vfig", "img": "rev3-idea", "chip": 2, "cap": "One L2 block covers two L1 blocks.", "narrate": "L2 blocks are twice as big. So load one cell, then load its neighbour in the next L1 block. L1 hasn't seen it, but L2 has."}, {"sub": "vfig", "img": "rev3-math", "chip": 3, "cap": "Addresses 20 and 22.", "narrate": "Cells 20 and 22 work. They're in different blocks in L1, but the same block in L2."}, {"sub": "code", "code": ["# on L1: miss, block 10, row 2, tag 1", "# on L2: miss, block 5, row 1, tag 1", "lw $1, 20($0)", "", "# on L1: miss, block 11, row 3, tag 1", "# on L2: hit, block 5, row 1, tag 1", "lw $1, 22($0)", "", "halt"], "chip": 3, "cap": "Two loads and a halt.", "narrate": "So the program is two loads and a <code>halt</code>. The comments give the block, row and tag, as the question asks.", "t": "THE PROGRAM", "hl": [2, 6, 8]}, {"sub": "vfig", "img": "rev3-trace", "chip": 3, "cap": "Miss, miss; then miss, hit.", "narrate": "Check it. The first load misses in both. The second misses in L1 and hits in L2."}] }), xs()));
+  scene(mixScene(Object.assign({"num": "4", "title": "Problem 4: The TLB", "subtitle": "Six accesses, 4-cell pages.", "chips": ["The question", "Split the address", "One by one"]}, { steps: [{"sub": "vfig", "img": "rev4-question", "chip": 1, "cap": "Six addresses: hit or miss?", "narrate": "For each address: is it a TLB hit, and if so, what's the physical address?"}, {"sub": "vfig", "img": "rev4-split", "chip": 2, "cap": "Address 9: hit, physical address 73.", "narrate": "Pages are 4 cells, so divide by 4. Address 9 is page 2, offset 1. Page 2 maps to 18, so the address is 18 times 4, plus 1: 73."}, {"sub": "vfig", "img": "rev4-table-2", "chip": 3, "cap": "72: miss.", "narrate": "72 is page 18, which isn't in the TLB. A miss, so no physical address. Page 18 does get loaded now."}, {"sub": "vfig", "img": "rev4-table-3", "chip": 3, "cap": "26: hit, physical address 18.", "narrate": "26 is page 6, offset 2. Page 6 maps to 4, so the address is 18."}, {"sub": "vfig", "img": "rev4-table-4", "chip": 3, "cap": "17: miss.", "narrate": "17 is an address, not a page number. It's in page 4, which isn't there: a miss."}, {"sub": "vfig", "img": "rev4-table-5", "chip": 3, "cap": "48: hit, physical address 48.", "narrate": "48 is page 12, offset 0. Page 12 maps to 12, so the address is 48."}, {"sub": "vfig", "img": "rev4-table-6", "chip": 3, "cap": "74: hit, physical page unknown.", "narrate": "74 is page 18, which we loaded on 72, so it's a hit. We never learned its physical page, though."}] }), xs()));
+  scene(mixScene(Object.assign({"num": "5", "title": "Problem 5: Sum and Maximum in x86", "subtitle": "A loop over a zero-terminated array of dwords.", "chips": ["The question", "The code", "Trace"]}, { steps: [{"sub": "vfig", "img": "rev5-question", "chip": 1, "cap": "Sum in eax, largest in ebx.", "narrate": "Loop over an array that ends in zero. Leave the sum in <code>eax</code> and the largest value in <code>ebx</code>."}, {"sub": "code", "code": ["mov eax, 0          ; initialize sum", "mov ebx, 0          ; initialize max", "mov ecx, num_array  ; point at the first element", "again:", "    mov edx, [ecx]  ; read array element", "    cmp edx, 0      ; are we at end of array?", "    je done", "    add ecx, 4      ; move to next item"], "chip": 2, "cap": "Set up, then read an element.", "narrate": "Zero <code>eax</code> and <code>ebx</code>, and point <code>ecx</code> at the array. Each time round, read an element into <code>edx</code>, stop if it's zero, and move ahead 4 bytes.", "t": "THE LOOP, PART 1", "hl": [0, 1, 2, 3, 4, 5, 6, 7]}, {"sub": "code", "code": ["    add eax, edx    ; update sum", "    cmp ebx, edx    ; update max", "    jae again       ; ebx >= edx: nothing to change", "    mov ebx, edx    ; otherwise edx is the new max", "    jmp again", "done:"], "chip": 2, "cap": "Add it, and keep the larger.", "narrate": "Add the element to the sum. If <code>ebx</code> is already at least as big, loop; otherwise copy <code>edx</code> into it first. Use <code>jae</code> because the values are unsigned.", "t": "THE LOOP, PART 2", "hl": [0, 1, 2, 3, 4]}, {"sub": "vfig", "img": "rev5-trace-1", "chip": 3, "cap": "Read 45.", "narrate": "Read 45. The sum is 45, and so is the maximum."}, {"sub": "vfig", "img": "rev5-trace-2", "chip": 3, "cap": "Read 99.", "narrate": "Read 99. The sum is 144, and the maximum is now 99."}, {"sub": "vfig", "img": "rev5-trace-3", "chip": 3, "cap": "Read 8190.", "narrate": "Read 8190. The sum is 8334, and the maximum is 8190."}, {"sub": "vfig", "img": "rev5-trace-4", "chip": 3, "cap": "Read 0: done.", "narrate": "Read zero, so we're done: <code>eax</code> is 8334 and <code>ebx</code> is 8190."}] }), xs()));
+  scene(mixScene(Object.assign({"num": "6", "title": "Problem 6: Store 1099 in Cell 456", "subtitle": "Seven instructions at most, then halt.", "chips": ["The question", "The obstacle", "The program"]}, { steps: [{"sub": "lean", "card": {"head": "Problem 6", "lines": ["store 1099 at memory cell 456", "then halt", "at most seven instructions"], "mono": false}, "chip": 1, "cap": "Store 1099 at cell 456, then halt.", "narrate": "Store 1099 in memory cell 456, then halt, in at most seven instructions."}, {"sub": "vfig", "img": "man-p4-imm", "chip": 2, "cap": "Page 4: immediates only go from -64 to 63.", "narrate": "Immediates only go from -64 to 63, so neither number fits. Page 4 says what to do: keep them in memory and use <code>lw</code>."}, {"sub": "code", "code": ["lw $1, value($0)       # $1 <- 1099", "lw $2, address($0)     # $2 <- 456", "sw $1, 0($2)           # Mem[456] <- 1099", "halt", "value:", "    .fill 1099", "address:", "    .fill 456"], "chip": 3, "cap": "Load both numbers.", "narrate": "Load 1099 into <code>$1</code> and 456 into <code>$2</code>.", "t": "THE PROGRAM", "hl": [0, 1]}, {"sub": "code", "code": ["lw $1, value($0)       # $1 <- 1099", "lw $2, address($0)     # $2 <- 456", "sw $1, 0($2)           # Mem[456] <- 1099", "halt", "value:", "    .fill 1099", "address:", "    .fill 456"], "chip": 3, "cap": "Store, then halt.", "narrate": "Store <code>$1</code> at the address in <code>$2</code>, then halt.", "t": "THE PROGRAM", "hl": [2, 3]}, {"sub": "code", "code": ["lw $1, value($0)       # $1 <- 1099", "lw $2, address($0)     # $2 <- 456", "sw $1, 0($2)           # Mem[456] <- 1099", "halt", "value:", "    .fill 1099", "address:", "    .fill 456"], "chip": 3, "cap": "The data goes after the halt.", "narrate": "The two <code>.fill</code> cells hold the big numbers. They come after <code>halt</code>, so they never run.", "t": "THE PROGRAM", "hl": [4, 5, 6, 7]}] }), xs()));
+
+  // ---------------- engine ----------------
+  const NARR_OVR = {};
+  scenes.forEach((sc) => { const p = sc.num === "" ? "0" : sc.num; sc.steps.forEach((s, i) => { const o = NARR_OVR[p + "." + (i + 1)]; if (o) s.narrate = o; }); });
+  const SEC_INTRO = {};
+  const $ = (id) => document.getElementById(id);
+  const svg = $("stage");
+  const foot = txt(svg, 575, 392, "", { size: 13, italic: true, fill: C.grey, anchor: "middle" });
+
+  scenes.forEach((sc) => {
+    sc.g = E("g", {}, svg);
+    sc.g.style.display = "none";
+    sc.r = sc.build(sc.g) || {};
+    foot.parentNode.appendChild(foot);
+  });
+  $("sec-total").textContent = scenes.length - scenes.filter((x) => x.front).length;
+
+  // si: section, ti: step, ph: 0 = question showing (diagram as before), 1 = answered
+  const off = scenes.filter((x) => x.front).length;   // title slides don't count as sections
+  let si = 0, ti = 0, ph = 1, shownScene = -1;
+  const asks = (i, k) => !!scenes[i].steps[k].q;
+  const startPh = (i, k) => (asks(i, k) && k > 0 ? 0 : 1);
+
+  function readHash() {
+    const m = location.hash.match(/^#(\d+)\.(\d+)(q?)$/);
+    if (!m) { ph = startPh(si, ti); return; }
+    const a = Number(m[1]) - 1 + off, b = Number(m[2]) - 1;
+    if (a >= 0 && a < scenes.length) { si = a; ti = Math.max(0, Math.min(scenes[a].steps.length - 1, b)); }
+    ph = m[3] && asks(si, ti) && ti > 0 ? 0 : 1;
+  }
+
+  function buildChips(sc) {
+    const box = $("chips");
+    box.innerHTML = "";
+    sc.chips.forEach((label) => {
+      const d = document.createElement("div");
+      d.className = "stp";
+      d.textContent = label;
+      box.appendChild(d);
+    });
+  }
+
+
+  const secOvl = grp(svg, 1); secOvl.style.display = "none";
+  function drawSecTitle(sc) {
+    while (secOvl.firstChild) secOvl.removeChild(secOvl.firstChild);
+    secOvl.style.display = "inline";
+    circ(secOvl, 150, 150, 84, { fill: C.purple });
+    txt(secOvl, 150, 182, sc.num, { size: 90, weight: 700, fill: C.white, anchor: "middle" });
+    txt(secOvl, 150, 276, "SECTION " + sc.num + " OF " + (scenes.length - scenes.filter((x) => x.front).length), { size: 13, weight: 700, mono: true, fill: C.grey, anchor: "middle", ls: 2 });
+    const parts = sc.title.indexOf(": ") > 0 ? [sc.title.slice(0, sc.title.indexOf(": ")), sc.title.slice(sc.title.indexOf(": ") + 2)] : [sc.title, ""];
+    txt(secOvl, 290, parts[1] ? 120 : 140, parts[0], { size: Math.min(46, Math.floor(840 / (parts[0].length * 0.56))), weight: 700, fill: "#171715" });
+    if (parts[1]) txt(secOvl, 290, 170, parts[1], { size: 28, weight: 700, fill: C.purple });
+    rect(secOvl, 290, parts[1] ? 190 : 162, 120, 6, { rx: 3, fill: C.accent });
+    txt(secOvl, 290, parts[1] ? 232 : 206, sc.subtitle || "", { size: 21, italic: true, fill: C.grey });
+    txt(secOvl, 290, 288, "IN THIS SECTION", { size: 13, weight: 700, mono: true, fill: C.grey, ls: 2 });
+    let x = 290, y = 324;
+    sc.chips.forEach((c, i) => { const w = c.length * 10.5 + 34; if (x + w > 1120) { x = 290; y += 40; } rect(secOvl, x, y - 22, w, 32, { rx: 16, fill: C.white, stroke: C.purple, sw: 3 }); txt(secOvl, x + w / 2, y, c, { size: 16, weight: 700, fill: C.ink, anchor: "middle" }); x += w + 12; });
+  }
+  function render() {
+    const sc = scenes[si], s = sc.steps[ti];
+    if (shownScene !== si) {
+      scenes.forEach((x, k) => { x.g.style.display = k === si ? "inline" : "none"; });
+      $("num").textContent = sc.num;
+      $("title").textContent = sc.title;
+      $("subtitle").textContent = sc.subtitle;
+      document.querySelector(".stage").style.visibility = sc.front ? "hidden" : "";
+      $("subtitle").style.visibility = sc.front ? "hidden" : "";
+      $("sec-wrap").style.display = sc.front ? "none" : "";
+      $("foot-left").textContent = sc.title;
+      buildChips(sc);
+      shownScene = si;
+    }
+    const asking = ph === 0 && !!s.q && ti > 0;
+    // while a question is showing, the diagram stays exactly as the previous step left it
+    if (s.sectitle) { sc.g.style.display = "none"; drawSecTitle(sc); } else { sc.g.style.display = "inline"; secOvl.style.display = "none"; sc.render(asking ? sc.steps[ti - 1] : s, sc.r, ti); }
+    foot.textContent = asking ? "" : (s.foot || "");
+    const qm = '<span class="qm">Q</span>';
+    $("narration").innerHTML = asking ? '<div class="q big">' + qm + s.q + '</div>'
+      : (s.q ? '<div class="q small">' + qm + s.q + '</div>' : "") + ((!fullText && s.cap) || s.narrate);
+    $("sec-n").textContent = si - off + 1;
+    $("step-n").textContent = ti + 1;
+    $("step-total").textContent = sc.steps.length;
+    document.querySelectorAll(".stp").forEach((chip, k) => {
+      const n = k + 1;
+      chip.classList.remove("active", "done");
+      if (!s.chip) return;
+      if (s.chip === n) chip.classList.add("active");
+      else if (n < s.chip) chip.classList.add("done");
+    });
+    history.replaceState(null, "", "#" + (si - off + 1) + "." + (ti + 1) + (asking ? "q" : ""));
+  }
+
+  function go(d) {
+    const sc = scenes[si];
+    if (d > 0) {
+      if (ph === 0) ph = 1;
+      else if (ti < sc.steps.length - 1) { ti++; ph = startPh(si, ti); }
+      else if (si < scenes.length - 1) { si++; ti = 0; ph = startPh(si, 0); }
+    } else {
+      if (ph === 1 && asks(si, ti) && ti > 0) ph = 0;
+      else if (ti > 0) { ti--; ph = 1; }
+      else if (si > 0) { si--; ti = scenes[si].steps.length - 1; ph = 1; }
+    }
+    render();
+  }
+
+  function jumpScene(d) {
+    if (d < 0 && ti > 0) ti = 0;
+    else si = Math.max(0, Math.min(scenes.length - 1, si + d)), ti = 0;
+    ph = startPh(si, 0);
+    render();
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "n" || e.key === "N") { fullText = !fullText; render(); return; }
+    const fwd = ["ArrowRight", "ArrowDown", " ", "PageDown"].includes(e.key);
+    const back = ["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key);
+    if (!fwd && !back) return;
+    e.preventDefault();
+    if (e.shiftKey) jumpScene(fwd ? 1 : -1);
+    else go(fwd ? 1 : -1);
+  });
+
+  window.addEventListener("hashchange", () => { readHash(); render(); });
+
+  let fullText = false;
+  window.DECK_STEPS = scenes.map(function (sc) { return { num: sc.num, title: sc.title, front: !!sc.front, steps: sc.steps.map(function (s) { return Object.assign({}, s); }) }; });
+  if (location.search.indexOf('dump') >= 0) { var pre = document.createElement('pre'); pre.id = 'dump'; pre.textContent = JSON.stringify(window.DECK_STEPS); document.body.innerHTML = ''; document.body.appendChild(pre); return; }
+  readHash();
+  render();
+})();
+</script>
+
+</body>
+</html>

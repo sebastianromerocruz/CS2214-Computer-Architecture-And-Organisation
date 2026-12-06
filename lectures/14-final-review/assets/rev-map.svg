@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">E20 manual: where to look for each kind of question</text>
+<rect x="20" y="40" width="990" height="34" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="30" y="62.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="start">when you need...</text>
+<text x="490" y="62.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="start">go to</text>
+<text x="955.0" y="62.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">page</text>
+<rect x="20" y="74" width="990" height="38" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="30" y="98.33333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">what an instruction does, its bits</text>
+<text x="490" y="98.33333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">3 Instruction set (3.1 to 3.5)</text>
+<text x="955.0" y="98.33333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle">pp. 12-16</text>
+<rect x="20" y="112" width="990" height="38" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="30" y="136.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">register and immediate rules, -64 to 63</text>
+<text x="490" y="136.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">2.2 Instructions</text>
+<text x="955.0" y="136.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle">p. 4</text>
+<rect x="20" y="150" width="990" height="38" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="30" y="174.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">labels, 13-bit addresses, 8192 cells</text>
+<text x="490" y="174.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">2.3 Memory</text>
+<text x="955.0" y="174.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle">p. 4</text>
+<rect x="20" y="188" width="990" height="38" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="30" y="212.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">pseudo-instructions, halt, .fill</text>
+<text x="490" y="212.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">3.4 and 3.5</text>
+<text x="955.0" y="212.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle">pp. 15-16</text>
+<rect x="20" y="226" width="990" height="38" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="30" y="250.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">single-cycle control lines and values</text>
+<text x="490" y="250.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">5.1.2 Control signals (table)</text>
+<text x="955.0" y="250.33333333333334" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle">pp. 19-20</text>
+<rect x="20" y="264" width="990" height="38" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="30" y="288.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">multicycle circuit and registers</text>
+<text x="490" y="288.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">5.2.1 Circuit diagram</text>
+<text x="955.0" y="288.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle">p. 21</text>
+<rect x="20" y="302" width="990" height="38" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="30" y="326.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">multicycle states and micro-operations</text>
+<text x="490" y="326.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">5.2.2 High-level state diagram</text>
+<text x="955.0" y="326.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle">p. 22</text>
+<rect x="20" y="340" width="990" height="38" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="30" y="364.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">multicycle exact control signals</text>
+<text x="490" y="364.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start">5.2.3 Low-level state diagram</text>
+<text x="955.0" y="364.3333333333333" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="middle">p. 23</text>
+</svg>

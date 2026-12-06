@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">manual 5.2.3, p. 23: find the state box that carries exactly those lines</text>
+<rect x="20" y="52" width="1110" height="58" rx="0" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<rect x="20" y="52" width="100" height="58" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="70" y="89" fill="#57068c" font-size="22" font-weight="700" text-anchor="middle">IF</text>
+<rect x="132" y="61" width="104" height="40" rx="20" fill="#fbeceb" stroke="#c1272d" stroke-width="3"/>
+<text x="184" y="88" fill="#c1272d" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">state 0</text>
+<text x="256" y="78" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEir=1  WEram=0  WEreg=0  WEpc=0  WEa=0  WEb=0  WEalu=0  MUXaddr=1</text>
+<text x="256" y="100" fill="#2e7d32" font-size="15" font-weight="700" text-anchor="start">identical</text>
+<rect x="20" y="118" width="1110" height="58" rx="0" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<rect x="20" y="118" width="100" height="58" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="70" y="155" fill="#57068c" font-size="22" font-weight="700" text-anchor="middle">ID</text>
+<rect x="132" y="127" width="104" height="40" rx="20" fill="#fbeceb" stroke="#c1272d" stroke-width="3"/>
+<text x="184" y="154" fill="#c1272d" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">state 1</text>
+<text x="256" y="144" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEa=1  WEb=1  MUXr1=4  MUXb=0     (state 2 has MUXr1=0, MUXb=1)</text>
+<text x="256" y="166" fill="#2e7d32" font-size="15" font-weight="700" text-anchor="start">identical</text>
+<rect x="20" y="184" width="1110" height="58" rx="0" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<rect x="20" y="184" width="100" height="58" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="70" y="221" fill="#57068c" font-size="22" font-weight="700" text-anchor="middle">EXEC</text>
+<rect x="132" y="193" width="104" height="40" rx="20" fill="#fbeceb" stroke="#c1272d" stroke-width="3"/>
+<text x="184" y="220" fill="#c1272d" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">state 4</text>
+<text x="256" y="210" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">aluOp=op  WEalu=1  MUXalu=1     (state 3 has MUXalu=0)</text>
+<text x="256" y="232" fill="#2e7d32" font-size="15" font-weight="700" text-anchor="start">aluOp = op, and jr's op is + = 0</text>
+<rect x="20" y="250" width="1110" height="58" rx="0" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<rect x="20" y="250" width="100" height="58" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="70" y="287" fill="#57068c" font-size="22" font-weight="700" text-anchor="middle">MEM</text>
+<rect x="132" y="259" width="104" height="40" rx="20" fill="#fbeceb" stroke="#c1272d" stroke-width="3"/>
+<text x="184" y="286" fill="#c1272d" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">state 7</text>
+<text x="256" y="276" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">the box is empty: no control signals at all</text>
+<text x="256" y="298" fill="#6d6d6d" font-size="15" font-weight="700" text-anchor="start">the given lines change nothing</text>
+<rect x="20" y="316" width="1110" height="58" rx="0" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<rect x="20" y="316" width="100" height="58" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="70" y="353" fill="#57068c" font-size="22" font-weight="700" text-anchor="middle">WB</text>
+<rect x="132" y="325" width="104" height="40" rx="20" fill="#fbeceb" stroke="#c1272d" stroke-width="3"/>
+<text x="184" y="352" fill="#c1272d" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">state 12</text>
+<text x="256" y="342" fill="#1a1a1a" font-size="16" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">WEpc=1  MUXpc=0     (pc &lt;- aluOut)</text>
+<text x="256" y="364" fill="#2e7d32" font-size="15" font-weight="700" text-anchor="start">identical</text>
+</svg>

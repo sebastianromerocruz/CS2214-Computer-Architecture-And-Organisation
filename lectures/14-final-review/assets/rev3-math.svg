@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">the two addresses, in binary (13 bits)</text>
+<text x="40" y="72" fill="#57068c" font-size="20" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">lw $1, 20($0)</text>
+<text x="40" y="104" fill="#6d6d6d" font-size="15" font-weight="700" text-anchor="start">address 20</text>
+<text x="300" y="58" fill="#c1272d" font-size="15" font-weight="700" text-anchor="end">L1</text>
+<rect x="320" y="42" width="270" height="40" rx="0" fill="#e2cdf2" stroke="#57068c" stroke-width="3"/>
+<text x="455.0" y="69" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">000000001</text>
+<text x="455.0" y="102" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">tag</text>
+<rect x="590" y="42" width="90" height="40" rx="0" fill="#d9e8fb" stroke="#57068c" stroke-width="3"/>
+<text x="635.0" y="69" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">010</text>
+<text x="635.0" y="102" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">index</text>
+<rect x="680" y="42" width="30" height="40" rx="0" fill="#fbe9ea" stroke="#57068c" stroke-width="3"/>
+<text x="695.0" y="69" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="695.0" y="102" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">off</text>
+<text x="300" y="130" fill="#c1272d" font-size="15" font-weight="700" text-anchor="end">L2</text>
+<rect x="320" y="114" width="270" height="40" rx="0" fill="#e2cdf2" stroke="#57068c" stroke-width="3"/>
+<text x="455.0" y="141" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">000000001</text>
+<text x="455.0" y="174" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">tag</text>
+<rect x="590" y="114" width="60" height="40" rx="0" fill="#d9e8fb" stroke="#57068c" stroke-width="3"/>
+<text x="620.0" y="141" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">01</text>
+<text x="620.0" y="174" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">index</text>
+<rect x="650" y="114" width="60" height="40" rx="0" fill="#fbe9ea" stroke="#57068c" stroke-width="3"/>
+<text x="680.0" y="141" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">00</text>
+<text x="680.0" y="174" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">off</text>
+<text x="740" y="70" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="start">block 10, row 10 mod 8 = 2, tag 1</text>
+<text x="740" y="142" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="start">block 5, row 5 mod 4 = 1, tag 1</text>
+<text x="40" y="240" fill="#57068c" font-size="20" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">lw $1, 22($0)</text>
+<text x="40" y="272" fill="#6d6d6d" font-size="15" font-weight="700" text-anchor="start">address 22</text>
+<text x="300" y="226" fill="#c1272d" font-size="15" font-weight="700" text-anchor="end">L1</text>
+<rect x="320" y="210" width="270" height="40" rx="0" fill="#e2cdf2" stroke="#57068c" stroke-width="3"/>
+<text x="455.0" y="237" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">000000001</text>
+<text x="455.0" y="270" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">tag</text>
+<rect x="590" y="210" width="90" height="40" rx="0" fill="#d9e8fb" stroke="#57068c" stroke-width="3"/>
+<text x="635.0" y="237" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">011</text>
+<text x="635.0" y="270" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">index</text>
+<rect x="680" y="210" width="30" height="40" rx="0" fill="#fbe9ea" stroke="#57068c" stroke-width="3"/>
+<text x="695.0" y="237" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="695.0" y="270" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">off</text>
+<text x="300" y="298" fill="#c1272d" font-size="15" font-weight="700" text-anchor="end">L2</text>
+<rect x="320" y="282" width="270" height="40" rx="0" fill="#e2cdf2" stroke="#57068c" stroke-width="3"/>
+<text x="455.0" y="309" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">000000001</text>
+<text x="455.0" y="342" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">tag</text>
+<rect x="590" y="282" width="60" height="40" rx="0" fill="#d9e8fb" stroke="#57068c" stroke-width="3"/>
+<text x="620.0" y="309" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">01</text>
+<text x="620.0" y="342" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">index</text>
+<rect x="650" y="282" width="60" height="40" rx="0" fill="#fbe9ea" stroke="#57068c" stroke-width="3"/>
+<text x="680.0" y="309" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">10</text>
+<text x="680.0" y="342" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">off</text>
+<text x="740" y="238" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="start">block 11, row 11 mod 8 = 3, tag 1</text>
+<text x="740" y="310" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="start">block 5, row 5 mod 4 = 1, tag 1</text>
+</svg>

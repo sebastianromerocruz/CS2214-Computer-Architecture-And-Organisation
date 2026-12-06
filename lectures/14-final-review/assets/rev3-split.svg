@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">cutting a 13-bit address: block size gives the offset, rows give the index, the rest is the tag</text>
+<text x="40" y="76" fill="#57068c" font-size="26" font-weight="700" text-anchor="start">L1</text>
+<rect x="170" y="48" width="306" height="54" rx="0" fill="#e2cdf2" stroke="#57068c" stroke-width="3"/>
+<text x="323.0" y="82" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle">tag</text>
+<text x="323.0" y="124" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle">9 bits</text>
+<rect x="476" y="48" width="102" height="54" rx="0" fill="#d9e8fb" stroke="#57068c" stroke-width="3"/>
+<text x="527.0" y="82" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle">index</text>
+<text x="527.0" y="124" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle">3 bits</text>
+<rect x="578" y="48" width="34" height="54" rx="0" fill="#fbe9ea" stroke="#57068c" stroke-width="3"/>
+<text x="595.0" y="82" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle">off</text>
+<text x="595.0" y="124" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle">1</text>
+<text x="170" y="150" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="start">32 bits = 2 cells: 1 offset bit.   8 rows: 3 index bits.   13 - 3 - 1 = 9 tag bits</text>
+<text x="40" y="222" fill="#57068c" font-size="26" font-weight="700" text-anchor="start">L2</text>
+<rect x="170" y="194" width="306" height="54" rx="0" fill="#e2cdf2" stroke="#57068c" stroke-width="3"/>
+<text x="323.0" y="228" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle">tag</text>
+<text x="323.0" y="270" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle">9 bits</text>
+<rect x="476" y="194" width="68" height="54" rx="0" fill="#d9e8fb" stroke="#57068c" stroke-width="3"/>
+<text x="510.0" y="228" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle">index</text>
+<text x="510.0" y="270" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle">2 bits</text>
+<rect x="544" y="194" width="68" height="54" rx="0" fill="#fbe9ea" stroke="#57068c" stroke-width="3"/>
+<text x="578.0" y="228" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle">off</text>
+<text x="578.0" y="270" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle">2</text>
+<text x="170" y="296" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="start">64 bits = 4 cells: 2 offset bits.   4 rows: 2 index bits.   13 - 2 - 2 = 9 tag bits</text>
+<text x="575" y="342" fill="#6d6d6d" font-size="18" font-weight="700" text-anchor="middle">a cell is 16 bits, so 32 bits is 2 cells and 64 bits is 4 cells</text>
+<text x="575" y="372" fill="#c1272d" font-size="18" font-weight="700" text-anchor="middle">a bigger L2 block means two neighbouring L1 blocks share one L2 block</text>
+</svg>

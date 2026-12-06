@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">cutting a 13-bit address for L1</text>
+<rect x="172" y="64" width="558" height="66" rx="0" fill="#e2cdf2" stroke="#57068c" stroke-width="3"/>
+<text x="451.0" y="105" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle">tag</text>
+<text x="451.0" y="156" fill="#6d6d6d" font-size="17" font-weight="700" text-anchor="middle">9 bits</text>
+<rect x="730" y="64" width="186" height="66" rx="0" fill="#d9e8fb" stroke="#57068c" stroke-width="3"/>
+<text x="823.0" y="105" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle">index</text>
+<text x="823.0" y="156" fill="#6d6d6d" font-size="17" font-weight="700" text-anchor="middle">3 bits</text>
+<rect x="916" y="64" width="62" height="66" rx="0" fill="#fbe9ea" stroke="#57068c" stroke-width="3"/>
+<text x="947.0" y="105" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle">off</text>
+<text x="947.0" y="156" fill="#6d6d6d" font-size="17" font-weight="700" text-anchor="middle">1 bit</text>
+<text x="172" y="200" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="start">block of 32 bits = 2 cells (a cell is 16 bits), so 1 offset bit</text>
+<text x="172" y="238" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="start">8 rows, so 3 index bits</text>
+<text x="172" y="276" fill="#c1272d" font-size="21" font-weight="700" text-anchor="start">13 - 3 - 1 = 9 tag bits</text>
+<text x="575" y="348" fill="#6d6d6d" font-size="18" font-weight="700" text-anchor="middle">the address is cut: tag | index | offset</text>
+</svg>

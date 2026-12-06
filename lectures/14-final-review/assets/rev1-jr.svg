@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">what jr does, state by state</text>
+<text x="575" y="64" fill="#57068c" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">jr $reg = 000 | reg | 000 | 000 | 1000  =>  pc &lt;- R[reg]   (manual 3.1.6, p. 13)</text>
+<rect x="40" y="92" width="340" height="270" rx="14" fill="#fff" stroke="#57068c" stroke-width="4"/>
+<rect x="40" y="92" width="340" height="50" rx="14" fill="#e9d9f5" stroke="#57068c" stroke-width="4"/>
+<text x="130" y="125" fill="#57068c" font-size="24" font-weight="700" text-anchor="middle">ID</text>
+<text x="290" y="125" fill="#c1272d" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">state 1</text>
+<text x="64" y="182" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">A &lt;- R[reg1]</text>
+<text x="64" y="222" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">B &lt;- R[reg2]</text>
+<text x="64" y="262" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">reg2 field is 000,</text>
+<text x="64" y="302" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">so B = R[0] = 0</text>
+<line x1="384" y1="227" x2="406" y2="227" stroke="#c1272d" stroke-width="4" stroke-linecap="round"/>
+<polygon points="406.0,227.0 393.0,220.0 393.0,234.0" fill="#c1272d"/>
+<rect x="410" y="92" width="340" height="270" rx="14" fill="#fff" stroke="#57068c" stroke-width="4"/>
+<rect x="410" y="92" width="340" height="50" rx="14" fill="#e9d9f5" stroke="#57068c" stroke-width="4"/>
+<text x="500" y="125" fill="#57068c" font-size="24" font-weight="700" text-anchor="middle">EXEC</text>
+<text x="660" y="125" fill="#c1272d" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">state 4</text>
+<text x="434" y="182" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">aluOut &lt;- A op B</text>
+<text x="434" y="222" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">jr: op is +</text>
+<text x="434" y="262" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">so aluOut = R[reg] + 0</text>
+<text x="434" y="302" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">= R[reg]</text>
+<line x1="754" y1="227" x2="776" y2="227" stroke="#c1272d" stroke-width="4" stroke-linecap="round"/>
+<polygon points="776.0,227.0 763.0,220.0 763.0,234.0" fill="#c1272d"/>
+<rect x="780" y="92" width="340" height="270" rx="14" fill="#fff" stroke="#57068c" stroke-width="4"/>
+<rect x="780" y="92" width="340" height="50" rx="14" fill="#e9d9f5" stroke="#57068c" stroke-width="4"/>
+<text x="870" y="125" fill="#57068c" font-size="24" font-weight="700" text-anchor="middle">WB</text>
+<text x="1030" y="125" fill="#c1272d" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">state 12</text>
+<text x="804" y="182" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">pc &lt;- aluOut</text>
+<text x="804" y="222" fill="#6d6d6d" font-size="19" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace"></text>
+<text x="804" y="262" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">so pc &lt;- R[reg]</text>
+<text x="804" y="302" fill="#6d6d6d" font-size="19" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace"></text>
+</svg>

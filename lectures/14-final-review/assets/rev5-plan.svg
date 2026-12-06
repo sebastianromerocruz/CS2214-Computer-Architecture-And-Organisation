@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">four registers, five steps</text>
+<rect x="40" y="40" width="250" height="80" rx="10" fill="#e9d9f5" stroke="#57068c" stroke-width="5"/>
+<text x="165.0" y="76.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">eax</text>
+<text x="165.0" y="100.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">the running sum</text>
+<rect x="315" y="40" width="250" height="80" rx="10" fill="#e9d9f5" stroke="#57068c" stroke-width="5"/>
+<text x="440.0" y="76.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">ebx</text>
+<text x="440.0" y="100.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">the largest so far</text>
+<rect x="590" y="40" width="250" height="80" rx="10" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="715.0" y="76.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">ecx</text>
+<text x="715.0" y="100.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">pointer to the element</text>
+<rect x="865" y="40" width="250" height="80" rx="10" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="990.0" y="76.0" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">edx</text>
+<text x="990.0" y="100.0" fill="#6d6d6d" font-size="14" font-weight="600" text-anchor="middle">the current element</text>
+<rect x="20" y="190" width="210" height="120" rx="12" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="125" y="226" fill="#c1272d" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1</text>
+<text x="125" y="262" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="middle">read the element</text>
+<text x="125" y="290" fill="#6d6d6d" font-size="15" font-weight="600" text-anchor="middle">edx = [ecx]</text>
+<line x1="232" y1="250" x2="242" y2="250" stroke="#c1272d" stroke-width="3" stroke-linecap="round"/>
+<polygon points="242.0,250.0 229.0,243.0 229.0,257.0" fill="#c1272d"/>
+<rect x="244" y="190" width="210" height="120" rx="12" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="349" y="226" fill="#c1272d" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">2</text>
+<text x="349" y="262" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="middle">is it 0?</text>
+<text x="349" y="290" fill="#6d6d6d" font-size="15" font-weight="600" text-anchor="middle">then we are done</text>
+<line x1="456" y1="250" x2="466" y2="250" stroke="#c1272d" stroke-width="3" stroke-linecap="round"/>
+<polygon points="466.0,250.0 453.0,243.0 453.0,257.0" fill="#c1272d"/>
+<rect x="468" y="190" width="210" height="120" rx="12" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="573" y="226" fill="#c1272d" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">3</text>
+<text x="573" y="262" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="middle">advance</text>
+<text x="573" y="290" fill="#6d6d6d" font-size="15" font-weight="600" text-anchor="middle">ecx += 4</text>
+<line x1="680" y1="250" x2="690" y2="250" stroke="#c1272d" stroke-width="3" stroke-linecap="round"/>
+<polygon points="690.0,250.0 677.0,243.0 677.0,257.0" fill="#c1272d"/>
+<rect x="692" y="190" width="210" height="120" rx="12" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="797" y="226" fill="#c1272d" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">4</text>
+<text x="797" y="262" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="middle">add to the sum</text>
+<text x="797" y="290" fill="#6d6d6d" font-size="15" font-weight="600" text-anchor="middle">eax += edx</text>
+<line x1="904" y1="250" x2="914" y2="250" stroke="#c1272d" stroke-width="3" stroke-linecap="round"/>
+<polygon points="914.0,250.0 901.0,243.0 901.0,257.0" fill="#c1272d"/>
+<rect x="916" y="190" width="210" height="120" rx="12" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="1021" y="226" fill="#c1272d" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">5</text>
+<text x="1021" y="262" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="middle">keep the larger</text>
+<text x="1021" y="290" fill="#6d6d6d" font-size="15" font-weight="600" text-anchor="middle">bigger than ebx? take it</text>
+<text x="575" y="350" fill="#c1272d" font-size="19" font-weight="700" text-anchor="middle">then jump back to step 1</text>
+</svg>

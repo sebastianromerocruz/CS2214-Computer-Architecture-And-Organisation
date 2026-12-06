@@ -27,6 +27,7 @@ resource, send me an [**email**](mailto:sebastian.romerocruz@nyu.edu) about it w
 11. [**Caching: Direct-Mapped, Associative & Writes**](lectures/11-caching)
 12. [**Virtual Memory**](lectures/12-virtual-memory)
 13. [**Intel x86 Architecture**](lectures/13-x86-architecture)
+14. [**Final Review**](lectures/14-final-review)
 
 ---
 

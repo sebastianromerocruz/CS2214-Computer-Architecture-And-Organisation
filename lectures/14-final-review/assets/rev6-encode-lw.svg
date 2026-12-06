@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">checking lw $1, value($0) by hand</text>
+<text x="40" y="76" fill="#57068c" font-size="26" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">lw $1, value($0)</text>
+<rect x="40" y="110" width="120" height="56" rx="0" fill="#e2cdf2" stroke="#57068c" stroke-width="3"/>
+<text x="100.0" y="146" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">100</text>
+<text x="100.0" y="194" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle">opcode</text>
+<rect x="160" y="110" width="170" height="56" rx="0" fill="#d9e8fb" stroke="#57068c" stroke-width="3"/>
+<text x="245.0" y="146" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">000</text>
+<text x="245.0" y="194" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle">regAddr $0</text>
+<rect x="330" y="110" width="170" height="56" rx="0" fill="#fbe9ea" stroke="#57068c" stroke-width="3"/>
+<text x="415.0" y="146" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">001</text>
+<text x="415.0" y="194" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle">regDst $1</text>
+<rect x="500" y="110" width="260" height="56" rx="0" fill="#e4f3e1" stroke="#57068c" stroke-width="3"/>
+<text x="630.0" y="146" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0000100</text>
+<text x="630.0" y="194" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle">imm = 4</text>
+<text x="40" y="260" fill="#6d6d6d" font-size="18" font-weight="700" text-anchor="start">regroup in fours:</text>
+<text x="260" y="260" fill="#1a1a1a" font-size="28" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">1000 0000 1000 0100</text>
+<text x="40" y="312" fill="#6d6d6d" font-size="18" font-weight="700" text-anchor="start">in hex:</text>
+<text x="260" y="312" fill="#c1272d" font-size="32" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">0x8084</text>
+<text x="575" y="366" fill="#6d6d6d" font-size="17" font-weight="700" text-anchor="middle">value is at address 4, which fits in 7 bits</text>
+</svg>

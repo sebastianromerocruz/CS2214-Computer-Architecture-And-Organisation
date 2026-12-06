@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">cutting a 13-bit address for L2</text>
+<rect x="172" y="64" width="558" height="66" rx="0" fill="#e2cdf2" stroke="#57068c" stroke-width="3"/>
+<text x="451.0" y="105" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle">tag</text>
+<text x="451.0" y="156" fill="#6d6d6d" font-size="17" font-weight="700" text-anchor="middle">9 bits</text>
+<rect x="730" y="64" width="124" height="66" rx="0" fill="#d9e8fb" stroke="#57068c" stroke-width="3"/>
+<text x="792.0" y="105" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle">index</text>
+<text x="792.0" y="156" fill="#6d6d6d" font-size="17" font-weight="700" text-anchor="middle">2 bits</text>
+<rect x="854" y="64" width="124" height="66" rx="0" fill="#fbe9ea" stroke="#57068c" stroke-width="3"/>
+<text x="916.0" y="105" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle">offset</text>
+<text x="916.0" y="156" fill="#6d6d6d" font-size="17" font-weight="700" text-anchor="middle">2 bits</text>
+<text x="172" y="200" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="start">block of 64 bits = 4 cells, so 2 offset bits</text>
+<text x="172" y="238" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="start">4 rows, so 2 index bits</text>
+<text x="172" y="276" fill="#c1272d" font-size="21" font-weight="700" text-anchor="start">13 - 2 - 2 = 9 tag bits</text>
+<text x="575" y="348" fill="#6d6d6d" font-size="18" font-weight="700" text-anchor="middle">'4 rows' means 4 sets of 2 ways, as in the official solution</text>
+</svg>

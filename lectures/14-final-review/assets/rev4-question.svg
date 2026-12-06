@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">a fully-associative TLB with 8 entries, 4 cells per page</text>
+<rect x="40" y="50" width="650" height="42" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="135.0" y="76.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">virtual page</text>
+<text x="265.0" y="76.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">V</text>
+<text x="345.0" y="76.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">dirty</text>
+<text x="445.0" y="76.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">protect</text>
+<text x="595.0" y="76.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">physical page</text>
+<rect x="40" y="92" width="650" height="46" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="135.0" y="122.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">2</text>
+<text x="265.0" y="122.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1</text>
+<text x="345.0" y="122.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="445.0" y="122.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="595.0" y="122.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">18</text>
+<rect x="40" y="138" width="650" height="46" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="135.0" y="168.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">17</text>
+<text x="265.0" y="168.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1</text>
+<text x="345.0" y="168.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="445.0" y="168.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="595.0" y="168.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">2</text>
+<rect x="40" y="184" width="650" height="46" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="135.0" y="214.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">6</text>
+<text x="265.0" y="214.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1</text>
+<text x="345.0" y="214.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="445.0" y="214.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="595.0" y="214.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">4</text>
+<rect x="40" y="230" width="650" height="46" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="135.0" y="260.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">12</text>
+<text x="265.0" y="260.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1</text>
+<text x="345.0" y="260.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="445.0" y="260.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="595.0" y="260.0" fill="#1a1a1a" font-size="21" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">12</text>
+<text x="760" y="100" fill="#6d6d6d" font-size="17" font-weight="700" text-anchor="start">accesses in order (decimal)</text>
+<rect x="760" y="120" width="106" height="48" rx="8" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="813" y="153" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">9</text>
+<rect x="880" y="120" width="106" height="48" rx="8" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="933" y="153" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">72</text>
+<rect x="1000" y="120" width="106" height="48" rx="8" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="1053" y="153" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">26</text>
+<rect x="760" y="180" width="106" height="48" rx="8" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="813" y="213" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">17</text>
+<rect x="880" y="180" width="106" height="48" rx="8" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="933" y="213" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">48</text>
+<rect x="1000" y="180" width="106" height="48" rx="8" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="1053" y="213" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">74</text>
+<text x="760" y="280" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="start">say hit or miss, and the physical page</text>
+<text x="760" y="306" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="start">and address if you can</text>
+</svg>

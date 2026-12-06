@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">all six accesses</text>
+<rect x="40" y="46" width="870" height="44" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="95.0" y="73.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">address</text>
+<text x="225.0" y="73.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">÷ 4 = page</text>
+<text x="345.0" y="73.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">offset</text>
+<text x="465.0" y="73.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">in TLB?</text>
+<text x="610.0" y="73.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">phys. page</text>
+<text x="795.0" y="73.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">physical address</text>
+<rect x="40" y="90" width="870" height="48" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="95.0" y="120.33333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">9</text>
+<text x="225.0" y="120.33333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">2</text>
+<text x="345.0" y="120.33333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1</text>
+<text x="465.0" y="120.33333333333333" fill="#2e7d32" font-size="19" font-weight="700" text-anchor="middle">HIT</text>
+<text x="610.0" y="120.33333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">18</text>
+<text x="795.0" y="120.33333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">18×4+1 = 73</text>
+<rect x="40" y="138" width="870" height="48" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="95.0" y="168.33333333333334" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">72</text>
+<text x="225.0" y="168.33333333333334" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">18</text>
+<text x="345.0" y="168.33333333333334" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="465.0" y="168.33333333333334" fill="#c1272d" font-size="19" font-weight="700" text-anchor="middle">MISS</text>
+<text x="610.0" y="168.33333333333334" fill="#6d6d6d" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">?</text>
+<text x="795.0" y="168.33333333333334" fill="#6d6d6d" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">?  (no page table)</text>
+<rect x="40" y="186" width="870" height="48" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="95.0" y="216.33333333333334" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">26</text>
+<text x="225.0" y="216.33333333333334" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">6</text>
+<text x="345.0" y="216.33333333333334" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">2</text>
+<text x="465.0" y="216.33333333333334" fill="#2e7d32" font-size="19" font-weight="700" text-anchor="middle">HIT</text>
+<text x="610.0" y="216.33333333333334" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">4</text>
+<text x="795.0" y="216.33333333333334" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">4×4+2 = 18</text>
+<rect x="40" y="234" width="870" height="48" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="95.0" y="264.3333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">17</text>
+<text x="225.0" y="264.3333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">4</text>
+<text x="345.0" y="264.3333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">1</text>
+<text x="465.0" y="264.3333333333333" fill="#c1272d" font-size="19" font-weight="700" text-anchor="middle">MISS</text>
+<text x="610.0" y="264.3333333333333" fill="#6d6d6d" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">?</text>
+<text x="795.0" y="264.3333333333333" fill="#6d6d6d" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">?</text>
+<rect x="40" y="282" width="870" height="48" rx="0" fill="#fff" stroke="#57068c" stroke-width="2"/>
+<text x="95.0" y="312.3333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">48</text>
+<text x="225.0" y="312.3333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">12</text>
+<text x="345.0" y="312.3333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">0</text>
+<text x="465.0" y="312.3333333333333" fill="#2e7d32" font-size="19" font-weight="700" text-anchor="middle">HIT</text>
+<text x="610.0" y="312.3333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">12</text>
+<text x="795.0" y="312.3333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">12×4+0 = 48</text>
+<rect x="40" y="330" width="870" height="48" rx="0" fill="#fbeceb" stroke="#c1272d" stroke-width="4"/>
+<text x="95.0" y="360.3333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">74</text>
+<text x="225.0" y="360.3333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">18</text>
+<text x="345.0" y="360.3333333333333" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">2</text>
+<text x="465.0" y="360.3333333333333" fill="#2e7d32" font-size="19" font-weight="700" text-anchor="middle">HIT</text>
+<text x="610.0" y="360.3333333333333" fill="#6d6d6d" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">?</text>
+<text x="795.0" y="360.3333333333333" fill="#6d6d6d" font-size="19" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">?  (no page table)</text>
+<text x="575" y="386" fill="#1a1a1a" font-size="1" font-weight="700" text-anchor="middle"></text>
+</svg>

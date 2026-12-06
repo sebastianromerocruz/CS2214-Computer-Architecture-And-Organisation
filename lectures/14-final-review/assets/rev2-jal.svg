@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">manual 3.3.2, p. 15: jal imm</text>
+<text x="40" y="54" fill="#1a1a1a" font-size="30" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">jal imm</text>
+<rect x="40" y="76" width="160" height="56" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="120" y="112" fill="#1a1a1a" font-size="24" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">011</text>
+<rect x="200" y="76" width="640" height="56" rx="0" fill="#fff" stroke="#57068c" stroke-width="3"/>
+<text x="520" y="112" fill="#1a1a1a" font-size="22" font-weight="700" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">imm  (13 bits)</text>
+<text x="40" y="176" fill="#c1272d" font-size="26" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">R[7] &lt;- pc+1</text>
+<text x="40" y="216" fill="#c1272d" font-size="26" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">pc &lt;- imm</text>
+<text x="400" y="176" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">MUXtgt = 1 (pc+1),  MUXdst = 2 (literal 7),  WErf = 1</text>
+<text x="400" y="216" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">MUXpc = 3 (13-bit immediate)</text>
+<text x="40" y="286" fill="#6d6d6d" font-size="20" font-weight="700" text-anchor="start">not j</text>
+<text x="150" y="286" fill="#6d6d6d" font-size="19" font-weight="600" text-anchor="start">j (3.3.1) is 010 and writes no register, so WErf would be 0</text>
+<text x="40" y="322" fill="#6d6d6d" font-size="20" font-weight="700" text-anchor="start">not jr</text>
+<text x="150" y="322" fill="#6d6d6d" font-size="19" font-weight="600" text-anchor="start">jr takes its target from the ALU, so MUXpc would be 0</text>
+<text x="575" y="368" fill="#57068c" font-size="24" font-weight="700" text-anchor="middle">the answer: jal</text>
+</svg>

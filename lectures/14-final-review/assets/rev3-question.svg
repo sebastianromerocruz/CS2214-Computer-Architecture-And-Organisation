@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">two caches, 13-bit addresses, 16-bit cells</text>
+<rect x="60" y="60" width="480" height="230" rx="16" fill="#fff" stroke="#57068c" stroke-width="4"/>
+<rect x="60" y="60" width="480" height="56" rx="16" fill="#e9d9f5" stroke="#57068c" stroke-width="4"/>
+<text x="300" y="98" fill="#57068c" font-size="28" font-weight="700" text-anchor="middle">L1</text>
+<text x="100" y="160" fill="#1a1a1a" font-size="23" font-weight="700" text-anchor="start">direct-mapped</text>
+<text x="100" y="202" fill="#1a1a1a" font-size="23" font-weight="700" text-anchor="start">8 rows</text>
+<text x="100" y="244" fill="#1a1a1a" font-size="23" font-weight="700" text-anchor="start">block size 32 bits</text>
+<rect x="600" y="60" width="480" height="230" rx="16" fill="#fff" stroke="#57068c" stroke-width="4"/>
+<rect x="600" y="60" width="480" height="56" rx="16" fill="#e9d9f5" stroke="#57068c" stroke-width="4"/>
+<text x="840" y="98" fill="#57068c" font-size="28" font-weight="700" text-anchor="middle">L2</text>
+<text x="640" y="160" fill="#1a1a1a" font-size="23" font-weight="700" text-anchor="start">2-way set-associative</text>
+<text x="640" y="202" fill="#1a1a1a" font-size="23" font-weight="700" text-anchor="start">4 rows</text>
+<text x="640" y="244" fill="#1a1a1a" font-size="23" font-weight="700" text-anchor="start">block size 64 bits</text>
+<text x="575" y="340" fill="#c1272d" font-size="21" font-weight="700" text-anchor="middle">goal: one memory reference that misses in L1 and hits in L2</text>
+</svg>

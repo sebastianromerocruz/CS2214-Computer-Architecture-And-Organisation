@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 392" font-family="Helvetica, Arial, sans-serif">
+<rect width="1150" height="392" rx="24" fill="#eee6f3"/>
+<text x="575.0" y="30" fill="#6d6d6d" font-size="17" font-weight="600" text-anchor="middle">the trace: both caches start empty</text>
+<rect x="40" y="60" width="930" height="58" rx="0" fill="#e9d9f5" stroke="#57068c" stroke-width="3"/>
+<text x="50" y="94.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="start">access</text>
+<text x="385.0" y="94.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">L1 row, tag</text>
+<text x="555.0" y="94.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">L1</text>
+<text x="725.0" y="94.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">L2 row, tag</text>
+<text x="895.0" y="94.0" fill="#6d6d6d" font-size="14" font-weight="700" text-anchor="middle">L2</text>
+<rect x="40" y="118" width="930" height="62" rx="0" fill="#fbeceb" stroke="#c1272d" stroke-width="4"/>
+<text x="50" y="155.33333333333334" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="start">lw $1, 20($0)</text>
+<text x="385.0" y="155.33333333333334" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle">row 2, tag 1</text>
+<text x="555.0" y="155.33333333333334" fill="#c1272d" font-size="19" font-weight="700" text-anchor="middle">MISS (empty)</text>
+<text x="725.0" y="155.33333333333334" fill="#1a1a1a" font-size="19" font-weight="700" text-anchor="middle">row 1, tag 1</text>
+<text x="895.0" y="155.33333333333334" fill="#c1272d" font-size="19" font-weight="700" text-anchor="middle">MISS (empty)</text>
+<text x="575" y="210" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle">both are empty, so both miss and both load the block</text>
+<text x="575" y="246" fill="#c1272d" font-size="20" font-weight="700" text-anchor="middle">L1 row 2 now holds block 10;  L2 row 1 now holds block 5</text>
+</svg>

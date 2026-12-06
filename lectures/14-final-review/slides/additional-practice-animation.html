@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CS-UY 2214 | Additional Practice Final | Animated</title>
+<link rel="stylesheet" href="../../_shared/theme/house.css">
+<style>
+  /* GPU lecture on the lecture 10 deck engine. Arrow keys step, shift + arrow jumps a section, n shows the full narration. Open with #4.3. */
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--cream);
+    overflow: hidden;
+  }
+
+  .slide {
+    position: relative;
+    width: 1333px;
+    height: 750px;
+    margin: 0 auto;
+    padding: 40px 64px 76px;
+    box-sizing: border-box;
+    overflow: hidden;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+  }
+
+  .stage {
+    position: relative;
+    margin-top: 18px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .stage .num { color: var(--red); font-weight: 700; font-size: 15px; letter-spacing: 0.04em; }
+  .stage h1 { margin: 0; font-size: 30px; font-weight: 700; }
+
+  .subtitle {
+    margin: 8px 0 0;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--mute);
+  }
+
+  .diagram-wrap {
+    margin-top: 10px;
+    background: #eee6f3;
+    border-radius: 24px;
+    padding: 10px 20px;
+    position: relative;
+  }
+
+  .diagram-wrap .mark { position: absolute; top: 20px; left: 20px; width: 14px; height: 14px; background: #8900e1; }
+
+  svg text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  svg * { transition: opacity 0.35s ease, fill 0.3s ease, stroke 0.3s ease; }
+
+  svg .mv { transition: transform 0.6s ease; }
+
+  .stps {
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    min-height: 38px;
+  }
+
+  .stp {
+    min-width: 120px;
+    text-align: center;
+    padding: 6px 14px;
+    border: 2px solid #d9d9d3;
+    color: var(--mute);
+    font-size: 15px;
+    font-weight: 600;
+    transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+  }
+
+  .stp.active { border-color: var(--red); color: var(--ink); background: #fbeceb; }
+  .stp.done { border-color: var(--ink); color: var(--ink); }
+
+  .narration {
+    margin-top: 12px;
+    font-size: 27px;
+    line-height: 1.3;
+    min-height: 44px;
+  }
+
+  .narration strong { color: var(--red); }
+  .narration code {
+    background: #171715;
+    color: #f7f7f4;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 23px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  .q { font-weight: 700; color: var(--ink); }
+  .q .qm {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 2px 9px;
+    margin-right: 12px;
+    vertical-align: middle;
+  }
+  .q.big { font-size: 26px; line-height: 1.3; }
+  .q.small { font-size: 15px; color: var(--mute); margin-bottom: 8px; font-weight: 600; }
+  .q.small .qm { font-size: 11px; padding: 1px 7px; margin-right: 9px; }
+  .q code { font-size: 0.85em; }
+  .q.small code { background: #e2ded0; color: var(--ink); }
+
+  .slide-footer {
+    position: absolute;
+    bottom: 24px;
+    left: 64px;
+    right: 64px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--faint);
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+  }
+
+  .step-indicator {
+    position: absolute;
+    top: 20px;
+    right: 64px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--mute);
+  }
+
+  .step-indicator .n { color: var(--red); font-weight: 700; }
+
+  .hint {
+    position: absolute;
+    top: 20px;
+    left: 64px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--mute);
+  }
+
+  .hint::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: var(--red);
+  }
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <div class="hint">&larr; / &rarr; step &nbsp;&middot;&nbsp; shift + &larr; / &rarr; section</div>
+  <div class="step-indicator"><span id="sec-wrap">SECTION <span class="n" id="sec-n">1</span> / <span id="sec-total">19</span> &nbsp;&middot;&nbsp; </span>STEP <span class="n" id="step-n">1</span> / <span id="step-total">2</span></div>
+
+  <div class="stage">
+    <span class="num" id="num"></span>
+    <h1 id="title">Additional Practice Final</h1>
+  </div>
+  <p class="subtitle" id="subtitle"></p>
+
+  <div class="diagram-wrap">
+    <div class="mark"></div>
+    <svg id="stage" viewBox="0 0 1150 400" width="100%" height="372"></svg>
+  </div>
+
+  <div class="stps" id="chips"></div>
+
+  <div class="narration" id="narration"></div>
+
+  <div class="slide-footer"><span id="foot-left">Additional Practice Final</span><span>NYU Tandon | Fall 2026</span></div>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const MONO = "'SF Mono', Menlo, Consolas, monospace";
+  const C = {
+    purple: "#57068c", accent: "#8900e1", dot: "#7b5aa6", ink: "#404040", grey: "#6d6d6d",
+    lgrey: "#9f9f97", red: "#c1272d", bg: "#eee6f3", white: "#ffffff",
+    t1: "#e9d9f5", t2: "#fbeceb", t3: "#e4e3db", t4: "#f3e9ff", t5: "#e2cdf2", t6: "#f7f0ff", t7: "#efe9dc",
+  };
+
+  function E(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function grp(p, op) { const g = E("g", {}, p); g.style.opacity = op === undefined ? 1 : op; return g; }
+  function rect(p, x, y, w, h, o) {
+    o = o || {};
+    const e = E("rect", { x, y, width: w, height: h, rx: o.rx || 0, fill: o.fill || "none", stroke: o.stroke || "none", "stroke-width": o.sw || 0 }, p);
+    if (o.dash) e.setAttribute("stroke-dasharray", o.dash);
+    return e;
+  }
+  function txt(p, x, y, s, o) {
+    o = o || {};
+    const t = E("text", { x, y, fill: o.fill || C.ink, "font-size": o.size || 16, "font-weight": o.weight || 400, "text-anchor": o.anchor || "start" }, p, s);
+    if (o.mono) t.style.fontFamily = MONO;
+    if (o.italic) t.setAttribute("font-style", "italic");
+    if (o.ls) t.setAttribute("letter-spacing", o.ls);
+    if (o.pre) t.style.whiteSpace = "pre";
+    return t;
+  }
+  function ln(p, x1, y1, x2, y2, o) {
+    o = o || {};
+    const e = E("line", { x1, y1, x2, y2, stroke: o.stroke || C.ink, "stroke-width": o.sw || 4, "stroke-linecap": "round" }, p);
+    if (o.dash) e.setAttribute("stroke-dasharray", o.dash);
+    return e;
+  }
+  function path(p, d, o) {
+    o = o || {};
+    return E("path", { d, fill: o.fill || "none", stroke: o.stroke || "none", "stroke-width": o.sw || 0, "stroke-linecap": "round", "stroke-linejoin": "round" }, p);
+  }
+  function circ(p, cx, cy, r, o) {
+    o = o || {};
+    return E("circle", { cx, cy, r, fill: o.fill || "none", stroke: o.stroke || "none", "stroke-width": o.sw || 0 }, p);
+  }
+  function poly(p, pts, o) {
+    o = o || {};
+    return E("polygon", { points: pts, fill: o.fill || "none", stroke: o.stroke || "none", "stroke-width": o.sw || 0, "stroke-linejoin": "round" }, p);
+  }
+  function vis(el, on) { el.style.opacity = on ? 1 : 0; }
+  function arrowhead(p, x, y, dir, fill) {
+    // dir: "r","l","d","u"
+    const pts = { r: [x, y, x - 12, y - 7, x - 12, y + 7], l: [x, y, x + 12, y - 7, x + 12, y + 7],
+                  d: [x, y, x - 7, y - 12, x + 7, y - 12], u: [x, y, x - 7, y + 12, x + 7, y + 12] }[dir];
+    return poly(p, pts.join(","), { fill: fill || C.ink });
+  }
+
+  const scenes = [];
+  function scene(def) { scenes.push(def); }
+
+  // ================= 10 caching deck =================
+  // ---------- helpers for this deck ----------
+  const ASSET = "fig/";
+  function figScene(cfg) {
+    return {
+      num: cfg.num, title: cfg.title, subtitle: cfg.subtitle, chips: cfg.chips || [], steps: cfg.steps,
+      build(g) {
+        const r = { imgs: {} };
+        cfg.steps.forEach((s) => {
+          if (!s.img || r.imgs[s.img]) return;
+          const im = E("image", { x: 0, y: 0, width: 1150, height: 400, preserveAspectRatio: "xMidYMid meet" }, g);
+          im.setAttributeNS("http://www.w3.org/1999/xlink", "href", ASSET + s.img);
+          im.setAttribute("href", ASSET + s.img);
+          im.style.opacity = 0;
+          r.imgs[s.img] = im;
+        });
+        return r;
+      },
+      render(s, r) { for (const k in r.imgs) vis(r.imgs[k], k === s.img); },
+    };
+  }
+  // table scene: cols = [{h, x, anchor, mono, w}], rows = arrays of strings; step: rows = how many rows are showing, hl = highlighted row indices
+  function tableScene(cfg) {
+    const RH = cfg.rh || 34, Y0 = cfg.y0 || 26, FS = cfg.fs || 15;
+    return {
+      num: cfg.num, title: cfg.title, subtitle: cfg.subtitle, chips: cfg.chips || [], steps: cfg.steps,
+      build(g) {
+        const r = { rows: [], bgs: [] };
+        const W = cfg.cols[cfg.cols.length - 1].x + cfg.cols[cfg.cols.length - 1].w + 20 - cfg.cols[0].x;
+        cfg.cols.forEach((c) => txt(g, c.x, Y0 - 8, c.h, { size: 12, weight: 700, fill: C.purple, ls: 1.5, anchor: c.anchor || "start" }));
+        ln(g, cfg.cols[0].x - 10, Y0, cfg.cols[0].x - 10 + W, Y0, { stroke: C.purple, sw: 2 });
+        cfg.rows.forEach((row, i) => {
+          const gg = grp(g, 0); r.rows.push(gg);
+          const y = Y0 + i * RH;
+          r.bgs.push(rect(gg, cfg.cols[0].x - 10, y + 3, W, RH - 4, { rx: 6, fill: "none" }));
+          row.forEach((cell, ci) => {
+            const c = cfg.cols[ci];
+            txt(gg, c.x, y + RH / 2 + 5, cell, { pre: true, size: c.size || FS, mono: !!c.mono, weight: c.bold ? 700 : 400, fill: c.bold ? C.purple : C.ink, anchor: c.anchor || "start" });
+          });
+        });
+        return r;
+      },
+      render(s, r) {
+        const n = s.rows === undefined ? cfg.rows.length : s.rows, hl = s.hl || [];
+        r.rows.forEach((gg, i) => vis(gg, i < n));
+        r.bgs.forEach((b, i) => b.setAttribute("fill", hl.indexOf(i) >= 0 ? C.t2 : "none"));
+      },
+    };
+  }
+
+
+  function mixScene(cfg, subs) {
+    return {
+      num: cfg.num, title: cfg.title, subtitle: cfg.subtitle, chips: cfg.chips || [], steps: cfg.steps,
+      build(g) {
+        const r = { subs: {}, gs: {} };
+        for (const k in subs) { const gg = grp(g, 0); r.gs[k] = gg; r.subs[k] = subs[k].build(gg); }
+        return r;
+      },
+      render(s, r) {
+        for (const k in subs) { vis(r.gs[k], s.sub === k); if (s.sub === k) subs[k].render(s, r.subs[k]); }
+      },
+    };
+  }
+  const tb = (c) => tableScene(Object.assign({ steps: [{}] }, c));
+  const fg = (imgs) => figScene({ steps: imgs.map((i) => ({ img: i })) });
+
+  const trn = (el, ms) => { el.style.transition = "opacity " + ms + "ms, fill " + ms + "ms, stroke " + ms + "ms"; return el; };
+  const growX = (el, ms) => { el.style.transformBox = "fill-box"; el.style.transformOrigin = "0% 50%"; el.style.transform = "scaleX(0)"; el.style.transition = "transform " + ms + "ms ease, opacity 0.3s"; return el; };
+  const PC5 = ["#e2cdf2", "#d9e8fb", "#fbe9ea", "#e4f3e1", "#fff1cf"];
+
+  // ---- cards, for short lists of points
+  const cd = (head, lines, mono) => ({ head, lines: lines || [], mono: !!mono });
+  const cardSub = {
+    build(g) {
+      const r = {};
+      rect(g, 130, 40, 890, 300, { rx: 24, fill: C.white, stroke: C.purple, sw: 7 });
+      r.head = txt(g, 575, 135, "", { size: 42, weight: 700, fill: "#171715", anchor: "middle" });
+      rect(g, 505, 160, 140, 6, { rx: 3, fill: C.accent });
+      r.lines = [0, 1, 2, 3].map((i) => txt(g, 575, 218 + i * 34, "", { size: 21, fill: C.grey, anchor: "middle" }));
+      return r;
+    },
+    render(s, r) {
+      const c = s.card || {};
+      r.head.textContent = c.head || "";
+      r.head.setAttribute("font-size", (c.head || "").length > 30 ? 30 : 40);
+      r.lines.forEach((t, i) => { t.textContent = (c.lines || [])[i] || ""; });
+    },
+  };
+
+  const flowSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const B = s.boxes || [], hot = s.hot || [], lab = s.lab || {}, dim = s.dim || [];
+      const n = B.length, W = Math.min(n <= 3 ? 280 : 170, Math.floor((1100 - 40 * (n - 1)) / n)), gap = (1100 - W * n) / Math.max(1, n - 1), x0 = 25, y = 130, H = 78;
+      B.forEach((name, i) => {
+        const x = x0 + i * (W + gap), on = hot.indexOf(i) >= 0, dm = dim.indexOf(i) >= 0;
+        rect(g, x, y, W, H, { rx: 14, fill: on ? C.t1 : C.white, stroke: on ? C.purple : (dm ? "#d9d9d3" : C.lgrey), sw: on ? 6 : 3 });
+        txt(g, x + W / 2, y + H / 2 + 7, name, { size: Math.min(20, Math.floor((W - 16) / (name.length * 0.6))), weight: 700, fill: dm ? C.lgrey : C.ink, anchor: "middle" });
+        if (lab[i]) lab[i].split("|").forEach((l, k) => txt(g, x + W / 2, y + H + 28 + k * 24, l, { size: 17, weight: 700, mono: true, fill: on ? C.red : C.grey, anchor: "middle" }));
+        if (i < n - 1) {
+          const lit = hot.indexOf(i) >= 0 && hot.indexOf(i + 1) >= 0, col = lit ? C.red : "#c9c9c1";
+          ln(g, x + W + 6, y + H / 2, x + W + gap - 10, y + H / 2, { stroke: col, sw: lit ? 5 : 3 }); arrowhead(g, x + W + gap - 4, y + H / 2, "r", col);
+        }
+      });
+      if (s.note) txt(g, 575, 80, s.note, { size: 22, weight: 700, fill: C.purple, anchor: "middle" });
+      if (s.say) txt(g, 575, 372, s.say, { size: 21, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+
+  // an address cut into labelled fields. step: bar = [[name, bits, note]], bar2 likewise; hot = lit field indices
+  const barSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const draw = (bar, y, title, hot) => {
+        if (!bar) return;
+        const tot = bar.reduce((a, b) => a + b[1], 0), X0 = 90, W = 970; let x = X0;
+        txt(g, 90, y - 10, title, { size: 15, weight: 700, fill: C.purple, ls: 1 });
+        bar.forEach((f, i) => {
+          const w = W * f[1] / tot, on = !hot || hot.indexOf(i) >= 0;
+          rect(g, x, y, w - 4, 60, { rx: 10, fill: on ? PC5[i % 5] : "#f4f4f0", stroke: C.purple, sw: on ? 4 : 2 });
+          txt(g, x + w / 2 - 2, y + 28, f[0], { size: w < 120 ? 15 : 20, weight: 700, fill: on ? C.ink : C.lgrey, anchor: "middle" });
+          txt(g, x + w / 2 - 2, y + 49, f[1] + (f[1] === 1 ? " bit" : " bits"), { size: 14, mono: true, fill: C.grey, anchor: "middle" });
+          if (f[2]) txt(g, x + w / 2 - 2, y + 86, f[2], { size: 16, weight: 700, mono: true, fill: on ? C.red : C.lgrey, anchor: "middle" });
+          x += w;
+        });
+      };
+      if (s.bar3) { draw(s.bar, 50, s.t1, s.hot); draw(s.bar2, 160, s.t2, s.hot2); draw(s.bar3, 270, s.t3, s.hot3); }
+      else { draw(s.bar, 70, s.t1 || "virtual address", s.hot); draw(s.bar2, 230, s.t2 || "physical address", s.hot2); }
+      if (s.bar2 && s.link) { ln(g, 600, 170, 600, 224, { stroke: C.red, sw: 4 }); arrowhead(g, 600, 226, "d", C.red); txt(g, 620, 205, s.link, { size: 17, weight: 700, fill: C.red }); }
+      if (s.say) txt(g, 575, 372, s.say, { size: 21, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+
+  // ---- x86 visuals ----
+
+  // ---- syntax highlighting for the code panels ----
+  const SYN = { mn: "#57068c", reg: "#0b6fb8", num: "#b45f06", dir: "#c1272d", str: "#2e7d32", cmt: "#8a8a82", lab: "#00796b", addr: "#9f9f97", flag: "#6d6d6d" };
+  const MN = "mov add sub inc dec imul cmp jmp jge je jne call ret int push pop lea";
+  const SYNRE = new RegExp([
+    "(;.*$)",                                                   // 1 comment
+    "(\"[^\"]*\")",                                              // 2 string
+    "(<[A-Za-z_0-9]+>)",                                        // 3 <label> reference
+    "(\\b0x[0-9a-fA-F]+\\b|\\b[0-9][0-9a-fA-F]*h\\b|\\b[0-9]+\\b|\\$)", // 4 number
+    "(\\b(?:e?[abcd]x|[abcd][hl]|e?[sb]p|e?[sd]i|eip|eflags)\\b)", // 5 register
+    "(\\b(?:byte|word|dword|qword|section|global|extern|equ|db|dw|dd|dq|resb|resw|resd|resq)\\b)", // 6 directive or size
+    "(\\b[A-Za-z_][A-Za-z_0-9]*\\b)",                           // 7 other word
+  ].join("|"), "g");
+  function synLine(p, x, y, line, o) {
+    const t = E("text", { x, y, "font-size": o.size, "font-weight": 400, fill: C.ink }, p);
+    t.style.fontFamily = MONO; t.style.whiteSpace = "pre"; if (o.op !== undefined) t.setAttribute("opacity", o.op);
+    const add = (str, col, bold, ital) => { if (!str) return; const sp = E("tspan", { fill: col }, t, str); if (bold || o.bold) sp.setAttribute("font-weight", 700); if (ital) sp.setAttribute("font-style", "italic"); };
+    const mnSet = MN.split(" ");
+    const dis = /^\s*[0-9a-f]+:\s+(?:[0-9a-f]{2}\s)+/.exec(line);          // a disassembly line: address, bytes, then the instruction
+    let rest = line;
+    if (dis) { const m = /^(\s*[0-9a-f]+:)(\s+(?:[0-9a-f]{2}\s?)+)/.exec(line); add(m[1], SYN.addr); add(m[2], SYN.flag); rest = line.slice(m[0].length); }
+    else if (/^\s*(nasm|ld|gcc)\b/.test(line)) { rest.split(/(\s+)/).forEach((w, i) => add(w, i === 0 ? SYN.mn : (/^-/.test(w) ? SYN.flag : (/\.(asm|o|c)$/.test(w) ? SYN.str : C.ink)), i === 0)); return t; }
+    else if (/^\s*[A-Za-z_][A-Za-z_0-9]*:/.test(line) && !/^\s*(\w+):\s*(db|dw|dd|dq|resb|resw|resd|resq|equ)\b/.test(line) || /^\s*[0-9a-f]+ <\w+>:/.test(line)) {
+      const m = /^(\s*[0-9a-f]+ )?(<?\w+>?:)/.exec(line); if (m) { if (m[1]) add(m[1], SYN.addr); add(m[2], SYN.lab, true); rest = line.slice(m[0].length); }
+    } else { const m = /^(\s*)([A-Za-z_][A-Za-z_0-9]*:)(?=\s*(?:db|dw|dd|dq|resb|resw|resd|resq|equ))/.exec(line) || /^(\s*)([A-Za-z_][A-Za-z_0-9]*)(?=\s+equ\b)/.exec(line); if (m) { add(m[1], C.ink); add(m[2], SYN.lab, true); rest = line.slice(m[0].length); } }
+    let first = true, last = 0, m; SYNRE.lastIndex = 0;
+    while ((m = SYNRE.exec(rest))) {
+      add(rest.slice(last, m.index), C.ink); last = m.index + m[0].length;
+      if (m[1]) add(m[0], SYN.cmt, false, true);
+      else if (m[2]) add(m[0], SYN.str);
+      else if (m[3]) add(m[0], SYN.lab);
+      else if (m[4]) add(m[0], SYN.num);
+      else if (m[5]) add(m[0], SYN.reg);
+      else if (m[6]) add(m[0], SYN.dir, true);
+      else add(m[0], first && mnSet.indexOf(m[0]) >= 0 ? SYN.mn : C.ink, first && mnSet.indexOf(m[0]) >= 0);
+      if (m[7] || m[4] || m[5] || m[6]) first = false;
+    }
+    add(rest.slice(last), C.ink);
+    return t;
+  }
+
+  // code panel. step: t (small title), code (lines), hl (lit line indices), ann ({line: text}), annx, cmt (shown in grey), say
+  const codeSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const L = s.code || [], big = L.length <= 9, rh = big ? 34 : 27, fs = big ? 22 : 18, y0 = s.t ? 62 : 46, hl = s.hl || [], ann = s.ann || {};
+      rect(g, 20, y0 - 26, 1110, rh * L.length + 22, { rx: 14, fill: C.white, stroke: C.purple, sw: 3 });
+      if (s.t) txt(g, 30, 30, s.t, { size: 13, weight: 700, mono: true, fill: C.grey, ls: 1 });
+      L.forEach((l, i) => {
+        const y = y0 + i * rh, on = hl.indexOf(i) >= 0;
+        if (on) rect(g, 28, y - rh + 10, 1094, rh - 2, { rx: 6, fill: C.t1 });
+        synLine(g, 44, y, l, { size: fs, bold: on, op: (hl.length && !on) ? 0.45 : undefined });
+        if (ann[i]) txt(g, s.annx || 600, y, ann[i], { size: big ? 18 : 16, weight: 700, fill: C.red });
+      });
+      if (s.say) txt(g, 575, 376, s.say, { size: 21, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+
+  // one 32-bit register as four bytes with nested names. step: reg (name), val (8 hex digits), code, say,
+  // hot ("eax" | "ax" | "ah" | "al"), chg (byte indices 0..3, 0 = most significant, tinted), names (show brackets)
+  const regSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const nm = s.reg || "eax", v = (s.val || "00000000"), hot = s.hot, chg = s.chg || [];
+      const bx = (i) => 100 + i * 245, BW = 235, y = 120, H = 80;
+      const cover = { eax: [0, 1, 2, 3], ax: [2, 3], ah: [2], al: [3] }, cov = hot ? cover[hot] : [];
+      if (s.code) txt(g, 575, 56, s.code, { size: 30, weight: 700, mono: true, fill: C.ink, anchor: "middle" });
+      if (s.code2) txt(g, 575, 90, s.code2, { size: 18, fill: C.grey, anchor: "middle", italic: true });
+      for (let i = 0; i < 4; i++) {
+        const c = chg.indexOf(i) >= 0, on = cov.indexOf(i) >= 0;
+        rect(g, bx(i), y, BW, H, { rx: 12, fill: c ? C.t2 : (on ? C.t1 : C.white), stroke: c ? C.red : C.purple, sw: c ? 6 : 3 });
+        txt(g, bx(i) + BW / 2, y + 54, v.substr(i * 2, 2), { size: 40, weight: 700, mono: true, fill: C.ink, anchor: "middle" });
+        txt(g, bx(i) + BW / 2, y - 8, "byte " + (3 - i), { size: 13, mono: true, fill: C.lgrey, anchor: "middle" });
+      }
+      if (s.names !== false) {
+        const br = (a, b, yy, label, key) => {
+          const on = hot === key, col = on ? C.red : C.grey, x1 = bx(a) + 4, x2 = bx(b) + BW - 4;
+          ln(g, x1, yy, x2, yy, { stroke: col, sw: on ? 5 : 3 });
+          ln(g, x1, yy - 8, x1, yy, { stroke: col, sw: on ? 5 : 3 }); ln(g, x2, yy - 8, x2, yy, { stroke: col, sw: on ? 5 : 3 });
+          txt(g, (x1 + x2) / 2, yy + 26, label, { size: 22, weight: 700, mono: true, fill: col, anchor: "middle" });
+        };
+        const p = nm.slice(1);
+        br(0, 3, 232, nm + " (32 bits)", "eax");
+        br(2, 3, 290, p + " (16)", "ax");
+        if (/^e[abcd]x$/.test(nm)) { br(2, 2, 340, p[0] + "h (8)", "ah"); br(3, 3, 340, p[0] + "l (8)", "al"); }
+      }
+      if (s.say) txt(g, 575, 376, s.say, { size: 21, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+
+  // bytes in memory. step: reg {name, val}, cells (hex strings), chars (strings under the cells), pre (label prefix), map ([[regByte(0=MSB), cell]]),
+  // hot (cell indices lit), chg, first (index of first cell label), say, code
+  const memSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const cells = s.cells || [], n = Math.max(cells.length, 4), CW = Math.min(150, Math.floor(1000 / n) - 10), x0 = 575 - (n * (CW + 10) - 10) / 2, hot = s.hot || [], chg = s.chg || [];
+      const cx = (i) => x0 + i * (CW + 10);
+      if (s.code) txt(g, 575, 34, s.code, { size: 24, weight: 700, mono: true, fill: C.ink, anchor: "middle" });
+      let rx = null;
+      if (s.reg) {
+        const nb = s.reg.val.length / 2, RW = 120, rx0 = 575 - (nb * (RW + 10) - 10) / 2; rx = (i) => rx0 + i * (RW + 10) + RW / 2;
+        txt(g, rx0 - 14, 106, s.reg.name, { size: 24, weight: 700, mono: true, fill: C.purple, anchor: "end" });
+        for (let i = 0; i < nb; i++) {
+          rect(g, rx0 + i * (RW + 10), 70, RW, 56, { rx: 10, fill: C.white, stroke: C.purple, sw: 3 });
+          txt(g, rx(i), 108, s.reg.val.substr(i * 2, 2), { size: 28, weight: 700, mono: true, fill: C.ink, anchor: "middle" });
+        }
+        (s.map || []).forEach((m) => {
+          const a = [rx(m[0]), 132], b = [cx(m[1]) + CW / 2, 222];
+          ln(g, a[0], a[1], b[0], b[1], { stroke: C.red, sw: 3 });
+          if (s.up) arrowhead(g, a[0], a[1], "u", C.red); else arrowhead(g, b[0], b[1], "d", C.red);
+        });
+      }
+      for (let i = 0; i < n; i++) {
+        const c = cells[i], on = hot.indexOf(i) >= 0, ch = chg.indexOf(i) >= 0;
+        rect(g, cx(i), 226, CW, 62, { rx: 10, fill: ch ? C.t2 : (on ? C.t1 : (c === undefined ? "#f4f4f0" : C.white)), stroke: ch ? C.red : (c === undefined ? "#d9d9d3" : C.purple), sw: ch ? 6 : 3 });
+        if (c !== undefined) txt(g, cx(i) + CW / 2, 268, c, { size: 30, weight: 700, mono: true, fill: C.ink, anchor: "middle" });
+        txt(g, cx(i) + CW / 2, 314, (s.pre || "foobar") + "+" + i, { size: 15, mono: true, fill: C.grey, anchor: "middle" });
+        if (s.chars && s.chars[i] !== undefined) txt(g, cx(i) + CW / 2, 338, s.chars[i], { size: 20, mono: true, weight: 700, fill: C.purple, anchor: "middle" });
+      }
+      if (s.say) txt(g, 575, 376, s.say, { size: 21, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+
+  // an instruction cut into labelled parts. step: parts [[text, label]], hot (indices), say, note
+  const anaSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const P = s.parts || [], hot = s.hot, n = P.length, W = 250, gap = 36, x0 = 575 - (n * W + (n - 1) * gap) / 2;
+      if (s.note) txt(g, 575, 70, s.note, { size: 22, weight: 700, fill: C.purple, anchor: "middle" });
+      P.forEach((p, i) => {
+        const x = x0 + i * (W + gap), on = !hot || hot.indexOf(i) >= 0;
+        rect(g, x, 110, W, 90, { rx: 14, fill: on ? PC5[i % 5] : "#f4f4f0", stroke: C.purple, sw: on ? 5 : 3 });
+        txt(g, x + W / 2, 168, p[0], { size: Math.min(40, Math.floor((W - 20) / (p[0].length * 0.62))), weight: 700, mono: true, fill: on ? C.ink : C.lgrey, anchor: "middle" });
+        txt(g, x + W / 2, 236, p[1], { size: 19, weight: 700, fill: on ? C.red : C.lgrey, anchor: "middle" });
+        if (p[2]) txt(g, x + W / 2, 262, p[2], { size: 15, fill: C.grey, anchor: "middle" });
+      });
+      if (s.say) txt(g, 575, 372, s.say, { size: 21, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+  // ---- lean slides: little text, large type ----
+  // a short card: head, up to 4 short lines. step.card = { head, lines, mono }
+  const leanSub = {
+    // Bauhaus grid: a narrow left column for the head, a ruled right column for the points.
+    // Flush left, one accent, no frame. Reads top to bottom, left to right.
+    build(g) {
+      const r = {};
+      rect(g, 70, 56, 96, 10, { fill: C.red });
+      r.head = [0, 1, 2, 3].map(() => txt(g, 70, 120, "", { size: 46, weight: 700, fill: "#171715", anchor: "start" }));
+      r.vl = rect(g, 456, 56, 2, 296, { fill: C.lgrey });
+      r.endr = rect(g, 490, 352, 600, 2, { fill: C.lgrey });
+      r.rules = [0, 1, 2, 3].map(() => rect(g, 490, 56, 600, 2, { fill: C.lgrey }));
+      r.nums = [0, 1, 2, 3].map(() => txt(g, 490, 100, "", { size: 20, weight: 700, mono: true, fill: C.red, anchor: "start" }));
+      r.lines = [0, 1, 2, 3].map(() => txt(g, 544, 100, "", { size: 32, fill: "#171715", anchor: "start" }));
+      return r;
+    },
+    render(s, r) {
+      const c = s.card || {}, L = c.lines || [], n = Math.max(L.length, 1);
+      const head = c.head || "", hs = 44, maxc = 15;
+      const hl = [];
+      head.split(/(?<=:) /).forEach((seg) => { let cur = ""; seg.split(" ").forEach((w) => { if (cur && (cur + " " + w).length > maxc) { hl.push(cur); cur = w; } else cur = cur ? cur + " " + w : w; }); if (cur) hl.push(cur); });
+      r.head.forEach((t, i) => { t.textContent = hl[i] || ""; t.setAttribute("y", 128 + i * (hs + 8)); t.setAttribute("font-size", hs); });
+      const h = Math.min(92, 296 / n);
+      r.vl.setAttribute("height", n * h); r.endr.setAttribute("y", 56 + n * h - 2);
+      r.lines.forEach((t, i) => {
+        const on = i < L.length, top = 56 + i * h;
+        r.rules[i].setAttribute("y", top); r.rules[i].setAttribute("opacity", on ? 1 : 0);
+        r.nums[i].textContent = on ? String(i + 1) : ""; r.nums[i].setAttribute("y", top + h / 2 + 7);
+        const sz = 28;
+        t.textContent = L[i] || ""; t.setAttribute("y", top + h / 2 + 11); t.setAttribute("font-size", sz);
+        t.style.fontFamily = c.mono ? MONO : "";
+      });
+    },
+  };
+  // code on the left, machine state on the right. step: t (title), code (lines), hl (lit lines), regs ([[name, text]]), chg (names tinted),
+  // flags ({ZF,SF,CF,OF: 0|1}), fchg (flag names tinted), mem ({label, cells, hot, base}), say
+  const traceSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const L = s.code || [], big = L.length <= 6, rh = big ? 38 : (L.length > 9 ? 29 : 32), fs = big ? 22 : 20, y0 = s.t ? 62 : 46, hl = s.hl || [];
+      rect(g, 20, y0 - 28, 600, rh * L.length + 24, { rx: 14, fill: C.white, stroke: C.purple, sw: 3 });
+      if (s.t) txt(g, 30, 30, s.t, { size: 13, weight: 700, mono: true, fill: C.grey, ls: 1 });
+      L.forEach((l, i) => {
+        const y = y0 + i * rh, on = hl.indexOf(i) >= 0;
+        if (on) rect(g, 28, y - rh + 12, 584, rh - 2, { rx: 6, fill: C.t1 });
+        synLine(g, 44, y, l, { size: fs, bold: on, op: (hl.length && !on) ? 0.45 : undefined });
+      });
+      const X = 650, W = 480, chg = s.chg || [], regs = s.regs || [];
+      txt(g, X, 30, s.panel || "MACHINE STATE", { size: 13, weight: 700, mono: true, fill: C.grey, ls: 1 });
+      let y = 44; const RH = regs.length > 4 ? 46 : 52;
+      regs.forEach((rg) => {
+        const c = chg.indexOf(rg[0]) >= 0;
+        rect(g, X, y, W, RH - 8, { rx: 10, fill: c ? C.t2 : C.white, stroke: c ? C.red : C.purple, sw: c ? 5 : 3 });
+        txt(g, X + 18, y + RH / 2 + 5, rg[0], { size: 22, weight: 700, mono: true, fill: C.purple });
+        txt(g, X + W - 16, y + RH / 2 + 5, rg[1], { size: 23, weight: 700, mono: true, fill: C.ink, anchor: "end" });
+        y += RH;
+      });
+      if (s.flags) {
+        y += 4; const fc = s.fchg || [];
+        ["ZF", "SF", "CF", "OF"].forEach((n, i) => {
+          const x = X + i * (W / 4), v = s.flags[n], c = fc.indexOf(n) >= 0;
+          rect(g, x, y, W / 4 - 8, 56, { rx: 10, fill: c ? C.t2 : (v ? C.t1 : C.white), stroke: c ? C.red : C.purple, sw: c ? 5 : 3 });
+          txt(g, x + (W / 4 - 8) / 2, y + 25, n, { size: 17, weight: 700, mono: true, fill: C.grey, anchor: "middle" });
+          txt(g, x + (W / 4 - 8) / 2, y + 48, String(v), { size: 24, weight: 700, mono: true, fill: C.ink, anchor: "middle" });
+        });
+        y += 64;
+      }
+      if (s.mem) {
+        const m = s.mem, n = m.cells.length, CW = Math.min(84, Math.floor((W - 8 * (n - 1)) / n)), hot = m.hot || [];
+        y += 6; txt(g, X, y + 14, m.label || "memory", { size: 15, weight: 700, mono: true, fill: C.grey });
+        y += 24;
+        m.cells.forEach((c, i) => {
+          const x = X + i * (CW + 8), on = hot.indexOf(i) >= 0;
+          rect(g, x, y, CW, 50, { rx: 8, fill: on ? C.t1 : C.white, stroke: on ? C.red : C.purple, sw: on ? 5 : 3 });
+          txt(g, x + CW / 2, y + 33, c, { size: 24, weight: 700, mono: true, fill: C.ink, anchor: "middle" });
+        });
+      }
+      if (s.out !== undefined) {
+        y += 6; txt(g, X, y + 14, "TERMINAL OUTPUT", { size: 13, weight: 700, mono: true, fill: C.grey, ls: 1 }); y += 22;
+        rect(g, X, y, W, 48, { rx: 10, fill: C.ink, stroke: C.ink, sw: 3 });
+        txt(g, X + 18, y + 32, s.out === "" ? "_" : s.out, { size: 22, weight: 700, mono: true, fill: C.white });
+      }
+      if (s.say) txt(g, 575, 378, s.say, { size: 21, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+  // a whole program in two columns, read left then right. step: t, left, right (lines), hlL, hlR (new lines, tinted), out
+  const progSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      if (s.t) txt(g, 30, 20, s.t, { size: 14, weight: 700, mono: true, fill: C.grey, ls: 1 });
+      const out = s.out !== undefined, H = out ? 292 : 360, n = Math.max(s.left.length, s.right.length);
+      const rh = Math.min(30, Math.floor((H - 18) / n)), fs = rh >= 28 ? 20 : (rh >= 24 ? 19 : 17);
+      [[20, s.left, s.hlL || []], [585, s.right, s.hlR || []]].forEach((col) => {
+        rect(g, col[0], 30, 545, H, { rx: 14, fill: C.white, stroke: C.purple, sw: 3 });
+        col[1].forEach((l, i) => {
+          const y = 36 + rh * (i + 1);
+          if (col[2].indexOf(i) >= 0) rect(g, col[0] + 8, y - rh + 7, 529, rh - 1, { rx: 5, fill: C.t1 });
+          synLine(g, col[0] + 22, y, l, { size: fs });
+        });
+      });
+      if (out) {
+        txt(g, 20, 364, "TERMINAL OUTPUT", { size: 13, weight: 700, mono: true, fill: C.grey, ls: 1 });
+        rect(g, 190, 336, 940, 46, { rx: 10, fill: C.ink, stroke: C.ink, sw: 3 });
+        txt(g, 208, 366, s.out, { size: 22, weight: 700, mono: true, fill: C.white });
+      }
+    },
+  };
+  // code on the left, a block of lanes on the right. step: t, code, hl, panel, cols, lanes ([[label, value, state]]; state "" | "chg" | "off"), say
+  const lanesSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const L = s.code || [], big = L.length <= 6, rh = big ? 38 : (L.length > 9 ? 29 : 32), fs = big ? 21 : 19, y0 = 62, hl = s.hl || [];
+      rect(g, 20, y0 - 28, 600, rh * L.length + 24, { rx: 14, fill: C.white, stroke: C.purple, sw: 3 });
+      if (s.t) txt(g, 30, 30, s.t, { size: 13, weight: 700, mono: true, fill: C.grey, ls: 1 });
+      L.forEach((l, i) => {
+        const y = y0 + i * rh, on = hl.indexOf(i) >= 0;
+        if (on) rect(g, 28, y - rh + 12, 584, rh - 2, { rx: 6, fill: C.t1 });
+        synLine(g, 44, y, l, { size: fs, bold: on, op: (hl.length && !on) ? 0.45 : undefined });
+      });
+      const X = 650, W = 480, cols = s.cols || 4, cells = s.lanes || [], CW = (W - 8 * (cols - 1)) / cols, CH = 62;
+      txt(g, X, 30, s.panel || "LANES", { size: 13, weight: 700, mono: true, fill: C.grey, ls: 1 });
+      cells.forEach((c, i) => {
+        const x = X + (i % cols) * (CW + 8), y = 44 + Math.floor(i / cols) * (CH + 8), st = c[2] || "";
+        rect(g, x, y, CW, CH, { rx: 10, fill: st === "chg" ? C.t2 : (st === "off" ? "#dcdcd6" : C.white), stroke: st === "chg" ? C.red : (st === "off" ? C.lgrey : C.purple), sw: st === "chg" ? 5 : 3 });
+        txt(g, x + CW / 2, y + 20, c[0], { size: 13, weight: 700, mono: true, fill: C.grey, anchor: "middle" });
+        txt(g, x + CW / 2, y + 48, c[1], { size: 21, weight: 700, mono: true, fill: st === "off" ? C.grey : C.ink, anchor: "middle" });
+      });
+      if (s.say) txt(g, 575, 378, s.say, { size: 21, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+  // code on the left, the stack on the right (high addresses at the top). step: t, code, hl, regs ([[name, text, changed]]),
+  // slots ([[addr, value, what, state]]; state "" | "chg" | "dead"), esp / ebp (slot index or -1; rows.length means above the top), say
+  const stackSub = {
+    build(g) { return { g: grp(g, 1) }; },
+    render(s, r) {
+      const g = r.g; while (g.firstChild) g.removeChild(g.firstChild);
+      const L = s.code || [], rh = L.length <= 6 ? 36 : (L.length > 9 ? 29 : 32), fs = 19, hl = s.hl || [];
+      rect(g, 20, 34, 520, rh * L.length + 24, { rx: 14, fill: C.white, stroke: C.purple, sw: 3 });
+      if (s.t) txt(g, 30, 24, s.t, { size: 13, weight: 700, mono: true, fill: C.grey, ls: 1 });
+      L.forEach((l, i) => {
+        const y = 68 + i * rh, on = hl.indexOf(i) >= 0;
+        if (on) rect(g, 28, y - rh + 12, 504, rh - 2, { rx: 6, fill: C.t1 });
+        synLine(g, 40, y, l, { size: fs, bold: on, op: (hl.length && !on) ? 0.45 : undefined });
+      });
+      const regs = s.regs || [], n = Math.max(regs.length, 1), CW = (560 - 8 * (n - 1)) / n;
+      regs.forEach((q, i) => {
+        const x = 570 + i * (CW + 8);
+        rect(g, x, 14, CW, 46, { rx: 10, fill: q[2] ? C.t2 : C.white, stroke: q[2] ? C.red : C.purple, sw: q[2] ? 5 : 3 });
+        txt(g, x + 10, 44, q[0], { size: 17, weight: 700, mono: true, fill: C.purple });
+        txt(g, x + CW - 10, 44, q[1], { size: 19, weight: 700, mono: true, fill: C.ink, anchor: "end" });
+      });
+      txt(g, 570, 80, "STACK (higher addresses at the top)", { size: 12, weight: 700, mono: true, fill: C.grey, ls: 1 });
+      (s.slots || []).forEach((q, i) => {
+        const y = 86 + i * 34, st = q[3] || "";
+        txt(g, 622, y + 22, q[0], { size: 15, mono: true, fill: C.grey, anchor: "end" });
+        rect(g, 630, y, 160, 31, { rx: 6, fill: st === "chg" ? C.t2 : (st === "dead" ? "#dcdcd6" : C.white), stroke: st === "chg" ? C.red : (st === "dead" ? C.lgrey : C.purple), sw: st === "chg" ? 4 : 2 });
+        txt(g, 710, y + 22, q[1], { size: 18, weight: 700, mono: true, fill: st === "dead" ? C.grey : C.ink, anchor: "middle" });
+        txt(g, 800, y + 21, q[2], { size: 15, fill: st === "dead" ? C.lgrey : C.ink });
+        const tags = []; if (s.esp === i) tags.push("esp"); if (s.ebp === i) tags.push("ebp");
+        if (tags.length) txt(g, 1130, y + 22, "\u2190 " + tags.join(", "), { size: 18, weight: 700, mono: true, fill: C.red, anchor: "end" });
+      });
+      if (s.say) txt(g, 280, 378, s.say, { size: 18, weight: 700, fill: C.red, anchor: "middle" });
+    },
+  };
+  const TR = (t, code, hl, regs, o, chip, cap, narrate) => Object.assign({ sub: "trace", t: t, code: code, hl: hl, regs: regs, chip: chip, cap: cap, narrate: narrate }, o || {});
+  const ASSETS = "../assets/";
+  // ready-made diagrams from ../assets. step.img = file name
+  const VFIGS = ["ap-diagram", "ap-state2", "ap-jal", "ap-wereg", "ap-muxtgt", "ap-syscall"];
+  const vfigSub = {
+    build(g) {
+      const r = {};
+      VFIGS.forEach((n) => {
+        const im = E("image", { x: 0, y: 0, width: 1150, height: 392, preserveAspectRatio: "xMidYMid meet" }, g);
+        im.setAttributeNS("http://www.w3.org/1999/xlink", "href", ASSETS + n + ".svg"); im.setAttribute("href", ASSETS + n + ".svg");
+        im.style.opacity = 0; r[n] = im;
+      });
+      return r;
+    },
+    render(s, r) { for (const k in r) vis(r[k], k === s.img); },
+  };
+  const xs = (extra) => Object.assign({ stack: stackSub, lanes: lanesSub, prog: progSub, trace: traceSub, vfig: vfigSub, lean: leanSub, card: cardSub, code: codeSub, reg: regSub, mem: memSub, ana: anaSub, flow: flowSub, bar: barSub }, extra || {});
+
+{
+  // generated by gen.py: edit that, not this
+  const sec = (d, tabs) => { scene(mixScene(d, xs(tabs))); };
+  const TT = {"q1": {"cols": [{"h": "STAGE", "x": 60, "w": 180, "size": 21, "bold": true}, {"h": "BEHAVIOR", "x": 260, "w": 830, "size": 21, "bold": false}], "rows": [["IF", "state 0"], ["ID", "state 1 (state 2 also works)"], ["EXEC", "state 3, aluOp = add"], ["MEM", "don't care"], ["WB", "state 13"]], "rh": 56, "y0": 58, "fs": 21}, "q3a": {"cols": [{"h": "STATE", "x": 60, "w": 160, "size": 21, "bold": true}, {"h": "USED BY", "x": 240, "w": 500, "size": 21, "bold": false}, {"h": "WITH WEreg STUCK AT 0", "x": 760, "w": 340, "size": 21, "bold": false}], "rows": [["8", "lw", "broken"], ["10", "addi, slti", "broken"], ["13", "jal", "broken"], ["14", "add, sub, and, or, slt", "broken"], ["9, 11, 12", "sw, jeq, j, jr", "still work"]], "rh": 56, "y0": 58, "fs": 21}, "q3b": {"cols": [{"h": "STATE", "x": 60, "w": 160, "size": 21, "bold": true}, {"h": "MUXtgt", "x": 240, "w": 160, "size": 21, "bold": false}, {"h": "USED BY", "x": 420, "w": 380, "size": 21, "bold": false}, {"h": "STUCK AT 0", "x": 820, "w": 280, "size": 21, "bold": false}], "rows": [["8", "1", "lw", "broken"], ["10", "0", "addi, slti", "works"], ["13", "2", "jal", "broken"], ["14", "0", "add, sub, and, or, slt", "works"]], "rh": 56, "y0": 58, "fs": 21}, "q6": {"cols": [{"h": "ADDRESS", "x": 80, "w": 240, "size": 19, "bold": true}, {"h": "L1 ACTION", "x": 320, "w": 380, "size": 19, "bold": false}, {"h": "L2 ACTION", "x": 700, "w": 380, "size": 19, "bold": false}], "rows": [["25", "miss", "miss"], ["24", "hit", "none"], ["9", "miss with eviction", "miss"], ["26", "miss", "hit"], ["25", "miss with eviction", "hit"], ["40", "miss with eviction", "miss"], ["0", "miss", "miss"], ["17", "miss with eviction", "miss with eviction"]], "rh": 36, "y0": 58, "fs": 19}, "q8": {"cols": [{"h": "ACCESS", "x": 60, "w": 260, "size": 20, "bold": true}, {"h": "PAGE FAULT?", "x": 340, "w": 240, "size": 20, "bold": false}, {"h": "PHYSICAL", "x": 600, "w": 240, "size": 20, "bold": false}, {"h": "PROTECTION?", "x": 860, "w": 240, "size": 20, "bold": false}], "rows": [["READ 19", "N", "35", "N"], ["READ 52", "N", "20", "N"], ["WRITE 9", "Y", "", ""], ["WRITE 41", "N", "1", "Y"], ["READ 60", "Y", "", ""], ["READ 100", "N", "28", "N"], ["WRITE 83", "N", "51", "N"]], "rh": 40, "y0": 58, "fs": 20}, "q9": {"cols": [{"h": "REGISTER", "x": 80, "w": 300, "size": 21, "bold": true}, {"h": "BIG-ENDIAN", "x": 380, "w": 360, "size": 21, "bold": false}, {"h": "LITTLE-ENDIAN", "x": 740, "w": 360, "size": 21, "bold": false}], "rows": [["r6", "0x12349abc", "0xdef05678"], ["r7", "0xdef0????", "0x????9abc"]], "rh": 56, "y0": 58, "fs": 21}};
+  const TABS_A = {}; for (const k in TT) TABS_A[k] = tb(TT[k]);
+  sec({"num": "1", "title": "Question 1: A New Instruction, jals", "subtitle": "Find existing states that already do each job.", "chips": ["The question", "The jobs", "Stage by stage", "Answer"], "steps": [{"sub": "code", "t": "THE QUESTION (8 points)", "code": ["jals imm", "", "R[7] <- pc+1;  pc <- signextend(imm)", "", "fields:  ??? | 000 | 000 | imm (7 bits)", "", "give ID, EXEC, MEM, WB as state numbers (IF is state 0)", "do not add hardware"], "chip": 1, "cap": "Design jals using the multicycle E20.", "narrate": "Design jals using the multicycle E20."}, {"sub": "code", "t": "STEP 1: LIST THE JOBS", "code": ["1. make the target:   signextend(imm)", "2. save:              R[7] <- pc+1", "3. jump:              pc <- target", "", "and notice: both register fields are 000, and R[0] = 0"], "annx": 700, "chip": 2, "cap": "Three jobs, and a free zero.", "narrate": "Three jobs, and a free zero."}, {"sub": "vfig", "img": "ap-jal", "chip": 2, "cap": "Compare with jal, which already exists.", "narrate": "Compare with jal, which already exists."}, {"sub": "vfig", "img": "ap-diagram", "chip": 3, "cap": "Open page 22: states 1, 3 and 13.", "narrate": "Open page 22: states 1, 3 and 13."}, {"sub": "lanes", "t": "jals imm, ONE STAGE AT A TIME", "code": ["IF    state 0", "ID    state 1:  A <- R[reg1], B <- R[reg2]", "EXEC  state 3:  aluOut <- A + sext(imm7)", "MEM   don't care", "WB    state 13: R[7] <- pc+1, pc <- aluOut"], "hl": [0], "lanes": [["A", "?", ""], ["aluOut", "?", ""], ["R[7]", "?", ""], ["pc", "20", ""]], "panel": "EXAMPLE: jals -3, at address 20", "cols": 2, "chip": 3, "cap": "An example: jals -3 at address 20.", "narrate": "An example: jals -3 at address 20."}, {"sub": "lanes", "t": "jals imm, ONE STAGE AT A TIME", "code": ["IF    state 0", "ID    state 1:  A <- R[reg1], B <- R[reg2]", "EXEC  state 3:  aluOut <- A + sext(imm7)", "MEM   don't care", "WB    state 13: R[7] <- pc+1, pc <- aluOut"], "hl": [1], "lanes": [["A", "0", "chg"], ["aluOut", "?", ""], ["R[7]", "?", ""], ["pc", "20", ""]], "panel": "EXAMPLE: jals -3, at address 20", "cols": 2, "chip": 3, "cap": "ID, state 1: A = R[0] = 0.", "narrate": "ID, state 1: A = R[0] = 0."}, {"sub": "lanes", "t": "jals imm, ONE STAGE AT A TIME", "code": ["IF    state 0", "ID    state 1:  A <- R[reg1], B <- R[reg2]", "EXEC  state 3:  aluOut <- A + sext(imm7)", "MEM   don't care", "WB    state 13: R[7] <- pc+1, pc <- aluOut"], "hl": [2], "lanes": [["A", "0", ""], ["aluOut", "-3", "chg"], ["R[7]", "?", ""], ["pc", "20", ""]], "panel": "EXAMPLE: jals -3, at address 20", "cols": 2, "chip": 3, "cap": "EXEC, state 3: aluOut = 0 + (-3).", "narrate": "EXEC, state 3: aluOut = 0 + (-3)."}, {"sub": "lanes", "t": "jals imm, ONE STAGE AT A TIME", "code": ["IF    state 0", "ID    state 1:  A <- R[reg1], B <- R[reg2]", "EXEC  state 3:  aluOut <- A + sext(imm7)", "MEM   don't care", "WB    state 13: R[7] <- pc+1, pc <- aluOut"], "hl": [3], "lanes": [["A", "0", ""], ["aluOut", "-3", ""], ["R[7]", "?", ""], ["pc", "20", ""]], "panel": "EXAMPLE: jals -3, at address 20", "cols": 2, "chip": 3, "cap": "MEM: nothing to do.", "narrate": "MEM: nothing to do."}, {"sub": "lanes", "t": "jals imm, ONE STAGE AT A TIME", "code": ["IF    state 0", "ID    state 1:  A <- R[reg1], B <- R[reg2]", "EXEC  state 3:  aluOut <- A + sext(imm7)", "MEM   don't care", "WB    state 13: R[7] <- pc+1, pc <- aluOut"], "hl": [4], "lanes": [["A", "0", ""], ["aluOut", "-3", ""], ["R[7]", "21", "chg"], ["pc", "-3", "chg"]], "panel": "EXAMPLE: jals -3, at address 20", "cols": 2, "say": "both jobs done", "chip": 3, "cap": "WB, state 13: save 21, jump.", "narrate": "WB, state 13: save 21, jump."}, {"sub": "vfig", "img": "ap-state2", "chip": 3, "cap": "The trap: state 2 then state 4.", "narrate": "The trap: state 2 then state 4."}, {"sub": "q1", "rows": 5, "hl": [], "chip": 4, "cap": "Answer to question 1.", "narrate": "Answer to question 1."}]}, TABS_A);
+  sec({"num": "2", "title": "Question 2: Larger Into first", "subtitle": "Plan the loop, then write it.", "chips": ["The question", "Plan", "Trace", "Answer"], "steps": [{"sub": "code", "t": "THE QUESTION (12 points)", "code": ["first:   4  9  2  0", "second:  7  1  8  0", "", "afterwards:", "first:   7  9  8  0", "second:  4  1  2  0", "", "loop, any length, then halt"], "chip": 1, "cap": "Larger into first, smaller into second.", "narrate": "Larger into first, smaller into second."}, {"sub": "code", "t": "PLAN BEFORE CODE", "code": ["i = 0", "loop: x = first[i]", "      if x == 0, stop", "      y = second[i]", "      if x < y, swap them", "      i = i + 1, go to loop"], "chip": 2, "cap": "Six lines of plan.", "narrate": "Six lines of plan."}, {"sub": "prog", "t": "THE PROGRAM, BUILT FROM THE PLAN", "left": ["        movi $1, 0", "loop:   lw   $2, first($1)", "        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next"], "right": ["        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1", "        j    loop", "done:   halt"], "hlL": [], "hlR": [], "chip": 2, "cap": "Index, load, test, compare, swap, step.", "narrate": "Index, load, test, compare, swap, step."}, {"sub": "lanes", "t": "TRACE", "code": ["        movi $1, 0", "loop:   lw   $2, first($1)", "        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next", "        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1"], "hl": [0], "lanes": [["first[0]", "4", ""], ["first[1]", "9", ""], ["first[2]", "2", ""], ["first[3]", "0", ""], ["second[0]", "7", ""], ["second[1]", "1", ""], ["second[2]", "8", ""], ["second[3]", "0", ""], ["$1", "0", "chg"], ["$2", "?", ""], ["$3", "?", ""], ["$4", "?", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 3, "cap": "i = 0.", "narrate": "i = 0."}, {"sub": "lanes", "t": "TRACE", "code": ["        movi $1, 0", "loop:   lw   $2, first($1)", "        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next", "        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1"], "hl": [1], "lanes": [["first[0]", "4", ""], ["first[1]", "9", ""], ["first[2]", "2", ""], ["first[3]", "0", ""], ["second[0]", "7", ""], ["second[1]", "1", ""], ["second[2]", "8", ""], ["second[3]", "0", ""], ["$1", "0", ""], ["$2", "4", "chg"], ["$3", "?", ""], ["$4", "?", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 3, "cap": "x = first[0] = 4.", "narrate": "x = first[0] = 4."}, {"sub": "lanes", "t": "TRACE", "code": ["        movi $1, 0", "loop:   lw   $2, first($1)", "        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next", "        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1"], "hl": [3], "lanes": [["first[0]", "4", ""], ["first[1]", "9", ""], ["first[2]", "2", ""], ["first[3]", "0", ""], ["second[0]", "7", ""], ["second[1]", "1", ""], ["second[2]", "8", ""], ["second[3]", "0", ""], ["$1", "0", ""], ["$2", "4", ""], ["$3", "7", "chg"], ["$4", "?", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 3, "cap": "y = second[0] = 7.", "narrate": "y = second[0] = 7."}, {"sub": "lanes", "t": "TRACE", "code": ["        movi $1, 0", "loop:   lw   $2, first($1)", "        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next", "        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1"], "hl": [4], "lanes": [["first[0]", "4", ""], ["first[1]", "9", ""], ["first[2]", "2", ""], ["first[3]", "0", ""], ["second[0]", "7", ""], ["second[1]", "1", ""], ["second[2]", "8", ""], ["second[3]", "0", ""], ["$1", "0", ""], ["$2", "4", ""], ["$3", "7", ""], ["$4", "1", "chg"]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 3, "cap": "4 < 7, so $4 = 1: swap.", "narrate": "4 < 7, so $4 = 1: swap."}, {"sub": "lanes", "t": "TRACE", "code": ["        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next", "        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1", "        j    loop", "done:   halt"], "hl": [4], "lanes": [["first[0]", "7", "chg"], ["first[1]", "9", ""], ["first[2]", "2", ""], ["first[3]", "0", ""], ["second[0]", "7", ""], ["second[1]", "1", ""], ["second[2]", "8", ""], ["second[3]", "0", ""], ["$1", "0", ""], ["$2", "4", ""], ["$3", "7", ""], ["$4", "1", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 3, "cap": "first[0] = 7.", "narrate": "first[0] = 7."}, {"sub": "lanes", "t": "TRACE", "code": ["        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next", "        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1", "        j    loop", "done:   halt"], "hl": [5], "lanes": [["first[0]", "7", ""], ["first[1]", "9", ""], ["first[2]", "2", ""], ["first[3]", "0", ""], ["second[0]", "4", "chg"], ["second[1]", "1", ""], ["second[2]", "8", ""], ["second[3]", "0", ""], ["$1", "0", ""], ["$2", "4", ""], ["$3", "7", ""], ["$4", "1", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 3, "cap": "second[0] = 4.", "narrate": "second[0] = 4."}, {"sub": "lanes", "t": "TRACE", "code": ["        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next", "        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1", "        j    loop", "done:   halt"], "hl": [6], "lanes": [["first[0]", "7", ""], ["first[1]", "9", ""], ["first[2]", "2", ""], ["first[3]", "0", ""], ["second[0]", "4", ""], ["second[1]", "1", ""], ["second[2]", "8", ""], ["second[3]", "0", ""], ["$1", "1", "chg"], ["$2", "4", ""], ["$3", "7", ""], ["$4", "1", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 3, "cap": "i = 1.", "narrate": "i = 1."}, {"sub": "lanes", "t": "TRACE", "code": ["        movi $1, 0", "loop:   lw   $2, first($1)", "        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next", "        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1"], "hl": [1], "lanes": [["first[0]", "7", ""], ["first[1]", "9", ""], ["first[2]", "2", ""], ["first[3]", "0", ""], ["second[0]", "4", ""], ["second[1]", "1", ""], ["second[2]", "8", ""], ["second[3]", "0", ""], ["$1", "1", ""], ["$2", "9", "chg"], ["$3", "7", ""], ["$4", "1", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 3, "cap": "x = 9.", "narrate": "x = 9."}, {"sub": "lanes", "t": "TRACE", "code": ["        movi $1, 0", "loop:   lw   $2, first($1)", "        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next", "        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1"], "hl": [3], "lanes": [["first[0]", "7", ""], ["first[1]", "9", ""], ["first[2]", "2", ""], ["first[3]", "0", ""], ["second[0]", "4", ""], ["second[1]", "1", ""], ["second[2]", "8", ""], ["second[3]", "0", ""], ["$1", "1", ""], ["$2", "9", ""], ["$3", "1", "chg"], ["$4", "1", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 3, "cap": "y = 1.", "narrate": "y = 1."}, {"sub": "lanes", "t": "TRACE", "code": ["loop:   lw   $2, first($1)", "        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next", "        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1", "        j    loop"], "hl": [4], "lanes": [["first[0]", "7", ""], ["first[1]", "9", ""], ["first[2]", "2", ""], ["first[3]", "0", ""], ["second[0]", "4", ""], ["second[1]", "1", ""], ["second[2]", "8", ""], ["second[3]", "0", ""], ["$1", "1", ""], ["$2", "9", ""], ["$3", "1", ""], ["$4", "0", "chg"]], "panel": "MEMORY AND REGISTERS", "cols": 4, "say": "taken: jump to next", "chip": 3, "cap": "9 < 1 is false: skip the swap.", "narrate": "9 < 1 is false: skip the swap."}, {"sub": "lanes", "t": "TRACE", "code": ["        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next", "        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1", "        j    loop", "done:   halt"], "hl": [6], "lanes": [["first[0]", "7", ""], ["first[1]", "9", ""], ["first[2]", "2", ""], ["first[3]", "0", ""], ["second[0]", "4", ""], ["second[1]", "1", ""], ["second[2]", "8", ""], ["second[3]", "0", ""], ["$1", "2", "chg"], ["$2", "9", ""], ["$3", "1", ""], ["$4", "0", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 3, "cap": "i = 2.", "narrate": "i = 2."}, {"sub": "lanes", "t": "TRACE", "code": ["        movi $1, 0", "loop:   lw   $2, first($1)", "        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next", "        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1"], "hl": [4], "lanes": [["first[0]", "7", ""], ["first[1]", "9", ""], ["first[2]", "2", ""], ["first[3]", "0", ""], ["second[0]", "4", ""], ["second[1]", "1", ""], ["second[2]", "8", ""], ["second[3]", "0", ""], ["$1", "2", ""], ["$2", "2", "chg"], ["$3", "8", "chg"], ["$4", "1", "chg"]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 3, "cap": "2 < 8: swap.", "narrate": "2 < 8: swap."}, {"sub": "lanes", "t": "TRACE", "code": ["        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next", "        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1", "        j    loop", "done:   halt"], "hl": [5], "lanes": [["first[0]", "7", ""], ["first[1]", "9", ""], ["first[2]", "8", "chg"], ["first[3]", "0", ""], ["second[0]", "4", ""], ["second[1]", "1", ""], ["second[2]", "2", "chg"], ["second[3]", "0", ""], ["$1", "2", ""], ["$2", "2", ""], ["$3", "8", ""], ["$4", "1", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 3, "cap": "Both stores done.", "narrate": "Both stores done."}, {"sub": "lanes", "t": "TRACE", "code": ["        movi $1, 0", "loop:   lw   $2, first($1)", "        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next", "        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1"], "hl": [2], "lanes": [["first[0]", "7", ""], ["first[1]", "9", ""], ["first[2]", "8", ""], ["first[3]", "0", ""], ["second[0]", "4", ""], ["second[1]", "1", ""], ["second[2]", "2", ""], ["second[3]", "0", ""], ["$1", "3", "chg"], ["$2", "0", "chg"], ["$3", "8", ""], ["$4", "1", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "say": "taken: halt", "chip": 3, "cap": "x = 0: done.", "narrate": "x = 0: done."}, {"sub": "prog", "t": "ANSWER TO QUESTION 2", "left": ["        movi $1, 0", "loop:   lw   $2, first($1)", "        jeq  $2, $0, done", "        lw   $3, second($1)", "        slt  $4, $2, $3", "        jeq  $4, $0, next"], "right": ["        sw   $3, first($1)", "        sw   $2, second($1)", "next:   addi $1, $1, 1", "        j    loop", "done:   halt"], "hlL": [], "hlR": [], "chip": 4, "cap": "The finished program.", "narrate": "The finished program."}]}, TABS_A);
+  sec({"num": "3", "title": "Question 3: Broken Processors", "subtitle": "Which states need the stuck line?", "chips": ["The method", "WEreg", "MUXtgt", "Answers"], "steps": [{"sub": "code", "t": "THE QUESTION (8 points)", "code": ["(a) WEreg stuck at 0:   which instructions break?", "(b) MUXtgt stuck at 0:  which instructions break?", "", "method:", "  1. find the states that need the line to be nonzero", "  2. every instruction passing through them breaks"], "chip": 1, "cap": "Search the low-level state diagram.", "narrate": "Search the low-level state diagram."}, {"sub": "vfig", "img": "ap-wereg", "chip": 2, "cap": "WEreg = 1 in states 8, 10, 13 and 14.", "narrate": "WEreg = 1 in states 8, 10, 13 and 14."}, {"sub": "q3a", "rows": 4, "hl": [], "chip": 2, "cap": "Nine broken instructions.", "narrate": "Nine broken instructions."}, {"sub": "q3a", "rows": 5, "hl": [4], "chip": 2, "cap": "The ones that write no register survive.", "narrate": "The ones that write no register survive."}, {"sub": "vfig", "img": "ap-muxtgt", "chip": 3, "cap": "MUXtgt is 1 in state 8 and 2 in state 13.", "narrate": "MUXtgt is 1 in state 8 and 2 in state 13."}, {"sub": "q3b", "rows": 4, "hl": [0, 2], "chip": 3, "cap": "Only lw and jal break.", "narrate": "Only lw and jal break."}, {"sub": "code", "t": "ANSWERS TO QUESTION 3", "code": ["(a) lw, addi, slti, jal, add, sub, and, or, slt", "    (and movi)", "", "(b) lw, jal"], "chip": 4, "cap": "Answers.", "narrate": "Answers."}]}, TABS_A);
+  sec({"num": "4", "title": "Question 4: CPI and Time", "subtitle": "A weighted average, then divide by the clock.", "chips": ["The question", "CPI", "Time", "Answer"], "steps": [{"sub": "code", "t": "THE QUESTION (8 points)", "code": ["clock: 4 MHz", "", "ALU       5 cycles    55%", "memory   14 cycles    30%", "branch    8 cycles    15%", "", "2,000,000 instructions.  CPI?  time in seconds?"], "chip": 1, "cap": "Show the unreduced equation.", "narrate": "Show the unreduced equation."}, {"sub": "code", "t": "(a) WEIGHT EACH CLASS BY ITS SHARE", "code": ["CPI = (0.55 x 5) + (0.30 x 14) + (0.15 x 8)"], "chip": 2, "cap": "Cycles times share, summed.", "narrate": "Cycles times share, summed."}, {"sub": "code", "t": "(a) WEIGHT EACH CLASS BY ITS SHARE", "code": ["CPI = (0.55 x 5) + (0.30 x 14) + (0.15 x 8)", "    =    2.75    +     4.2     +     1.2", "    = 8.15"], "hl": [2], "chip": 2, "cap": "CPI = 8.15.", "narrate": "CPI = 8.15."}, {"sub": "code", "t": "(b) INSTRUCTIONS x CPI / CLOCK RATE", "code": ["time = (2,000,000 x 8.15) / (4 x 10^6)", "     = 16,300,000 cycles / 4,000,000 per second", "     = 4.075 seconds"], "hl": [2], "chip": 3, "cap": "4.075 seconds.", "narrate": "4.075 seconds."}, {"sub": "code", "t": "ANSWERS TO QUESTION 4", "code": ["(a) CPI = 8.15", "(b) 4.075 s", "", "trap: mega = 10^6 here, not 2^20"], "chip": 4, "cap": "Answers.", "narrate": "Answers."}]}, TABS_A);
+  sec({"num": "5", "title": "Question 5: Pipeline Hazards", "subtitle": "Find who reads what someone else writes.", "chips": ["The hazards", "The rule", "The table", "Answer"], "steps": [{"sub": "code", "t": "THE PROGRAM", "code": ["a:  lw   $3, x($0)", "b:  add  $4, $3, $3", "c:  movi $1, 7", "d:  sub  $5, $4, $1", "e:  sw   $5, x($0)", "", "five stages, stalls only, no forwarding"], "chip": 1, "cap": "Which reads follow a write?", "narrate": "Which reads follow a write?"}, {"sub": "code", "t": "(a) THE FOUR HAZARDS", "code": ["a:  lw   $3, x($0)", "b:  add  $4, $3, $3", "c:  movi $1, 7", "d:  sub  $5, $4, $1", "e:  sw   $5, x($0)"], "hl": [0, 1], "ann": {"1": "a -> b on $3"}, "annx": 640, "chip": 1, "cap": "b reads $3, which a writes.", "narrate": "b reads $3, which a writes."}, {"sub": "code", "t": "(a) THE FOUR HAZARDS", "code": ["a:  lw   $3, x($0)", "b:  add  $4, $3, $3", "c:  movi $1, 7", "d:  sub  $5, $4, $1", "e:  sw   $5, x($0)"], "hl": [1, 3], "ann": {"3": "b -> d on $4"}, "annx": 640, "chip": 1, "cap": "d reads $4, which b writes.", "narrate": "d reads $4, which b writes."}, {"sub": "code", "t": "(a) THE FOUR HAZARDS", "code": ["a:  lw   $3, x($0)", "b:  add  $4, $3, $3", "c:  movi $1, 7", "d:  sub  $5, $4, $1", "e:  sw   $5, x($0)"], "hl": [2, 3], "ann": {"3": "c -> d on $1"}, "annx": 640, "chip": 1, "cap": "d also reads $1, which c writes.", "narrate": "d also reads $1, which c writes."}, {"sub": "code", "t": "(a) THE FOUR HAZARDS", "code": ["a:  lw   $3, x($0)", "b:  add  $4, $3, $3", "c:  movi $1, 7", "d:  sub  $5, $4, $1", "e:  sw   $5, x($0)"], "hl": [3, 4], "ann": {"4": "d -> e on $5"}, "annx": 640, "chip": 1, "cap": "e stores $5, which d writes.", "narrate": "e stores $5, which d writes."}, {"sub": "code", "t": "THE STALL RULE", "code": ["without forwarding:", "", "a reader's ID must come AFTER the writer's WB", "", "while it waits, it is held in IF", "and bubbles move on ahead of it"], "chip": 2, "cap": "ID waits until the cycle after the writer's WB.", "narrate": "ID waits until the cycle after the writer's WB."}, {"sub": "prog", "t": "(b) THE PIPELINE TABLE", "left": ["t    IF  ID  EX  MEM WB", "1    a   .   .   .   .   ", "2    .   a   .   .   .   ", "3    .   .   a   .   .   ", "4    .   .   .   a   .   ", "5    .   .   .   .   a   ", "6    .   .   .   .   .   ", "7    .   .   .   .   .   ", "8    .   .   .   .   .   ", "9    .   .   .   .   .   "], "right": ["t    IF  ID  EX  MEM WB", "10   .   .   .   .   .   ", "11   .   .   .   .   .   ", "12   .   .   .   .   .   ", "13   .   .   .   .   .   ", "14   .   .   .   .   .   ", "15   .   .   .   .   .   ", "16   .   .   .   .   .   ", "17   .   .   .   .   .   ", "18   .   .   .   .   .   "], "hlL": [1, 2, 3, 4, 5], "hlR": [], "chip": 3, "cap": "a runs freely: WB in cycle 5.", "narrate": "a runs freely: WB in cycle 5."}, {"sub": "prog", "t": "(b) THE PIPELINE TABLE", "left": ["t    IF  ID  EX  MEM WB", "1    a   .   .   .   .   ", "2    b   a   .   .   .   ", "3    b   .   a   .   .   ", "4    b   .   .   a   .   ", "5    b   .   .   .   a   ", "6    .   b   .   .   .   ", "7    .   .   b   .   .   ", "8    .   .   .   b   .   ", "9    .   .   .   .   b   "], "right": ["t    IF  ID  EX  MEM WB", "10   .   .   .   .   .   ", "11   .   .   .   .   .   ", "12   .   .   .   .   .   ", "13   .   .   .   .   .   ", "14   .   .   .   .   .   ", "15   .   .   .   .   .   ", "16   .   .   .   .   .   ", "17   .   .   .   .   .   ", "18   .   .   .   .   .   "], "hlL": [2, 3, 4, 5, 6, 7, 8, 9], "hlR": [], "chip": 3, "cap": "b waits for a: ID in cycle 6.", "narrate": "b waits for a: ID in cycle 6."}, {"sub": "prog", "t": "(b) THE PIPELINE TABLE", "left": ["t    IF  ID  EX  MEM WB", "1    a   .   .   .   .   ", "2    b   a   .   .   .   ", "3    b   .   a   .   .   ", "4    b   .   .   a   .   ", "5    b   .   .   .   a   ", "6    c   b   .   .   .   ", "7    .   c   b   .   .   ", "8    .   .   c   b   .   ", "9    .   .   .   c   b   "], "right": ["t    IF  ID  EX  MEM WB", "10   .   .   .   .   c   ", "11   .   .   .   .   .   ", "12   .   .   .   .   .   ", "13   .   .   .   .   .   ", "14   .   .   .   .   .   ", "15   .   .   .   .   .   ", "16   .   .   .   .   .   ", "17   .   .   .   .   .   ", "18   .   .   .   .   .   "], "hlL": [6, 7, 8, 9], "hlR": [1], "chip": 3, "cap": "c is independent, but follows b.", "narrate": "c is independent, but follows b."}, {"sub": "prog", "t": "(b) THE PIPELINE TABLE", "left": ["t    IF  ID  EX  MEM WB", "1    a   .   .   .   .   ", "2    b   a   .   .   .   ", "3    b   .   a   .   .   ", "4    b   .   .   a   .   ", "5    b   .   .   .   a   ", "6    c   b   .   .   .   ", "7    d   c   b   .   .   ", "8    d   .   c   b   .   ", "9    d   .   .   c   b   "], "right": ["t    IF  ID  EX  MEM WB", "10   d   .   .   .   c   ", "11   .   d   .   .   .   ", "12   .   .   d   .   .   ", "13   .   .   .   d   .   ", "14   .   .   .   .   d   ", "15   .   .   .   .   .   ", "16   .   .   .   .   .   ", "17   .   .   .   .   .   ", "18   .   .   .   .   .   "], "hlL": [7, 8, 9], "hlR": [1, 2, 3, 4, 5], "chip": 3, "cap": "d waits for both b and c: ID in 11.", "narrate": "d waits for both b and c: ID in 11."}, {"sub": "prog", "t": "(b) THE PIPELINE TABLE", "left": ["t    IF  ID  EX  MEM WB", "1    a   .   .   .   .   ", "2    b   a   .   .   .   ", "3    b   .   a   .   .   ", "4    b   .   .   a   .   ", "5    b   .   .   .   a   ", "6    c   b   .   .   .   ", "7    d   c   b   .   .   ", "8    d   .   c   b   .   ", "9    d   .   .   c   b   "], "right": ["t    IF  ID  EX  MEM WB", "10   d   .   .   .   c   ", "11   e   d   .   .   .   ", "12   e   .   d   .   .   ", "13   e   .   .   d   .   ", "14   e   .   .   .   d   ", "15   .   e   .   .   .   ", "16   .   .   e   .   .   ", "17   .   .   .   e   .   ", "18   .   .   .   .   e   "], "hlL": [], "hlR": [2, 3, 4, 5, 6, 7, 8, 9], "chip": 3, "cap": "e waits for d: finishes in cycle 18.", "narrate": "e waits for d: finishes in cycle 18."}, {"sub": "code", "t": "ANSWER TO QUESTION 5", "code": ["(a) a->b $3,  b->d $4,  c->d $1,  d->e $5", "", "(b) ID cycles:  a 2, b 6, c 7, d 11, e 15", "    last WB (e) in cycle 18", "", "no hazards at all would take 9 cycles"], "chip": 4, "cap": "Answer: 18 cycles.", "narrate": "Answer: 18 cycles."}]}, TABS_A);
+  sec({"num": "6", "title": "Question 6: Two Caches", "subtitle": "Split the address, size the cache, trace the reads.", "chips": ["Address split", "Sizes", "Trace", "Answer"], "steps": [{"sub": "code", "t": "THE QUESTION (16 points)", "code": ["10-bit addresses, 1-byte cells", "L1: direct-mapped, 8 rows, blocksize 2", "L2: fully associative, 4 blocks, blocksize 4, LRU", "", "reads: 25 24 9 26 25 40 0 17", "L2 is only tried when L1 misses"], "chip": 1, "cap": "Sizes, then a trace.", "narrate": "Sizes, then a trace."}, {"sub": "code", "t": "SPLIT THE ADDRESS", "code": ["L1:  tag 6 bits | index 3 bits | offset 1 bit", "     offset: 2 cells = 2^1,  index: 8 rows = 2^3", "", "L2:  tag 8 bits | offset 2 bits", "     offset: 4 cells = 2^2,  no index: fully associative"], "chip": 1, "cap": "Offset from block size, index from rows, tag is the rest.", "narrate": "Offset from block size, index from rows, tag is the rest."}, {"sub": "code", "t": "(a) AND (b) TOTAL SIZE", "code": ["each entry = valid + tag + data", "", "L1:  8 x (1 + 6 + 2 x 8)  =  8 x 23  = 184 bits", "L2:  4 x (1 + 8 + 4 x 8)  =  4 x 41  = 164 bits"], "chip": 2, "cap": "184 bits and 164 bits.", "narrate": "184 bits and 164 bits."}, {"sub": "code", "t": "THE TWO NUMBERS TO COMPUTE", "code": ["L1 block = address / 2      row = block mod 8", "L2 block = address / 4", "", "address   25  24   9  26  25  40   0  17", "L1 block  12  12   4  13  12  20   0   8", "L1 row     4   4   4   5   4   4   0   0", "L2 block   6   6   2   6   6  10   0   4"], "chip": 3, "cap": "Do all the divisions before tracing.", "narrate": "Do all the divisions before tracing."}, {"sub": "lanes", "t": "READ 1 OF 8", "code": ["read 25", "", "L1 block 12, row 4", "L2 block 6", "", "L1: miss", "L2: miss"], "hl": [5, 6], "lanes": [["L1 row 0", "-", ""], ["L1 row 1", "-", ""], ["L1 row 2", "-", ""], ["L1 row 3", "-", ""], ["L1 row 4", "blk 12", "chg"], ["L1 row 5", "-", ""], ["L1 row 6", "-", ""], ["L1 row 7", "-", ""], ["L2 oldest", "blk 6", "chg"], ["L2 2nd", "-", ""], ["L2 3rd", "-", ""], ["L2 newest", "-", ""]], "panel": "L1 (8 ROWS)  AND  L2 (4 BLOCKS)", "cols": 4, "chip": 3, "cap": "Read 25: L1 miss, L2 miss.", "narrate": "Read 25: L1 miss, L2 miss."}, {"sub": "lanes", "t": "READ 2 OF 8", "code": ["read 24", "", "L1 block 12, row 4", "L2 block 6", "", "L1: hit", "L2: none"], "hl": [5, 6], "lanes": [["L1 row 0", "-", ""], ["L1 row 1", "-", ""], ["L1 row 2", "-", ""], ["L1 row 3", "-", ""], ["L1 row 4", "blk 12", ""], ["L1 row 5", "-", ""], ["L1 row 6", "-", ""], ["L1 row 7", "-", ""], ["L2 oldest", "blk 6", ""], ["L2 2nd", "-", ""], ["L2 3rd", "-", ""], ["L2 newest", "-", ""]], "panel": "L1 (8 ROWS)  AND  L2 (4 BLOCKS)", "cols": 4, "chip": 3, "cap": "Read 24: L1 hit, L2 none.", "narrate": "Read 24: L1 hit, L2 none."}, {"sub": "lanes", "t": "READ 3 OF 8", "code": ["read 9", "", "L1 block 4, row 4", "L2 block 2", "", "L1: miss with eviction", "L2: miss"], "hl": [5, 6], "lanes": [["L1 row 0", "-", ""], ["L1 row 1", "-", ""], ["L1 row 2", "-", ""], ["L1 row 3", "-", ""], ["L1 row 4", "blk 4", "chg"], ["L1 row 5", "-", ""], ["L1 row 6", "-", ""], ["L1 row 7", "-", ""], ["L2 oldest", "blk 6", ""], ["L2 2nd", "blk 2", "chg"], ["L2 3rd", "-", ""], ["L2 newest", "-", ""]], "panel": "L1 (8 ROWS)  AND  L2 (4 BLOCKS)", "cols": 4, "chip": 3, "cap": "Read 9: L1 miss with eviction, L2 miss.", "narrate": "Read 9: L1 miss with eviction, L2 miss."}, {"sub": "lanes", "t": "READ 4 OF 8", "code": ["read 26", "", "L1 block 13, row 5", "L2 block 6", "", "L1: miss", "L2: hit"], "hl": [5, 6], "lanes": [["L1 row 0", "-", ""], ["L1 row 1", "-", ""], ["L1 row 2", "-", ""], ["L1 row 3", "-", ""], ["L1 row 4", "blk 4", ""], ["L1 row 5", "blk 13", "chg"], ["L1 row 6", "-", ""], ["L1 row 7", "-", ""], ["L2 oldest", "blk 2", ""], ["L2 2nd", "blk 6", "chg"], ["L2 3rd", "-", ""], ["L2 newest", "-", ""]], "panel": "L1 (8 ROWS)  AND  L2 (4 BLOCKS)", "cols": 4, "chip": 3, "cap": "Read 26: L1 miss, L2 hit.", "narrate": "Read 26: L1 miss, L2 hit."}, {"sub": "lanes", "t": "READ 5 OF 8", "code": ["read 25", "", "L1 block 12, row 4", "L2 block 6", "", "L1: miss with eviction", "L2: hit"], "hl": [5, 6], "lanes": [["L1 row 0", "-", ""], ["L1 row 1", "-", ""], ["L1 row 2", "-", ""], ["L1 row 3", "-", ""], ["L1 row 4", "blk 12", "chg"], ["L1 row 5", "blk 13", ""], ["L1 row 6", "-", ""], ["L1 row 7", "-", ""], ["L2 oldest", "blk 2", ""], ["L2 2nd", "blk 6", "chg"], ["L2 3rd", "-", ""], ["L2 newest", "-", ""]], "panel": "L1 (8 ROWS)  AND  L2 (4 BLOCKS)", "cols": 4, "chip": 3, "cap": "Read 25: L1 miss with eviction, L2 hit.", "narrate": "Read 25: L1 miss with eviction, L2 hit."}, {"sub": "lanes", "t": "READ 6 OF 8", "code": ["read 40", "", "L1 block 20, row 4", "L2 block 10", "", "L1: miss with eviction", "L2: miss"], "hl": [5, 6], "lanes": [["L1 row 0", "-", ""], ["L1 row 1", "-", ""], ["L1 row 2", "-", ""], ["L1 row 3", "-", ""], ["L1 row 4", "blk 20", "chg"], ["L1 row 5", "blk 13", ""], ["L1 row 6", "-", ""], ["L1 row 7", "-", ""], ["L2 oldest", "blk 2", ""], ["L2 2nd", "blk 6", ""], ["L2 3rd", "blk 10", "chg"], ["L2 newest", "-", ""]], "panel": "L1 (8 ROWS)  AND  L2 (4 BLOCKS)", "cols": 4, "chip": 3, "cap": "Read 40: L1 miss with eviction, L2 miss.", "narrate": "Read 40: L1 miss with eviction, L2 miss."}, {"sub": "lanes", "t": "READ 7 OF 8", "code": ["read 0", "", "L1 block 0, row 0", "L2 block 0", "", "L1: miss", "L2: miss"], "hl": [5, 6], "lanes": [["L1 row 0", "blk 0", "chg"], ["L1 row 1", "-", ""], ["L1 row 2", "-", ""], ["L1 row 3", "-", ""], ["L1 row 4", "blk 20", ""], ["L1 row 5", "blk 13", ""], ["L1 row 6", "-", ""], ["L1 row 7", "-", ""], ["L2 oldest", "blk 2", ""], ["L2 2nd", "blk 6", ""], ["L2 3rd", "blk 10", ""], ["L2 newest", "blk 0", "chg"]], "panel": "L1 (8 ROWS)  AND  L2 (4 BLOCKS)", "cols": 4, "chip": 3, "cap": "Read 0: L1 miss, L2 miss.", "narrate": "Read 0: L1 miss, L2 miss."}, {"sub": "lanes", "t": "READ 8 OF 8", "code": ["read 17", "", "L1 block 8, row 0", "L2 block 4", "", "L1: miss with eviction", "L2: miss with eviction"], "hl": [5, 6], "lanes": [["L1 row 0", "blk 8", "chg"], ["L1 row 1", "-", ""], ["L1 row 2", "-", ""], ["L1 row 3", "-", ""], ["L1 row 4", "blk 20", ""], ["L1 row 5", "blk 13", ""], ["L1 row 6", "-", ""], ["L1 row 7", "-", ""], ["L2 oldest", "blk 6", ""], ["L2 2nd", "blk 10", ""], ["L2 3rd", "blk 0", ""], ["L2 newest", "blk 4", "chg"]], "panel": "L1 (8 ROWS)  AND  L2 (4 BLOCKS)", "cols": 4, "chip": 3, "cap": "Read 17: L1 miss with eviction, L2 miss with eviction.", "narrate": "Read 17: L1 miss with eviction, L2 miss with eviction."}, {"sub": "q6", "rows": 8, "hl": [], "chip": 4, "cap": "Answer to question 6 (c).", "narrate": "Answer to question 6 (c)."}]}, TABS_A);
+  sec({"num": "7", "title": "Question 7: Reading and Writing x86", "subtitle": "Trace the loop, then print the result.", "chips": ["The loop", "Trace", "Registers", "Print it"], "steps": [{"sub": "code", "t": "THE PROGRAM:  msg: db \"Hdjik\", 0", "code": ["        mov eax, msg", "        mov cl, 0", "top:    mov bl, [eax]", "        cmp bl, 0", "        je fin", "        add bl, cl", "        mov [eax], bl", "        add cl, 1", "        add eax, 1", "        jmp top"], "chip": 1, "cap": "Add 0, 1, 2, 3, 4 to the five letters.", "narrate": "Add 0, 1, 2, 3, 4 to the five letters."}, {"sub": "code", "t": "ASCII YOU CAN DERIVE", "code": ["'a' = 97, so  d = 100   e = 101", "              i = 105   j = 106   k = 107", "              l = 108   o = 111", "'H' = 72"], "chip": 2, "cap": "Count from 'a' = 97.", "narrate": "Count from 'a' = 97."}, {"sub": "lanes", "t": "PASS 1", "code": ["top:    mov bl, [eax]", "        cmp bl, 0", "        je fin", "        add bl, cl", "        mov [eax], bl", "        add cl, 1", "        add eax, 1", "        jmp top"], "hl": [3, 4], "lanes": [["msg+0", "H", "chg"], ["msg+1", "d", ""], ["msg+2", "j", ""], ["msg+3", "i", ""], ["msg+4", "k", ""], ["msg+5", "0", ""], ["cl", "0", ""], ["eax", "msg+0", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 2, "cap": "H (72) + 0 = H (72).", "narrate": "H (72) + 0 = H (72)."}, {"sub": "lanes", "t": "PASS 2", "code": ["top:    mov bl, [eax]", "        cmp bl, 0", "        je fin", "        add bl, cl", "        mov [eax], bl", "        add cl, 1", "        add eax, 1", "        jmp top"], "hl": [3, 4], "lanes": [["msg+0", "H", ""], ["msg+1", "e", "chg"], ["msg+2", "j", ""], ["msg+3", "i", ""], ["msg+4", "k", ""], ["msg+5", "0", ""], ["cl", "1", ""], ["eax", "msg+1", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 2, "cap": "d (100) + 1 = e (101).", "narrate": "d (100) + 1 = e (101)."}, {"sub": "lanes", "t": "PASS 3", "code": ["top:    mov bl, [eax]", "        cmp bl, 0", "        je fin", "        add bl, cl", "        mov [eax], bl", "        add cl, 1", "        add eax, 1", "        jmp top"], "hl": [3, 4], "lanes": [["msg+0", "H", ""], ["msg+1", "e", ""], ["msg+2", "l", "chg"], ["msg+3", "i", ""], ["msg+4", "k", ""], ["msg+5", "0", ""], ["cl", "2", ""], ["eax", "msg+2", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 2, "cap": "j (106) + 2 = l (108).", "narrate": "j (106) + 2 = l (108)."}, {"sub": "lanes", "t": "PASS 4", "code": ["top:    mov bl, [eax]", "        cmp bl, 0", "        je fin", "        add bl, cl", "        mov [eax], bl", "        add cl, 1", "        add eax, 1", "        jmp top"], "hl": [3, 4], "lanes": [["msg+0", "H", ""], ["msg+1", "e", ""], ["msg+2", "l", ""], ["msg+3", "l", "chg"], ["msg+4", "k", ""], ["msg+5", "0", ""], ["cl", "3", ""], ["eax", "msg+3", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 2, "cap": "i (105) + 3 = l (108).", "narrate": "i (105) + 3 = l (108)."}, {"sub": "lanes", "t": "PASS 5", "code": ["top:    mov bl, [eax]", "        cmp bl, 0", "        je fin", "        add bl, cl", "        mov [eax], bl", "        add cl, 1", "        add eax, 1", "        jmp top"], "hl": [3, 4], "lanes": [["msg+0", "H", ""], ["msg+1", "e", ""], ["msg+2", "l", ""], ["msg+3", "l", ""], ["msg+4", "o", "chg"], ["msg+5", "0", ""], ["cl", "4", ""], ["eax", "msg+4", ""]], "panel": "MEMORY AND REGISTERS", "cols": 4, "chip": 2, "cap": "k (107) + 4 = o (111).", "narrate": "k (107) + 4 = o (111)."}, {"sub": "lanes", "t": "THE LAST TEST", "code": ["top:    mov bl, [eax]", "        cmp bl, 0", "        je fin", "        add bl, cl", "        mov [eax], bl", "        add cl, 1", "        add eax, 1", "        jmp top"], "hl": [1, 2], "lanes": [["msg+0", "H", ""], ["msg+1", "e", ""], ["msg+2", "l", ""], ["msg+3", "l", ""], ["msg+4", "o", ""], ["msg+5", "0", "chg"], ["cl", "5", "chg"], ["eax", "msg+5", "chg"]], "panel": "MEMORY AND REGISTERS", "cols": 4, "say": "je fin", "chip": 3, "cap": "(b) cl = 5 and eax = msg + 5.", "narrate": "(b) cl = 5 and eax = msg + 5."}, {"sub": "vfig", "img": "ap-syscall", "chip": 4, "cap": "(c) Look up calls 1 and 4 in the handout.", "narrate": "(c) Look up calls 1 and 4 in the handout."}, {"sub": "code", "t": "(c) WRITE", "code": ["mov eax, 4", "mov ebx, 1", "mov ecx, msg", "mov edx, 5", "int 0x80", "", "mov eax, 1", "mov ebx, 0", "int 0x80"], "hl": [0, 1, 2, 3, 4], "chip": 4, "cap": "write: stdout, msg, 5 bytes.", "narrate": "write: stdout, msg, 5 bytes."}, {"sub": "code", "t": "(c) EXIT", "code": ["mov eax, 4", "mov ebx, 1", "mov ecx, msg", "mov edx, 5", "int 0x80", "", "mov eax, 1", "mov ebx, 0", "int 0x80"], "hl": [6, 7, 8], "chip": 4, "cap": "exit with code 0.", "narrate": "exit with code 0."}]}, TABS_A);
+  sec({"num": "8", "title": "Question 8: Virtual Memory", "subtitle": "Split into page and offset, then check the bits.", "chips": ["Geometry", "Table size", "The accesses", "Answer"], "steps": [{"sub": "code", "t": "THE QUESTION (14 points)", "code": ["pages of 8 bytes", "virtual addresses 7 bits, physical 6 bits", "no TLB", "entry: V, D, P, physical page", "a WRITE with P = 1 is a protection fault"], "chip": 1, "cap": "Sizes, then six accesses.", "narrate": "Sizes, then six accesses."}, {"sub": "code", "t": "GEOMETRY FIRST", "code": ["offset        = 3 bits        (8 = 2^3)", "virtual page  = 7 - 3 = 4 bits   -> 16 pages", "physical page = 6 - 3 = 3 bits   ->  8 frames"], "chip": 1, "cap": "3 offset bits, 16 virtual pages, 8 frames.", "narrate": "3 offset bits, 16 virtual pages, 8 frames."}, {"sub": "code", "t": "(a) PAGE TABLE SIZE", "code": ["16 entries x (V + D + P + page number)", "16 x (1 + 1 + 1 + 3)", "16 x 6 = 96 bits"], "hl": [2], "chip": 2, "cap": "96 bits.", "narrate": "96 bits."}, {"sub": "code", "t": "THE METHOD FOR EACH ACCESS", "code": ["page = address / 8      offset = address mod 8", "", "V = 0 ?             page fault, stop", "otherwise           physical = frame x 8 + offset", "write and P = 1 ?   protection fault"], "chip": 3, "cap": "Divide, check V, translate, check P.", "narrate": "Divide, check V, translate, check P."}, {"sub": "lanes", "t": "ONE ACCESS", "code": ["READ 19", "", "19 / 8 = 2 remainder 3", "valid? yes", "physical = 4 x 8 + 3 = 35"], "hl": [4], "lanes": [["page", "2", "chg"], ["offset", "3", "chg"], ["V", "1", ""], ["D", "1", ""], ["P", "0", ""], ["frame", "4", ""], ["physical", "35", ""], ["prot. fault", "N", ""]], "panel": "PAGE TABLE ENTRY", "cols": 4, "chip": 3, "cap": "READ 19: physical 35.", "narrate": "READ 19: physical 35."}, {"sub": "lanes", "t": "ONE ACCESS", "code": ["READ 52", "", "52 / 8 = 6 remainder 4", "valid? yes", "physical = 2 x 8 + 4 = 20"], "hl": [4], "lanes": [["page", "6", "chg"], ["offset", "4", "chg"], ["V", "1", ""], ["D", "1", ""], ["P", "0", ""], ["frame", "2", ""], ["physical", "20", ""], ["prot. fault", "N", ""]], "panel": "PAGE TABLE ENTRY", "cols": 4, "chip": 3, "cap": "READ 52: physical 20.", "narrate": "READ 52: physical 20."}, {"sub": "lanes", "t": "ONE ACCESS", "code": ["WRITE 9", "", "9 / 8 = 1 remainder 1", "valid? NO: page fault"], "hl": [2, 3], "lanes": [["page", "1", "chg"], ["offset", "1", "chg"], ["V", "0", "chg"], ["D", "0", ""], ["P", "0", ""], ["frame", "-", ""], ["physical", "-", ""], ["prot. fault", "-", ""]], "panel": "PAGE TABLE ENTRY", "cols": 4, "chip": 3, "cap": "WRITE 9: page fault.", "narrate": "WRITE 9: page fault."}, {"sub": "lanes", "t": "ONE ACCESS", "code": ["WRITE 41", "", "41 / 8 = 5 remainder 1", "valid? yes", "physical = 0 x 8 + 1 = 1"], "hl": [4], "lanes": [["page", "5", "chg"], ["offset", "1", "chg"], ["V", "1", ""], ["D", "0", ""], ["P", "1", "chg"], ["frame", "0", ""], ["physical", "1", ""], ["prot. fault", "Y", "chg"]], "panel": "PAGE TABLE ENTRY", "cols": 4, "chip": 3, "cap": "WRITE 41: physical 1, protection fault.", "narrate": "WRITE 41: physical 1, protection fault."}, {"sub": "lanes", "t": "ONE ACCESS", "code": ["READ 60", "", "60 / 8 = 7 remainder 4", "valid? NO: page fault"], "hl": [2, 3], "lanes": [["page", "7", "chg"], ["offset", "4", "chg"], ["V", "0", "chg"], ["D", "1", ""], ["P", "0", ""], ["frame", "-", ""], ["physical", "-", ""], ["prot. fault", "-", ""]], "panel": "PAGE TABLE ENTRY", "cols": 4, "chip": 3, "cap": "READ 60: page fault.", "narrate": "READ 60: page fault."}, {"sub": "lanes", "t": "ONE ACCESS", "code": ["READ 100", "", "100 / 8 = 12 remainder 4", "valid? yes", "physical = 3 x 8 + 4 = 28"], "hl": [4], "lanes": [["page", "12", "chg"], ["offset", "4", "chg"], ["V", "1", ""], ["D", "1", ""], ["P", "1", ""], ["frame", "3", ""], ["physical", "28", ""], ["prot. fault", "N", ""]], "panel": "PAGE TABLE ENTRY", "cols": 4, "chip": 3, "cap": "READ 100: physical 28.", "narrate": "READ 100: physical 28."}, {"sub": "lanes", "t": "ONE ACCESS", "code": ["WRITE 83", "", "83 / 8 = 10 remainder 3", "valid? yes", "physical = 6 x 8 + 3 = 51"], "hl": [4], "lanes": [["page", "10", "chg"], ["offset", "3", "chg"], ["V", "1", ""], ["D", "0", ""], ["P", "0", ""], ["frame", "6", ""], ["physical", "51", ""], ["prot. fault", "N", ""]], "panel": "PAGE TABLE ENTRY", "cols": 4, "chip": 3, "cap": "WRITE 83: physical 51.", "narrate": "WRITE 83: physical 51."}, {"sub": "q8", "rows": 7, "hl": [], "chip": 4, "cap": "Answer to question 8 (b).", "narrate": "Answer to question 8 (b)."}]}, TABS_A);
+  sec({"num": "9", "title": "Question 9: Endianness", "subtitle": "Draw memory one byte at a time.", "chips": ["The code", "Big-endian", "Little-endian", "Answers"], "steps": [{"sub": "code", "t": "THE CODE (8 points)", "code": ["mov r1, 0x12345678", "sw  0x200, r1", "mov r2, 0x9abcdef0", "sw  0x202, r2      ; note: 0x202", "lw  0x200, r6", "lw  0x204, r7", "", "r6 and r7, big-endian and little-endian?"], "chip": 1, "cap": "Two overlapping stores, two loads.", "narrate": "Two overlapping stores, two loads."}, {"sub": "lanes", "t": "BIG-ENDIAN", "code": ["mov r1, 0x12345678", "sw  0x200, r1", "mov r2, 0x9abcdef0", "sw  0x202, r2      ; note: 0x202", "lw  0x200, r6", "lw  0x204, r7"], "hl": [1], "lanes": [["0x200", "12", "chg"], ["0x201", "34", "chg"], ["0x202", "56", "chg"], ["0x203", "78", "chg"], ["0x204", "??", ""], ["0x205", "??", ""], ["0x206", "??", ""], ["0x207", "??", ""]], "panel": "MEMORY, ONE BYTE PER BOX", "cols": 4, "chip": 2, "cap": "First store: 12 34 56 78.", "narrate": "First store: 12 34 56 78."}, {"sub": "lanes", "t": "BIG-ENDIAN", "code": ["mov r1, 0x12345678", "sw  0x200, r1", "mov r2, 0x9abcdef0", "sw  0x202, r2      ; note: 0x202", "lw  0x200, r6", "lw  0x204, r7"], "hl": [3], "lanes": [["0x200", "12", ""], ["0x201", "34", ""], ["0x202", "9a", "chg"], ["0x203", "bc", "chg"], ["0x204", "de", "chg"], ["0x205", "f0", "chg"], ["0x206", "??", ""], ["0x207", "??", ""]], "panel": "MEMORY, ONE BYTE PER BOX", "cols": 4, "chip": 2, "cap": "Second store overwrites two bytes.", "narrate": "Second store overwrites two bytes."}, {"sub": "lanes", "t": "BIG-ENDIAN", "code": ["mov r1, 0x12345678", "sw  0x200, r1", "mov r2, 0x9abcdef0", "sw  0x202, r2      ; note: 0x202", "lw  0x200, r6", "lw  0x204, r7"], "hl": [4], "lanes": [["0x200", "12", "chg"], ["0x201", "34", "chg"], ["0x202", "9a", "chg"], ["0x203", "bc", "chg"], ["0x204", "de", ""], ["0x205", "f0", ""], ["0x206", "??", ""], ["0x207", "??", ""]], "panel": "MEMORY, ONE BYTE PER BOX", "cols": 4, "say": "r6 = 0x12349abc", "chip": 2, "cap": "r6 = 0x12349abc.", "narrate": "r6 = 0x12349abc."}, {"sub": "lanes", "t": "BIG-ENDIAN", "code": ["mov r1, 0x12345678", "sw  0x200, r1", "mov r2, 0x9abcdef0", "sw  0x202, r2      ; note: 0x202", "lw  0x200, r6", "lw  0x204, r7"], "hl": [5], "lanes": [["0x200", "12", ""], ["0x201", "34", ""], ["0x202", "9a", ""], ["0x203", "bc", ""], ["0x204", "de", "chg"], ["0x205", "f0", "chg"], ["0x206", "??", "chg"], ["0x207", "??", "chg"]], "panel": "MEMORY, ONE BYTE PER BOX", "cols": 4, "say": "r7 = 0xdef0????", "chip": 2, "cap": "r7 = 0xdef0????: not fully known.", "narrate": "r7 = 0xdef0????: not fully known."}, {"sub": "lanes", "t": "LITTLE-ENDIAN", "code": ["mov r1, 0x12345678", "sw  0x200, r1", "mov r2, 0x9abcdef0", "sw  0x202, r2      ; note: 0x202", "lw  0x200, r6", "lw  0x204, r7"], "hl": [1], "lanes": [["0x200", "78", "chg"], ["0x201", "56", "chg"], ["0x202", "34", "chg"], ["0x203", "12", "chg"], ["0x204", "??", ""], ["0x205", "??", ""], ["0x206", "??", ""], ["0x207", "??", ""]], "panel": "MEMORY, ONE BYTE PER BOX", "cols": 4, "chip": 3, "cap": "First store: 78 56 34 12.", "narrate": "First store: 78 56 34 12."}, {"sub": "lanes", "t": "LITTLE-ENDIAN", "code": ["mov r1, 0x12345678", "sw  0x200, r1", "mov r2, 0x9abcdef0", "sw  0x202, r2      ; note: 0x202", "lw  0x200, r6", "lw  0x204, r7"], "hl": [3], "lanes": [["0x200", "78", ""], ["0x201", "56", ""], ["0x202", "f0", "chg"], ["0x203", "de", "chg"], ["0x204", "bc", "chg"], ["0x205", "9a", "chg"], ["0x206", "??", ""], ["0x207", "??", ""]], "panel": "MEMORY, ONE BYTE PER BOX", "cols": 4, "chip": 3, "cap": "Second store overwrites two bytes.", "narrate": "Second store overwrites two bytes."}, {"sub": "lanes", "t": "LITTLE-ENDIAN", "code": ["mov r1, 0x12345678", "sw  0x200, r1", "mov r2, 0x9abcdef0", "sw  0x202, r2      ; note: 0x202", "lw  0x200, r6", "lw  0x204, r7"], "hl": [4], "lanes": [["0x200", "78", "chg"], ["0x201", "56", "chg"], ["0x202", "f0", "chg"], ["0x203", "de", "chg"], ["0x204", "bc", ""], ["0x205", "9a", ""], ["0x206", "??", ""], ["0x207", "??", ""]], "panel": "MEMORY, ONE BYTE PER BOX", "cols": 4, "say": "r6 = 0xdef05678", "chip": 3, "cap": "r6 = 0xdef05678.", "narrate": "r6 = 0xdef05678."}, {"sub": "lanes", "t": "LITTLE-ENDIAN", "code": ["mov r1, 0x12345678", "sw  0x200, r1", "mov r2, 0x9abcdef0", "sw  0x202, r2      ; note: 0x202", "lw  0x200, r6", "lw  0x204, r7"], "hl": [5], "lanes": [["0x200", "78", ""], ["0x201", "56", ""], ["0x202", "f0", ""], ["0x203", "de", ""], ["0x204", "bc", "chg"], ["0x205", "9a", "chg"], ["0x206", "??", "chg"], ["0x207", "??", "chg"]], "panel": "MEMORY, ONE BYTE PER BOX", "cols": 4, "say": "r7 = 0x????9abc", "chip": 3, "cap": "r7 = 0x????9abc: not fully known.", "narrate": "r7 = 0x????9abc: not fully known."}, {"sub": "q9", "rows": 2, "hl": [], "chip": 4, "cap": "Answers to question 9.", "narrate": "Answers to question 9."}, {"sub": "code", "t": "WHERE TO LOOK IF YOU LOST POINTS", "code": ["questions 1, 3:  handout sections 5.2.2 and 5.2.3", "questions 5, 6:  pipelining and caching notes", "questions 2, 7:  recitation programs", "question 8:      virtual memory notes", "", "and show your work wherever it is asked"], "chip": 4, "cap": "How to score yourself.", "narrate": "How to score yourself."}]}, TABS_A);
+
+}
+  // ---------------- engine ----------------
+  const NARR_OVR = {};
+  scenes.forEach((sc) => { const p = sc.num === "" ? "0" : sc.num; sc.steps.forEach((s, i) => { const o = NARR_OVR[p + "." + (i + 1)]; if (o) s.narrate = o; }); });
+  const SEC_INTRO = {};
+  const $ = (id) => document.getElementById(id);
+  const svg = $("stage");
+  const foot = txt(svg, 575, 392, "", { size: 13, italic: true, fill: C.grey, anchor: "middle" });
+
+  scenes.forEach((sc) => {
+    sc.g = E("g", {}, svg);
+    sc.g.style.display = "none";
+    sc.r = sc.build(sc.g) || {};
+    foot.parentNode.appendChild(foot);
+  });
+  $("sec-total").textContent = scenes.length - scenes.filter((x) => x.front).length;
+
+  // si: section, ti: step, ph: 0 = question showing (diagram as before), 1 = answered
+  const off = scenes.filter((x) => x.front).length;   // title slides don't count as sections
+  let si = 0, ti = 0, ph = 1, shownScene = -1;
+  const asks = (i, k) => !!scenes[i].steps[k].q;
+  const startPh = (i, k) => (asks(i, k) && k > 0 ? 0 : 1);
+
+  function readHash() {
+    const m = location.hash.match(/^#(\d+)\.(\d+)(q?)$/);
+    if (!m) { ph = startPh(si, ti); return; }
+    const a = Number(m[1]) - 1 + off, b = Number(m[2]) - 1;
+    if (a >= 0 && a < scenes.length) { si = a; ti = Math.max(0, Math.min(scenes[a].steps.length - 1, b)); }
+    ph = m[3] && asks(si, ti) && ti > 0 ? 0 : 1;
+  }
+
+  function buildChips(sc) {
+    const box = $("chips");
+    box.innerHTML = "";
+    sc.chips.forEach((label) => {
+      const d = document.createElement("div");
+      d.className = "stp";
+      d.textContent = label;
+      box.appendChild(d);
+    });
+  }
+
+
+  const secOvl = grp(svg, 1); secOvl.style.display = "none";
+  function drawSecTitle(sc) {
+    while (secOvl.firstChild) secOvl.removeChild(secOvl.firstChild);
+    secOvl.style.display = "inline";
+    circ(secOvl, 150, 150, 84, { fill: C.purple });
+    txt(secOvl, 150, 182, sc.num, { size: 90, weight: 700, fill: C.white, anchor: "middle" });
+    txt(secOvl, 150, 276, "SECTION " + sc.num + " OF " + (scenes.length - scenes.filter((x) => x.front).length), { size: 13, weight: 700, mono: true, fill: C.grey, anchor: "middle", ls: 2 });
+    const parts = sc.title.indexOf(": ") > 0 ? [sc.title.slice(0, sc.title.indexOf(": ")), sc.title.slice(sc.title.indexOf(": ") + 2)] : [sc.title, ""];
+    txt(secOvl, 290, parts[1] ? 120 : 140, parts[0], { size: Math.min(46, Math.floor(840 / (parts[0].length * 0.56))), weight: 700, fill: "#171715" });
+    if (parts[1]) txt(secOvl, 290, 170, parts[1], { size: 28, weight: 700, fill: C.purple });
+    rect(secOvl, 290, parts[1] ? 190 : 162, 120, 6, { rx: 3, fill: C.accent });
+    txt(secOvl, 290, parts[1] ? 232 : 206, sc.subtitle || "", { size: 21, italic: true, fill: C.grey });
+    txt(secOvl, 290, 288, "IN THIS SECTION", { size: 13, weight: 700, mono: true, fill: C.grey, ls: 2 });
+    let x = 290, y = 324;
+    sc.chips.forEach((c, i) => { const w = c.length * 10.5 + 34; if (x + w > 1120) { x = 290; y += 40; } rect(secOvl, x, y - 22, w, 32, { rx: 16, fill: C.white, stroke: C.purple, sw: 3 }); txt(secOvl, x + w / 2, y, c, { size: 16, weight: 700, fill: C.ink, anchor: "middle" }); x += w + 12; });
+  }
+  function render() {
+    const sc = scenes[si], s = sc.steps[ti];
+    if (shownScene !== si) {
+      scenes.forEach((x, k) => { x.g.style.display = k === si ? "inline" : "none"; });
+      $("num").textContent = sc.num;
+      $("title").textContent = sc.title;
+      $("subtitle").textContent = sc.subtitle;
+      document.querySelector(".stage").style.visibility = sc.front ? "hidden" : "";
+      $("subtitle").style.visibility = sc.front ? "hidden" : "";
+      $("sec-wrap").style.display = sc.front ? "none" : "";
+      $("foot-left").textContent = sc.title;
+      buildChips(sc);
+      shownScene = si;
+    }
+    const asking = ph === 0 && !!s.q && ti > 0;
+    // while a question is showing, the diagram stays exactly as the previous step left it
+    if (s.sectitle) { sc.g.style.display = "none"; drawSecTitle(sc); } else { sc.g.style.display = "inline"; secOvl.style.display = "none"; sc.render(asking ? sc.steps[ti - 1] : s, sc.r, ti); }
+    foot.textContent = asking ? "" : (s.foot || "");
+    const qm = '<span class="qm">Q</span>';
+    $("narration").innerHTML = asking ? '<div class="q big">' + qm + s.q + '</div>'
+      : (s.q ? '<div class="q small">' + qm + s.q + '</div>' : "") + ((!fullText && s.cap) || s.narrate);
+    $("sec-n").textContent = si - off + 1;
+    $("step-n").textContent = ti + 1;
+    $("step-total").textContent = sc.steps.length;
+    document.querySelectorAll(".stp").forEach((chip, k) => {
+      const n = k + 1;
+      chip.classList.remove("active", "done");
+      if (!s.chip) return;
+      if (s.chip === n) chip.classList.add("active");
+      else if (n < s.chip) chip.classList.add("done");
+    });
+    history.replaceState(null, "", "#" + (si - off + 1) + "." + (ti + 1) + (asking ? "q" : ""));
+  }
+
+  function go(d) {
+    const sc = scenes[si];
+    if (d > 0) {
+      if (ph === 0) ph = 1;
+      else if (ti < sc.steps.length - 1) { ti++; ph = startPh(si, ti); }
+      else if (si < scenes.length - 1) { si++; ti = 0; ph = startPh(si, 0); }
+    } else {
+      if (ph === 1 && asks(si, ti) && ti > 0) ph = 0;
+      else if (ti > 0) { ti--; ph = 1; }
+      else if (si > 0) { si--; ti = scenes[si].steps.length - 1; ph = 1; }
+    }
+    render();
+  }
+
+  function jumpScene(d) {
+    if (d < 0 && ti > 0) ti = 0;
+    else si = Math.max(0, Math.min(scenes.length - 1, si + d)), ti = 0;
+    ph = startPh(si, 0);
+    render();
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "n" || e.key === "N") { fullText = !fullText; render(); return; }
+    const fwd = ["ArrowRight", "ArrowDown", " ", "PageDown"].includes(e.key);
+    const back = ["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key);
+    if (!fwd && !back) return;
+    e.preventDefault();
+    if (e.shiftKey) jumpScene(fwd ? 1 : -1);
+    else go(fwd ? 1 : -1);
+  });
+
+  window.addEventListener("hashchange", () => { readHash(); render(); });
+
+  let fullText = false;
+  window.DECK_STEPS = scenes.map(function (sc) { return { num: sc.num, title: sc.title, front: !!sc.front, steps: sc.steps.map(function (s) { return Object.assign({}, s); }) }; });
+  if (location.search.indexOf('dump') >= 0) { var pre = document.createElement('pre'); pre.id = 'dump'; pre.textContent = JSON.stringify(window.DECK_STEPS); document.body.innerHTML = ''; document.body.appendChild(pre); return; }
+  readHash();
+  render();
+})();
+</script>
+
+</body>
+</html>
