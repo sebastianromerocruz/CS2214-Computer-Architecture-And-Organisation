@@ -34,7 +34,7 @@ Half the battle with the control-line questions is knowing where in the manual t
 
 <br>
 
-Still hungry? There is a longer [Additional Practice Final](additional-practice/README.md) with nine questions.
+Still hungry? There is some [extra practice](additional-practice/README.md) too.
 
 <br>
 

@@ -1,273 +1,210 @@
 <h2 align=center>Week XIV</h2>
 
-<h1 align=center>Additional Practice Final</h1>
+<h1 align=center>Extra Practice</h1>
 
 ---
 
-## Introduction
+Thirteen questions in two flavours. [Part 1](#drills) is short drills, one skill at a time, many of them run backwards: instead of "what does this machine do?", you get what it did and work out why. [Part 2](#exam) is longer, written the way an exam would ask. This isn't a mock final, so skip around and spend your time where you're shakiest.
 
-This practice final has the same shape as the real one: nine questions, one hundred points, and a mix of short written answers, tables, and programs. Give it about two and a half hours, closed notes, as a rehearsal.
+Keep the [E20 manual](handout-e20-manual.pdf) and the [Linux system call reference](handout-linux-syscalls.pdf) open, and have a real go before peeking at the [solutions](additional-practice-solutions.md).
 
-On the real exam you get handouts, and you should use them here too, open alongside this page: the [E20 manual](handout-e20-manual.pdf) (instruction set in section 3; the multicycle circuit and the high-level and low-level state diagrams in section 5.2) and the [Linux system call reference](handout-linux-syscalls.pdf). For the x86 question, remember the calling convention for `int 0x80`: the system call number goes in `eax`, and the arguments go in `ebx`, `ecx`, `edx`, in that order.
+<br>
 
-| Question | Topic | Points |
-|---|---|---|
-| 1 | Designing a new instruction on the multicycle E20 | 8 |
-| 2 | Writing an E20 program | 12 |
-| 3 | Broken multicycle processors | 8 |
-| 4 | CPI and execution time | 8 |
-| 5 | Pipeline hazards | 14 |
-| 6 | Caches | 16 |
-| 7 | Reading and writing x86 | 12 |
-| 8 | Virtual memory | 14 |
-| 9 | Endianness | 8 |
-| | **Total** | **100** |
+<a id="drills"></a>
 
-## Questions
+## Part 1: Drills
 
-### 1. (8 points) Designing a new instruction
+## 1. Cache detective
 
-Using the multicycle version of the E20, develop a new assembly language instruction `jals` that jumps to a short absolute address and saves a return address. The specification of the instruction is as follows:
+A direct-mapped cache holds 32 memory cells in total. The block size is a power of two, but nobody wrote it down. Starting from empty, we see:
 
-```
-jals imm
+| Address | 12 | 15 | 16 | 11 | 44 | 12 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| Result | miss | hit | miss | miss | miss | miss |
 
-     15 14 13   12 11 10   9  8  7   6 5 4 3 2 1 0
-      3 bits     3 bits     3 bits        7 bits
-        ???       000        000           imm
+1. What is the block size, and how many rows are there? Say which observation rules out each other possibility.
+2. Why does the last access miss, when we loaded address 12 at the very start?
+3. Keep the same total size and block size, but make the cache 2-way set-associative. Does anything change?
 
-Mnemonic: Jump and link, short
-Example:  jals 42
-Saves the address of the next instruction in register $7, then jumps to the
-sign-extended address given in the 7-bit immediate field.
-Symbolically:  R[7] <- pc+1;  pc <- signextend(imm)
-```
+<br>
 
-The numeric opcode isn't specified, because it isn't relevant for this exercise. `jals` is not the same as `jal`: `jal` jumps to the zero-extended address given by a 13-bit immediate.
+## 2. Bug hunt
 
-For each of the five stages of execution of the `jals` instruction, specify the correct behavior of the processor in one of two ways: either give the number of an existing execution state (0 to 14), or give a new execution state by specifying the values of all relevant control signals. For stages that are not relevant, write "don't care." Omit control signals that are not relevant. When necessary, you must mention the value of the `aluOp` control line in the EXEC stage. Do not add new hardware. The first stage has been completed for you. Consult the multicycle diagram and the state transition diagrams in the manual.
-
-| Stage | Behavior |
-|---|---|
-| IF | state 0 |
-| ID | |
-| EXEC | |
-| MEM | |
-| WB | |
-
-### 2. (12 points) Writing an E20 program
-
-Your E20's memory has been initialized with two arrays. The first begins at the address identified by the label `first`, and the second begins at the address identified by the label `second`. Each array contains a sequence of **positive** integers followed by a single memory cell containing zero. Both arrays are the same length.
-
-Write a complete E20 assembly program that puts the **larger** number of each pair into `first` and the **smaller** into `second`. In other words, for every position `i`, your program should leave `first[i]` holding the larger of the two original values and `second[i]` holding the smaller. For example, if the arrays start as
-
-```
-first:   4  9  2  0
-second:  7  1  8  0
-```
-
-then your program should leave them as
-
-```
-first:   7  9  8  0
-second:  4  1  2  0
-```
-
-Your program should work for arrays of arbitrary length. After processing the arrays, your program should halt. Use correct E20 syntax. Write legibly, in neat rows. You may assume that the arrays' contents and the labels `first` and `second` have been defined for you, but you must provide all other elements of the program. You may assume that the values of the labels `first` and `second` are within the range 0 to 63. Your solution must use a loop, and when you use a jump, specify its destination as a label.
-
-### 3. (8 points) Broken multicycle processors
-
-Using the provided handouts, answer the following questions about broken multicycle E20 processors.
-
-**(a)** You have found a multicycle E20 processor with a manufacturing defect, such that the `WEreg` control line is permanently stuck at value zero. In other words, the control module cannot set the value of `WEreg` to any value other than zero. Using this broken processor, you find that many opcodes still work, but some don't. Give all such broken opcodes (that is, instructions).
-
-**(b)** You have found another multicycle E20 processor with a manufacturing defect, such that the `MUXtgt` control line is permanently stuck at value zero. Using this broken processor, you find that many opcodes still work, but some don't. Give all such broken opcodes.
-
-### 4. (8 points) CPI and execution time
-
-Consider a hypothetical processor that runs at a clock frequency of 4 MHz. It has three classes of instruction:
-
-- ALU instructions take 5 clock cycles each;
-- memory instructions (loads and stores) take 14 clock cycles each;
-- and branch and jump instructions take 8 clock cycles each.
-
-For these questions, you must show both the numeric answer and the unreduced arithmetic equation that produces the final answer.
-
-**(a)** A particular program executes two million instructions, of which 55% are ALU instructions, 30% are memory instructions, and 15% are branch or jump instructions. What is the overall average CPI of the program?
-
-**(b)** How long will it take for this program to complete execution? Give your answer in seconds.
-
-### 5. (14 points) Pipeline hazards
-
-Consider the following E20 program:
-
-```
-        lw   $3, x($0)       # instr a
-        add  $4, $3, $3      # instr b
-        movi $1, 7           # instr c
-        sub  $5, $4, $1      # instr d
-        sw   $5, x($0)       # instr e
-        halt
-x:
-        .fill 10
-```
-
-Assume that the program is executed on a 5-stage pipelined E20 processor, as we discussed in class. Assume that every instruction uses every stage.
-
-**(a)** (6 points) Identify all read-after-write data conflicts which will cause data hazards. For each one, indicate the instructions that conflict (identified by their letter, shown in comments), and indicate which register or memory location is in contention.
-
-**(b)** (8 points) Complete the following table, showing the step-by-step execution of the above program in the pipeline (without reordering). Resolve hazards with stalls (that is, by inserting bubbles as necessary). Assume no forwarding. Assume that the MEM stage completes in one cycle. At each cell in the table, write the letter of the instruction that will execute at that stage, or leave the cell empty in case of a bubble. Use as many rows as necessary to show the complete execution of each lettered instruction. The first row has been completed for you. Don't include the `halt` instruction in your table.
-
-| Time | IF | ID | EX | MEM | WB |
-|:-:|---|---|---|---|---|
-| 1 | a | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
-| 6 | | | | | |
-| 7 | | | | | |
-| 8 | | | | | |
-| 9 | | | | | |
-| 10 | | | | | |
-| 11 | | | | | |
-| 12 | | | | | |
-| 13 | | | | | |
-| 14 | | | | | |
-| 15 | | | | | |
-| 16 | | | | | |
-| 17 | | | | | |
-| 18 | | | | | |
-| 19 | | | | | |
-| 20 | | | | | |
-
-### 6. (16 points) Caches
-
-Consider a system with 10-bit addresses. This system has two caches:
-
-- The **L1** is a **direct-mapped** cache with eight rows. The blocksize is two memory cells.
-- The **L2** is a **fully-associative**, LRU cache with four blocks. The blocksize is four memory cells.
-
-Each memory cell is one byte. When a read misses in the L1, the processor then tries the L2. When a read hits in the L1, the L2 is not accessed.
-
-**(a)** (3 points) What is the total size (including tags and valid bits) of the L1 cache, expressed in bits? Show your work and give your answer as an unreduced arithmetic expression; you do not need to calculate the final answer as a number.
-
-**(b)** (3 points) What is the total size (including tags and valid bits) of the L2 cache, expressed in bits? Show your work and give your answer as an unreduced arithmetic expression.
-
-**(c)** (10 points) The processor performs reads at the following sequence of addresses, in the given order. For each address, determine whether the read results in a hit, a miss, or a miss with eviction on each of the two caches. Write the action in each of the blanks in the table below. If a cache is not accessed during a given read, write `none` in the corresponding blank. Assume that both caches are initially empty. The first row has been completed for you.
-
-| Address (decimal) | L1 action | L2 action |
-|:-:|---|---|
-| 25 | miss | miss |
-| 24 | | |
-| 9 | | |
-| 26 | | |
-| 25 | | |
-| 40 | | |
-| 0 | | |
-| 17 | | |
-
-### 7. (12 points) Reading and writing x86
-
-Consider the following Intel assembly language program:
+This program should turn every space in the message into an underscore, print the result and exit cleanly. It has four mistakes, and one of them stops it from assembling at all.
 
 ```nasm
 section .data
-
-msg:
-        db "Hdjik", 0
+msg:    db "so close now", 10
+len:    equ 13
 
 section .text
 global _start
 _start:
-        mov eax, msg
-        mov cl, 0
+        mov esi, msg
+        mov ecx, len
 top:
-        mov bl, [eax]
-        cmp bl, 0
-        je fin
-        add bl, cl
-        mov [eax], bl
-        add cl, 1
-        add eax, 1
-        jmp top
+        cmp [esi], ' '
+        jne skip
+        mov byte [esi], '_'
+skip:
+        add esi, 4
+        sub ecx, 1
+        jne top
 
-fin:
-        ; your code here
+        mov eax, 4
+        mov ebx, 1
+        mov ecx, [msg]
+        mov edx, len
+        int 80h
+
+        mov eax, 1
+        mov ebx, 0
 ```
 
-**(a)** (3 points) What is the final value of the string beginning at address `msg`?
+Find all four, fix them, and say what each one would have done.
 
-**(b)** (3 points) What is the value of `cl` when execution reaches `fin`? Give your answer in decimal. What is the value of `eax` at that point, in terms of the label `msg`?
+<br>
 
-**(c)** (6 points) Using the attached partial Linux system call reference, write code in Intel assembly language that will cause the entire string beginning at address `msg` to be displayed on the screen, and then terminate the program. The exit code of the program should be zero. Assume that your code will be inserted into the program at the "your code here" line. Recall that the stdout file descriptor is 1.
+## 3. Memory dump
 
-### 8. (14 points) Virtual memory
+Each memory cell is one byte. Here are four of them:
 
-Consider a virtual memory system with 8-byte pages, 7-bit virtual addresses, and 6-bit physical addresses. This system does not have a TLB. Each memory cell is one byte.
-
-Below, we show the initial state of the page table. The table includes the virtual page number (which is the index into the page table), the valid bit, the dirty bit, and the protect bit, as well as the physical page number. A **write** to a page whose protect bit is 1 causes a protection fault; a read never does.
-
-| Virtual page | V | D | P | Physical page |
-|:-:|:-:|:-:|:-:|:-:|
-| 0 | 1 | 0 | 1 | 5 |
-| 1 | 0 | 0 | 0 | |
-| 2 | 1 | 1 | 0 | 4 |
-| 3 | 1 | 0 | 0 | 7 |
-| 4 | 0 | 0 | 0 | |
-| 5 | 1 | 0 | 1 | 0 |
-| 6 | 1 | 1 | 0 | 2 |
-| 7 | 0 | 1 | 0 | |
-| 8 | 1 | 0 | 1 | 1 |
-| 9 | 0 | 0 | 0 | |
-| 10 | 1 | 0 | 0 | 6 |
-| 11 | 0 | 0 | 0 | |
-| 12 | 1 | 1 | 1 | 3 |
-| 13 | 0 | 0 | 0 | |
-| 14 | 0 | 0 | 0 | |
-| 15 | 0 | 0 | 0 | |
-
-**(a)** (4 points) What is the total size (including metadata) of the above page table, expressed in bits? Show your work and give your answer as an unreduced arithmetic expression; you do not need to calculate the final answer as a number.
-
-**(b)** (10 points) Starting from the above initial state, determine what will happen for each of the following memory operations. For each operation, indicate (a) whether or not the access causes a page fault; (b) if it doesn't cause a page fault, which physical address will be accessed; and (c) whether or not the access causes a protection fault. If the access causes a page fault, write `Y` in the appropriate column and leave the rest of the row blank. Complete the table below. The first row has been done for you.
-
-| Action | Virtual address (decimal) | Page fault? (Y/N) | Physical address (decimal) | Protection fault? (Y/N) |
+| Address | 0x40 | 0x41 | 0x42 | 0x43 |
 |---|:-:|:-:|:-:|:-:|
-| READ | 19 | N | 35 | N |
-| READ | 52 | | | |
-| WRITE | 9 | | | |
-| WRITE | 41 | | | |
-| READ | 60 | | | |
-| READ | 100 | | | |
-| WRITE | 83 | | | |
+| Contents | 0D | F0 | AD | 0B |
 
-### 9. (8 points) Endianness
+1. A 32-bit load from `0x40` returns `0x0BADF00D`. Is this machine big-endian or little-endian?
+2. On this same machine, what does a 16-bit load from `0x41` return?
+3. We now store the single byte `FF` at `0x43`. What does the 32-bit load from `0x40` return?
 
-Consider a hypothetical computer architecture with a hypothetical assembly language. It has 32-bit registers (named `r0`, `r1`, etc.) and 32-bit pointers. Each memory cell is one byte. The assembly language has (at least) the following instructions:
+<br>
 
-- `lw addr, reg`: read a 32-bit value from memory address `addr` and store it in the named register;
-- `sw addr, reg`: store the 32-bit value in the register into memory address `addr`;
-- `mov reg, imm`: store the immediate value into the register.
+## 4. Fault finding
 
-Consider the following code written in this assembly language:
+Three multicycle E20 processors came back from the factory, each with one control line stuck at one value. Name the line and the value for each.
+
+1. `add`, `jeq`, `jr` and `j` all behave. `addi`, `slti`, `lw` and `sw` give nonsense.
+2. `add` and `addi` behave. Every `lw` loads the bits of the `lw` instruction itself, and every `sw` overwrites the `sw` instruction.
+3. Arithmetic, loads and stores behave, but `j`, `jr` and `jal` never reach their targets.
+
+<br>
+
+## 5. Shuffle the deck
+
+This runs on the 5-stage pipelined E20 with no forwarding.
 
 ```
-mov r1, 0x12345678
-sw  0x200, r1         ; write the value in r1 to address 0x200
-mov r2, 0x9abcdef0
-sw  0x202, r2         ; note! we write to address 0x202, not 0x200
-lw  0x200, r6         ; read the 32-bit value at address 0x200, into r6
-lw  0x204, r7         ; read the 32-bit value at address 0x204, into r7
+a:  lw   $1, p($0)
+b:  add  $2, $1, $1
+c:  lw   $3, q($0)
+d:  add  $4, $3, $3
+e:  movi $5, 1
+f:  movi $6, 2
 ```
 
-Answer the following questions about the value of registers after the above program executes. Give each answer as a single 32-bit number in hex. If the answer cannot be determined from the data given, say why.
+1. How many cycles does it take as written, from the fetch of `a` to the last writeback?
+2. Reorder the instructions, without changing any result, so that it takes as few cycles as possible. How many now?
 
-**(a)** What value would you expect to find in register `r6`, if this is a **big-endian** architecture?
+<br>
 
-**(b)** What value would you expect to find in register `r6`, if this is a **little-endian** architecture?
+## 6. Page table detective
 
-**(c)** What value would you expect to find in register `r7`, if this is a **big-endian** architecture?
+A system has 8-bit virtual addresses, 6-bit physical addresses and 16-byte pages. We watch three accesses succeed:
 
-**(d)** What value would you expect to find in register `r7`, if this is a **little-endian** architecture?
+| Virtual | Physical |
+|:-:|:-:|
+| `0x25` | `0x35` |
+| `0x7A` | `0x0A` |
+| `0xC1` | `0x11` |
 
-<div style="height:80px"></div>
+1. How many entries does the page table have, and how wide is a physical page number?
+2. Which page table entries have you now learned?
+3. Which virtual address would reach physical address `0x3C`?
+4. Where does virtual address `0x30` go?
+
+<br>
+
+## 7. A wrong turn
+
+A bug in the control unit sends `addi` to state 14 for writeback, instead of state 10. The other stages are fine.
+
+1. What does `addi $4, $1, 35` do on this processor?
+2. What does `addi $4, $1, 5` do?
+
+<br>
+
+---
+
+<a id="exam"></a>
+
+## Part 2: Exam-style questions
+
+## 8. Head count
+
+An array of positive numbers starts at the label `data` and ends with a zero. Write a complete E20 program that counts how many of the numbers are greater than 20, stores that count at the label `count`, and halts. You may assume both labels are small enough to use as immediates.
+
+<br>
+
+## 9. Faster or fancier?
+
+Processor A runs at 2 GHz. Its instruction mix and cycle counts are:
+
+| Class | Share | Cycles |
+|---|:-:|:-:|
+| ALU | 60% | 4 |
+| Memory | 25% | 8 |
+| Branch | 15% | 6 |
+
+1. Processor B cuts memory instructions to 5 cycles, but can only run at 1.8 GHz. Which runs this program faster?
+2. Back on processor A, with branches still 15%, what share of memory instructions would push the average CPI to 6?
+
+<br>
+
+## 10. From the bits up
+
+Memory holds these ten words, starting at address 0. Execution begins at address 0.
+
+| Address | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Word | `8087` | `8108` | `0534` | `CC01` | `0810` | `A089` | `4006` | `000D` | `001D` | `0000` |
+
+1. Translate addresses 0 to 6 into E20 assembly.
+2. What is in cell 9 when the program halts?
+3. In one sentence, what does this program do?
+4. Suppose cell 7 held `FFFF` and cell 8 held `0001`. What ends up in cell 9, and why might that surprise someone thinking in two's complement?
+
+<br>
+
+## 11. Below zero
+
+A list of signed 32-bit temperatures starts at the label `temps` and ends with a zero:
+
+```nasm
+section .data
+temps:  dd 4, -7, 12, -1, 0
+```
+
+1. Write the rest of the program. It should count the negative temperatures and exit with that count as its exit status.
+2. A classmate uses `ja` where you used a signed jump. What exit status do they get for this list, and why?
+
+<br>
+
+## 12. Two arrays, one cache
+
+A loop reads `A[0]`, `B[0]`, `A[1]`, `B[1]` and so on up to `B[7]`. Array `A` starts at address 0, array `B` at address 16, and each element is one memory cell. The cache holds 16 cells in blocks of 4, and starts empty.
+
+1. What is the hit rate if the cache is direct-mapped?
+2. What is the hit rate if it is 2-way set-associative with LRU replacement?
+3. You aren't allowed to change the cache, but you may move `B`. Suggest a starting address that fixes the direct-mapped case, and give the new hit rate.
+
+<br>
+
+## 13. Paying for the page table
+
+A machine has 32-bit virtual addresses, 4 KB pages and 4-byte page table entries.
+
+1. How big is a single-level page table for one process?
+2. Now use two levels, splitting the virtual page number into 10 and 10 bits. A process uses only the bottom 8 MB and the top 4 MB of its address space. How much memory do its page tables take?
+3. When would the two-level scheme take *more* memory than the single-level one?
+
+<br>

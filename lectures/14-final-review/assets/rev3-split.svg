@@ -11,7 +11,8 @@
 <rect x="578" y="48" width="34" height="54" rx="0" fill="#fbe9ea" stroke="#57068c" stroke-width="3"/>
 <text x="595.0" y="82" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle">off</text>
 <text x="595.0" y="124" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle">1</text>
-<text x="170" y="150" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="start">32 bits = 2 cells: 1 offset bit.   8 rows: 3 index bits.   13 - 3 - 1 = 9 tag bits</text>
+<text x="170" y="150" fill="#c1272d" font-size="18" font-weight="700" text-anchor="start">32 bits ÷ 16 bits per cell = 2 cells, so 1 offset bit</text>
+<text x="170" y="174" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="start">8 rows: 3 index bits.   13 - 3 - 1 = 9 tag bits</text>
 <text x="40" y="222" fill="#57068c" font-size="26" font-weight="700" text-anchor="start">L2</text>
 <rect x="170" y="194" width="306" height="54" rx="0" fill="#e2cdf2" stroke="#57068c" stroke-width="3"/>
 <text x="323.0" y="228" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle">tag</text>
@@ -22,7 +23,7 @@
 <rect x="544" y="194" width="68" height="54" rx="0" fill="#fbe9ea" stroke="#57068c" stroke-width="3"/>
 <text x="578.0" y="228" fill="#1a1a1a" font-size="20" font-weight="700" text-anchor="middle">off</text>
 <text x="578.0" y="270" fill="#6d6d6d" font-size="16" font-weight="700" text-anchor="middle">2</text>
-<text x="170" y="296" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="start">64 bits = 4 cells: 2 offset bits.   4 rows: 2 index bits.   13 - 2 - 2 = 9 tag bits</text>
-<text x="575" y="342" fill="#6d6d6d" font-size="18" font-weight="700" text-anchor="middle">a cell is 16 bits, so 32 bits is 2 cells and 64 bits is 4 cells</text>
-<text x="575" y="372" fill="#c1272d" font-size="18" font-weight="700" text-anchor="middle">a bigger L2 block means two neighbouring L1 blocks share one L2 block</text>
+<text x="170" y="296" fill="#c1272d" font-size="18" font-weight="700" text-anchor="start">64 bits ÷ 16 bits per cell = 4 cells, so 2 offset bits</text>
+<text x="170" y="320" fill="#1a1a1a" font-size="17" font-weight="700" text-anchor="start">4 rows: 2 index bits.   13 - 2 - 2 = 9 tag bits</text>
+<text x="575" y="368" fill="#57068c" font-size="18" font-weight="700" text-anchor="middle">a bigger L2 block means two neighbouring L1 blocks share one L2 block</text>
 </svg>
