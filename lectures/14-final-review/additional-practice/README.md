@@ -4,7 +4,7 @@
 
 ---
 
-Thirteen questions in two flavours. [Part 1](#drills) is short drills, one skill at a time, many of them run backwards: instead of "what does this machine do?", you get what it did and work out why. [Part 2](#exam) is longer, written the way an exam would ask. This isn't a mock final, so skip around and spend your time where you're shakiest.
+Seventeen questions in two flavours. [Part 1](#drills) is short drills, one skill at a time, many of them run backwards: instead of "what does this machine do?", you get what it did and work out why. [Part 2](#exam) is longer, written the way an exam would ask. This isn't a mock final, so skip around and spend your time where you're shakiest.
 
 Keep the [E20 manual](handout-e20-manual.pdf) and the [Linux system call reference](handout-linux-syscalls.pdf) open, and have a real go before peeking at the [solutions](additional-practice-solutions.md).
 
@@ -206,5 +206,74 @@ A machine has 32-bit virtual addresses, 4 KB pages and 4-byte page table entries
 1. How big is a single-level page table for one process?
 2. Now use two levels, splitting the virtual page number into 10 and 10 bits. A process uses only the bottom 8 MB and the top 4 MB of its address space. How much memory do its page tables take?
 3. When would the two-level scheme take *more* memory than the single-level one?
+
+<br>
+
+## 14. Can we build it?
+
+Someone proposes three new instructions for the multicycle E20. For each, either say which state it would use in each of the five stages (writing out the control signals for any new state), or explain why it can't be done without new hardware.
+
+| Instruction | What it should do |
+|---|---|
+| `lwx $d, $a, $b` | `R[d] <- Mem[R[a] + R[b]]`, with `a`, `b`, `d` in the three register fields |
+| `jm imm($a)` | `pc <- Mem[R[a] + imm]` |
+| `getpc $d` | `R[d] <- pc+1`, with `d` in the first register field, then carry on to the next instruction |
+
+<br>
+
+## 15. On a budget
+
+A machine has 16-bit addresses and one-byte memory cells. You may spend at most 600 bits on a cache, counting data, tags and valid bits (ignore replacement bits). Each design below holds 64 cells of data.
+
+| Design | Organisation | Block size |
+|:-:|---|:-:|
+| W | direct-mapped, 8 rows | 8 cells |
+| X | 2-way set-associative, 4 sets | 8 cells |
+| Y | fully associative, 8 blocks | 8 cells |
+| Z | direct-mapped, 4 rows | 16 cells |
+
+1. Which designs fit the budget?
+2. Separately, a system has a direct-mapped L1 (2 rows, 8-cell blocks) and a direct-mapped L2 (4 rows, 16-cell blocks). Both start empty. It reads addresses 0, 8, 12, 16, 0, 64, 4. Which reads have to go all the way to main memory?
+3. If the L2 were 2-way set-associative with the same total size and block size, which reads would no longer reach memory?
+
+<br>
+
+## 16. Pieces of a register
+
+```nasm
+section .data
+val:    dd 0x12345678
+
+section .text
+        mov eax, [val]
+        mov al, [val+3]
+        mov ah, al
+        add al, 0xF0
+        mov bx, [val+1]
+        mov [val], bx
+```
+
+1. What is in `eax` after each of the first four instructions?
+2. What ends up in `bx`?
+3. What is the 32-bit value at `val` at the end?
+
+<br>
+
+## 17. Before and after
+
+A system has 16-byte pages. A write sets a page's dirty bit. A write to a protected page causes a protection fault and changes nothing. An access to an invalid page causes a page fault, after which the operating system loads the page and the access is retried.
+
+Here is the page table before and after a program ran for a moment. No page was evicted.
+
+| Virtual page | Before: V D P PPN | After: V D P PPN |
+|:-:|:-:|:-:|
+| 0 | 1 0 0 2 | 1 1 0 2 |
+| 1 | 1 0 1 0 | 1 0 1 0 |
+| 2 | 0 0 0 - | 1 0 0 1 |
+| 3 | 1 0 0 3 | 1 0 0 3 |
+
+1. What must the program have done? What can't you tell?
+2. Could it have written to address `0x3F`?
+3. Starting from the "before" table, what happens on each of these: read `0x15`, write `0x15`, read `0x2A`? Give the physical address where you can.
 
 <br>
